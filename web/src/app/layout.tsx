@@ -5,6 +5,7 @@ import type { Metadata } from 'next';
 import { getAllPosts } from '@/lib/posts';
 import { GlobalSearchWrapper } from '@/components/GlobalSearchWrapper';
 import { TitleHandler } from '@/components/TitleHandler';
+import { AnalyticsTracker } from '@/components/AnalyticsTracker';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -82,6 +83,7 @@ export default function RootLayout({
 
         <SpeedInsights />
         <Analytics />
+        <AnalyticsTracker />
       
         <Script src="https://www.googletagmanager.com/gtag/js?id=G-9VE98GTMDY" strategy="afterInteractive" />
         <Script id="google-analytics" strategy="afterInteractive">

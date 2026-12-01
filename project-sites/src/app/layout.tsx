@@ -2,6 +2,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import Script from 'next/script';
 import { Analytics } from "@vercel/analytics/next";
 import { TitleHandler } from '@/components/TitleHandler';
+import { AnalyticsTracker } from '@/components/AnalyticsTracker';
 import './globals.css';
 
 export default function RootLayout({
@@ -36,6 +37,7 @@ export default function RootLayout({
 
         <SpeedInsights />
         <Analytics />
+        <AnalyticsTracker />
       
         <Script src="https://www.googletagmanager.com/gtag/js?id=G-9VE98GTMDY" strategy="afterInteractive" />
         <Script id="google-analytics" strategy="afterInteractive">

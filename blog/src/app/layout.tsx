@@ -6,6 +6,7 @@ import { GlobalSearchWrapper } from '@/components/GlobalSearchWrapper';
 import { PortfolioLink } from '@/components/PortfolioLink';
 import { UnifiedFooter } from '@/components/UnifiedFooter';
 import { TitleHandler } from '@/components/TitleHandler';
+import { AnalyticsTracker } from '@/components/AnalyticsTracker';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -68,6 +69,7 @@ export default function RootLayout({
 
         <UnifiedFooter />
         <Analytics />
+        <AnalyticsTracker />
       
         <Script src="https://www.googletagmanager.com/gtag/js?id=G-9VE98GTMDY" strategy="afterInteractive" />
         <Script id="google-analytics" strategy="afterInteractive">

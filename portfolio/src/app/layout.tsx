@@ -1,6 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from 'next';
 import { TitleHandler } from '@/components/TitleHandler';
+import { AnalyticsTracker } from '@/components/AnalyticsTracker';
 import Script from 'next/script';
 import JsonLd from '@/components/JsonLd';
 import './styles.css';
@@ -24,6 +25,7 @@ export default function RootLayout({
                 <JsonLd type="portfolio" />
                 {children}
                 <Analytics />
+                <AnalyticsTracker />
             
         <Script src="https://www.googletagmanager.com/gtag/js?id=G-9VE98GTMDY" strategy="afterInteractive" />
         <Script id="google-analytics" strategy="afterInteractive">
