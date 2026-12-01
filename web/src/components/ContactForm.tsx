@@ -63,6 +63,13 @@ export function ContactForm() {
                 // Even on edge response, show success if status is accepted
                 setIsSubmitted(true);
             }
+            if (typeof window !== 'undefined' && typeof (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag === 'function') {
+                (window as unknown as { gtag: (...args: unknown[]) => void }).gtag('event', 'generate_lead', {
+                    service: formData.service,
+                    timeline: formData.timeline,
+                    budget: formData.budget,
+                });
+            }
         } catch (err) {
             console.error('Submission failed:', err);
             // If network request was blocked by ad-blocker or offline, show error state with copy fallback

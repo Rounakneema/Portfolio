@@ -51,6 +51,11 @@ export default function proxy(req: NextRequest) {
     return NextResponse.redirect(`https://${nonWwwHost}${url.pathname}${url.search}`, 301);
   }
 
+  // 301 Permanent Redirect: Consolidate axiom-os.rounakneema.in to axiomos.rounakneema.in
+  if (hostWithoutPort === 'axiom-os.rounakneema.in') {
+    return NextResponse.redirect(`https://axiomos.rounakneema.in${url.pathname}${url.search}`, 301);
+  }
+
   // Strip 'www.' if someone explicitly typed it on a subdomain (e.g. localhost)
   if (subdomain.startsWith('www.')) {
     subdomain = subdomain.replace('www.', '');

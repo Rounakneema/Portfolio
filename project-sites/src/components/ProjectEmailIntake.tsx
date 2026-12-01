@@ -54,6 +54,12 @@ export function ProjectEmailIntake({ slug, projectName, isLight = false, customC
                 // If formsubmit returns an edge response, still accept
                 setIsSubmitted(true);
             }
+            if (typeof window !== 'undefined' && typeof (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag === 'function') {
+                (window as unknown as { gtag: (...args: unknown[]) => void }).gtag('event', 'generate_lead', {
+                    project_slug: slug,
+                    project_name: projectName,
+                });
+            }
         } catch (err) {
             console.error('Email intake submission error:', err);
             // Fallback: accept or prompt mailto

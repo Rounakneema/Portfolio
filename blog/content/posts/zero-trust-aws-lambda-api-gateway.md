@@ -1,36 +1,48 @@
 ﻿---
-title: "Implementing Strict IAM and Mutual TLS for AWS API Gateway"
+title: "AWS API Gateway mTLS & IAM: Zero-Trust Lambda Guide"
 date: "2025-06-28"
 tags: ["AWS", "Zero Trust", "API Security"]
-excerpt: "How we locked down our serverless infrastructure by enforcing mutual TLS at the gateway and scoping IAM execution roles to precise boundaries."
+excerpt: "Configure mutual TLS (mTLS) on AWS API Gateway, disable the default execute-api endpoint, and scope Lambda IAM roles to strict least-privilege boundaries."
 ---
 
-Serverless architectures shift the security perimeter. When deploying AWS Lambda functions behind API Gateway, traditional network controls like VPC security groups become secondary. The primary defense mechanism shifts directly to identity, access management, and request authentication.
+Serverless architectures shift the security perimeter. When deploying AWS Lambda functions behind API Gateway, traditional network controls like VPC security groups become secondary. The primary defense mechanism shifts directly to identity, certificate-based authentication, and IAM boundaries.
 
-During the architecture phase of a high-compliance microservice, we identified several security weaknesses in standard API Gateway deployments. Default configurations rely on static API keys, broadly scoped IAM execution roles, and overly permissive resource policies. We redesigned the perimeter around mutual TLS (mTLS) and strictly scoped IAM policies.
+During the architecture phase of a high-compliance microservice, we identified several security weaknesses in standard API Gateway deployments: static API keys, exposed default `execute-api` endpoints, and broadly scoped IAM execution roles. We redesigned the perimeter around **mutual TLS (mTLS)** and **strictly scoped IAM policies**.
 
-## Enforcing Mutual TLS (mTLS)
+## Enforcing Mutual TLS (mTLS) at API Gateway
 
-API keys provide identification, not authentication. They are easily leaked and frequently hardcoded into client applications. To authenticate machine-to-machine communication reliably, we configured API Gateway to require mTLS.
+API keys provide identification, not authentication. They are easily leaked and frequently hardcoded into client applications. To authenticate machine-to-machine communication reliably without shared secrets, configure API Gateway to require **mTLS** on a custom domain.
 
-With mTLS, the client validates the server's certificate, and the server simultaneously validates the client's certificate before establishing the TLS handshake. 
+With mTLS, the client validates the server's certificate, and API Gateway simultaneously validates the client's X.509 certificate against your trusted Certificate Authority (CA) before forwarding the request to Lambda.
 
-We uploaded a custom Certificate Authority (CA) trust store bundle to an Amazon S3 bucket. We then configured the custom domain name in API Gateway to use this trust store.
+Upload your CA trust store bundle (`.pem`) to an Amazon S3 bucket (with versioning enabled), then attach it to your API Gateway custom domain:
 
-`ash
+```bash
 aws apigatewayv2 create-domain-name \
     --domain-name api.secure-service.internal \
     --domain-name-configurations EndpointType=REGIONAL,CertificateArn=arn:aws:acm:us-east-1:123456789012:certificate/xyz \
     --mutual-tls-authentication TruststoreUri=s3://truststore-bucket/truststore.pem
-`
+```
 
-If a client attempts to connect without a valid client certificate signed by our internal CA, API Gateway terminates the connection at the edge. The request never reaches the Lambda function, preventing unauthenticated traffic from consuming compute resources and inflating billing.
+If a client attempts to connect without a valid client certificate signed by your internal CA, API Gateway terminates the connection at the edge. The request never invokes the Lambda function, preventing unauthenticated traffic from consuming compute resources or inflating billing.
+
+### Critical Pitfall: Disable the Default `execute-api` Endpoint
+
+Enabling mTLS on a custom domain does **not** automatically disable the default `https://{api-id}.execute-api.{region}.amazonaws.com` endpoint. If you leave the default endpoint active, attackers can bypass your mTLS custom domain entirely.
+
+Disable it explicitly when deploying your API:
+
+```bash
+aws apigatewayv2 update-api \
+    --api-id abc123xyz \
+    --disable-execute-api-endpoint
+```
 
 ## Restricting the API Gateway Invocation Role
 
-By default, AWS SAM or the Serverless Framework grants API Gateway permission to invoke the Lambda function via resource-based policies attached to the function itself.
+By default, AWS SAM or the Serverless Framework grants API Gateway permission to invoke your Lambda function via resource-based policies attached to the function itself:
 
-`json
+```json
 {
   "Version": "2012-10-17",
   "Statement": [
@@ -43,24 +55,25 @@ By default, AWS SAM or the Serverless Framework grants API Gateway permission to
       "Resource": "arn:aws:lambda:us-east-1:123456789012:function:ProcessPayment",
       "Condition": {
         "ArnLike": {
-          "AWS:SourceArn": "arn:aws:execute-api:us-east-1:123456789012:api-id/*/*/*"
+          "AWS:SourceArn": "arn:aws:execute-api:us-east-1:123456789012:api-id/prod/POST/payments"
         }
       }
     }
   ]
 }
-`
+```
 
-We tightened the AWS:SourceArn condition to specify the exact HTTP method and route. If a developer accidentally misconfigures the gateway routing, the Lambda function rejects the invocation.
+Tighten the `AWS:SourceArn` condition to specify the exact stage, HTTP method, and route (`api-id/prod/POST/payments`) instead of `/*/*/*`. If a route is misconfigured later, the Lambda resource policy blocks unintended invocations.
 
-## Scoping Lambda Execution Roles
+## Scoping Lambda Execution Roles (No Wildcards)
 
-The most critical vulnerability in serverless environments occurs when Lambda execution roles possess overly broad permissions. If an attacker exploits an application vulnerability inside the Lambda function, they inherit the function's IAM role.
+The most severe blast radius in serverless environments occurs when Lambda execution roles carry wildcard permissions. If an attacker exploits an application dependency inside the Lambda function, they inherit the function's IAM role.
 
-We audited the existing execution roles and removed all wildcard (*) resources. 
+Audit your execution roles and remove all wildcard (`*`) resources.
 
 Before:
-`json
+
+```json
 {
   "Effect": "Allow",
   "Action": [
@@ -69,10 +82,11 @@ Before:
   ],
   "Resource": "*"
 }
-`
+```
 
 After:
-`json
+
+```json
 {
   "Effect": "Allow",
   "Action": [
@@ -81,8 +95,15 @@ After:
   ],
   "Resource": "arn:aws:dynamodb:us-east-1:123456789012:table/ProductionPayments"
 }
-`
+```
 
-We also implemented iam:PassedToService restrictions and removed iam:PassRole entirely. A Lambda function designed to write to DynamoDB does not need permission to list S3 buckets or describe EC2 instances. 
+Also remove `iam:PassRole` unless the function explicitly provisions resources, and add `iam:PassedToService` conditions where needed. A Lambda function that writes to DynamoDB has no reason to list S3 buckets or describe EC2 instances.
 
-Building a zero-trust serverless architecture requires treating every Lambda function as a distinct entity with its own minimal privilege boundary. When properly configured, a compromised function yields nothing beyond its immediate, narrow scope.
+## Zero-Trust API Gateway Checklist
+
+1. **Enforce mTLS** on a Regional custom domain with an S3-versioned CA trust store.
+2. **Disable `execute-api`** (`--disable-execute-api-endpoint`) so traffic cannot bypass mTLS.
+3. **Pin `AWS:SourceArn`** in the Lambda resource policy to the exact stage, method, and path.
+4. **Eliminate `*` resources** in Lambda execution roles and store any third-party credentials in AWS Secrets Manager with short-lived IAM access rather than environment variables.
+
+Building a zero-trust serverless perimeter means treating every Lambda function as an isolated workload with its own minimal privilege boundary. If you are building secure backend infrastructure or DevSecOps pipelines, explore my [DevSecOps & Cloud Security](https://rounakneema.in/freelance/devsecops) work or [PipelineForge](https://pipelineforge.rounakneema.in/).
