@@ -103,7 +103,7 @@ func GenerateSelfSignedCerts() error {
                         <div className="lg:col-span-8 brutalist-border p-8 bg-[#050505] hover:-translate-y-1 hover:border-[#ffb800] transition-all duration-300">
                             <h3 className="text-lg font-bold tracking-tight text-[#fff] mb-4">Algorithmic Fast-Path</h3>
                             <p className="text-gray-300 leading-relaxed mb-6">
-                                We implemented a fast-path filter using the Aho-Corasick string matching algorithm. This automaton searches for a large dictionary of high-entropy prefixes (e.g., \`sk_live_\`, \`xoxb-\`, \`BEGIN RSA\`) in a single pass over the log line. Time complexity drops to <code>O(N + M + Z)</code> where N is text length.
+                                We implemented a fast-path filter using the Aho-Corasick string matching algorithm. This automaton searches for a large dictionary of high-entropy prefixes (e.g., <code className="text-[#ffb800]">sk_live_</code>, <code className="text-[#ffb800]">xoxb-</code>, <code className="text-[#ffb800]">BEGIN RSA</code>) in a single pass over the log line. Time complexity drops to <code>O(N + M + Z)</code> where N is text length.
                             </p>
                             <p className="text-gray-300 leading-relaxed">
                                 Only if the automaton triggers a match does the line advance to the expensive Regex Engine and Context Scorer. This reduces CPU load by ~92% on typical application logs.

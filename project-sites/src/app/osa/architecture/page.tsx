@@ -64,7 +64,7 @@ export default function OSAArchitecturePage() {
                                             the control plane intercepts the request.
                                         </p>
                                         <p>
-                                            It dynamically injects the LogShield Sidecar container and required shared volumes (\`shared-logs\`, \`sidecar-data\`) directly into the Pod specification. 
+                                            It dynamically injects the LogShield Sidecar container and required shared volumes (<code className="bg-white/5 px-1.5 py-0.5 rounded text-[#ffb800]">shared-logs</code>, <code className="bg-white/5 px-1.5 py-0.5 rounded text-[#ffb800]">sidecar-data</code>) directly into the Pod specification. 
                                             This zero-config approach ensures that the primary application requires no code changes to have its logs securely audited and masked.
                                         </p>
                                     </div>

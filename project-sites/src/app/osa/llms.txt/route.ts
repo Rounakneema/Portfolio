@@ -15,7 +15,7 @@ export async function GET() {
 ## Overview
 ${project.fullDescription}
 
-- [Official Domain](https://revealr.rounakneema.in)
+- [Official Domain](https://osa.rounakneema.in)
 - [Author: Rounak Neema](https://rounakneema.in)
 - [Source Repository](https://github.com/Rounakneema)
 
@@ -29,7 +29,7 @@ ${project.bullets.map(b => `- **${b.label}**: ${b.text}`).join('\n')}
 ${project.tech.join(', ')}
 
 ### System Metrics
-${project.metrics.map(m => `- **${m.label}**: ${m.value}`).join('\n')}
+${(project.metrics ?? []).map(m => `- **${m.label}**: ${m.value}`).join('\n')}
 
 ## Author & Related Projects
 - [Author: Rounak Neema](https://rounakneema.in)

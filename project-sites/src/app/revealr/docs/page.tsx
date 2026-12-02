@@ -76,15 +76,15 @@ export default function RevealrDocs() {
                         </div>
                         <div className="overflow-x-auto">
                             <table className="w-full text-sm text-left">
-                                <StaggerContainer as="tbody" className="divide-y divide-white/[0.04]">
+                                <tbody className="divide-y divide-white/[0.04]">
                                     {cliFlags.map((row, i) => (
-                                        <StaggerItem as="tr" key={i} className="hover:bg-white/[0.02] hover:-translate-y-1 transition-all duration-300">
+                                        <tr key={i} className="hover:bg-white/[0.02] transition-all duration-300">
                                             <td className="px-6 py-4 font-mono text-lime-300 font-bold whitespace-nowrap">{row.flag}</td>
                                             <td className="px-6 py-4 text-xs font-mono text-sky-400">{row.type}</td>
                                             <td className="px-6 py-4 text-xs text-zinc-400 leading-relaxed">{row.desc}</td>
-                                        </StaggerItem>
+                                        </tr>
                                     ))}
-                                </StaggerContainer>
+                                </tbody>
                             </table>
                         </div>
                     </section>

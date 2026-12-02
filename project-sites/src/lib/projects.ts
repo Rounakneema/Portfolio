@@ -33,6 +33,8 @@ export type Project = {
         output: TerminalLine[];
     };
     metrics?: { label: string; value: string }[];
+    features?: string[];
+    github?: string;
     tech: string[];
 };
 
@@ -136,11 +138,11 @@ export const projects: Project[] = [
         challenge:
             'Security analytics in air-gapped environments is extremely difficult without heavy runtime dependencies like ELK or Splunk.',
         solution:
-            'Single-binary offline security auditor with built-in statistical detection engines (Z-Score & Markov Chains) â€” no runtime dependencies required.',
+            'Single-binary offline security auditor with built-in statistical detection engines (Z-Score and Markov Chains) and zero runtime dependencies.',
         fullDescription:
             'OSA (Offline Security Auditor) is an air-gapped security analytics engine compiled as a single Go binary. It performs log ingestion and statistical anomaly detection without any runtime dependencies, making it ideal for isolated secure zones. It supports real-time streaming and historical batch analysis. Detection engines include Z-Score analysis for statistical outliers and Markov Chain models for behavioral sequential deviations. It reduced false positives by 38% in tests compared to baseline methods.',
         bullets: [
-            { label: 'Core Innovation', text: 'Zero-dependency single binary architecture â€” runs anywhere Go compiles to (<200ms latency).' },
+            { label: 'Core Innovation', text: 'Zero-dependency single binary architecture that runs anywhere Go compiles (<200ms latency).' },
             { label: 'Detection Engines', text: 'Statistical anomaly detection using Z-Score, Probability Matrices, and Markov Chains.' },
             { label: 'Log Pipeline', text: 'Dual-mode log ingestion pipeline supporting historical backfill and real-time monitoring across 5 sources.' },
             { label: 'Target Use Case', text: 'High-security isolated air-gapped environments where cloud SIEMs are inaccessible.' },

@@ -320,6 +320,21 @@ export const projectFaqs: Record<string, FaqItem[]> = {
       question: "Who benefits most from using OSA?",
       answer: "Defense contractors, banking infrastructure auditors, compliance officers, and security teams managing isolated, air-gapped server environments.",
       category: "Target Audience"
+    },
+    {
+      question: "How does OSA deploy inside Kubernetes without modifying application code?",
+      answer: "OSA uses a Mutating Admission Webhook that watches namespaces labeled with logshield.io/enabled=true. When a Pod is created, the controller injects the LogShield sidecar and shared log volumes automatically, sanitizing application logs before Fluent Bit or Loki ships them.",
+      category: "Features & Use Cases"
+    },
+    {
+      question: "What is the Secret Confidence Score (SCS) and how does it avoid false positives?",
+      answer: "SCS combines an O(N) Aho-Corasick pre-filter, contextual proximity analysis (weighing terms like password= against safe identifiers like trace_id=), 600+ regex patterns, and Shannon entropy scoring into a 0-100 confidence score. Only tokens scoring 80 or above are redacted.",
+      category: "How It Works"
+    },
+    {
+      question: "How does SecretLineage track leaked credentials without exposing plaintext?",
+      answer: "When OSA redacts a secret, it computes a keyed HMAC fingerprint and stores the encrypted original in a local SQLite vault (SecureReveal). Every occurrence of that secret across services receives the same fingerprint so teams can map blast radius without viewing plaintext.",
+      category: "Trust & Security"
     }
   ],
 
