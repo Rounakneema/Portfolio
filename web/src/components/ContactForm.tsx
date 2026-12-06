@@ -66,7 +66,9 @@ export function ContactForm() {
             }
             setSent(true);
             const analytics = window as Window & { gtag?: (...args: unknown[]) => void };
-            analytics.gtag?.('event', 'generate_lead', { service: form.service, lead_type: 'freelance' });
+            if (window.location.hostname === 'rounakneema.in' || window.location.hostname.endsWith('.rounakneema.in')) {
+                analytics.gtag?.('event', 'generate_lead', { service: form.service, lead_type: 'freelance', contact_method: 'contact_form' });
+            }
         } catch {
             setError('The form didn’t confirm your submission. Use the email link below to send the same brief.');
         } finally {
@@ -106,7 +108,7 @@ export function ContactForm() {
             {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
             <div className="flex flex-wrap items-center gap-4">
                 <button type="submit" disabled={submitting} className="rounded-lg bg-black px-5 py-3 text-sm font-bold text-white disabled:opacity-50">{submitting ? 'Sending…' : 'Send project inquiry'}</button>
-                <a href={mailto} className="text-sm underline">Use email instead</a>
+                <a href={mailto} data-analytics-event="freelance_contact_click" data-lead-type="freelance" className="text-sm underline">Use email instead</a>
                 {error && <button type="button" className="text-sm underline" onClick={async () => {
                     try { await navigator.clipboard.writeText(brief); setCopied(true); }
                     catch { setError('Couldn’t copy the brief. You can still open it in your email app.'); }
