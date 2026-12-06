@@ -58,7 +58,7 @@ export default function SoftwareDevelopmentServicesPage() {
 
                     <div className="flex flex-wrap gap-4">
                         <Link
-                            href="/contact?service=backend"
+                            href="/contact?service=backend#freelance"
                             className="bg-black text-white px-7 py-3.5 rounded-full font-bold text-sm tracking-wide hover:bg-zinc-800 transition-all shadow-md flex items-center gap-2 group"
                         >
                             HIRE FOR BACKEND WORK <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -203,7 +203,7 @@ export default function SoftwareDevelopmentServicesPage() {
                         Let's scope your technical requirements and deliver a fast, reliable, containerized service.
                     </p>
                     <Link
-                        href="/contact?service=backend"
+                        href="/contact?service=backend#freelance"
                         className="inline-flex items-center gap-2 bg-white text-black px-8 py-4 rounded-full font-bold text-sm hover:bg-gray-200 transition-all shadow-lg"
                     >
                         START BACKEND INTAKE <ArrowRight className="w-4 h-4" />

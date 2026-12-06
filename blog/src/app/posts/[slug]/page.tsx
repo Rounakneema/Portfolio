@@ -37,6 +37,8 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
     return {
         title: post.title,
         description: post.excerpt,
+        alternates: { canonical: `https://rounakneema.in/blog/posts/${post.slug}` },
+        robots: { index: true, follow: true, 'max-image-preview': 'large' },
     };
 }
 
@@ -102,8 +104,8 @@ export default async function PostPage({ params }: PostPageProps) {
                                 <div className="flex items-center gap-2">
                                     <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
                                     <span className="text-gray-500">AUTHOR:</span>
-                                    <a href="https://rounakneema.vercel.app" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline hover:text-blue-800 transition-colors">
-                                        ROUNAK
+                                    <a href="https://rounakneema.in/portfolio" className="text-blue-600 hover:underline hover:text-blue-800 transition-colors">
+                                        ROUNAK NEEMA
                                     </a>
                                 </div>
                                 <span>//</span>

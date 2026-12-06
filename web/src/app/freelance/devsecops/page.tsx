@@ -58,7 +58,7 @@ export default function DevSecOpsServicesPage() {
 
                     <div className="flex flex-wrap gap-4">
                         <Link
-                            href="/contact?service=devsecops"
+                            href="/contact?service=devsecops#freelance"
                             className="bg-black text-white px-7 py-3.5 rounded-full font-bold text-sm tracking-wide hover:bg-zinc-800 transition-all shadow-md flex items-center gap-2 group"
                         >
                             HIRE FOR DEVSECOPS <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -203,7 +203,7 @@ export default function DevSecOpsServicesPage() {
                         Automate your deployments with fast, secure, distroless pipelines.
                     </p>
                     <Link
-                        href="/contact?service=devsecops"
+                        href="/contact?service=devsecops#freelance"
                         className="inline-flex items-center gap-2 bg-white text-black px-8 py-4 rounded-full font-bold text-sm hover:bg-gray-200 transition-all shadow-lg"
                     >
                         START DEVSECOPS INTAKE <ArrowRight className="w-4 h-4" />

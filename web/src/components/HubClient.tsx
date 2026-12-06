@@ -35,20 +35,19 @@ export function HubClient() {
             {/* Hero Section */}
             <header className="mb-16 text-center max-w-4xl mx-auto mt-20">
 
-                <h1 className="animate-scale-in opacity-0-init delay-100 text-4xl md:text-6xl lg:text-7xl font-black mb-6 tracking-tighter leading-none"
+                <h1 className="text-4xl md:text-6xl lg:text-7xl font-black mb-6 tracking-tighter leading-none"
                 >
                     ROUNAK NEEMA
                 </h1>
 
-                <h2 className="animate-fade-in opacity-0-init delay-300 text-xl md:text-2xl text-zinc-800 font-bold mb-6 tracking-tight"
+                <h2 className="text-xl md:text-2xl text-zinc-800 font-bold mb-6 tracking-tight"
                 >
-                    DevOps, Security Engineer & Penetration Tester
+                    DevOps, Cloud &amp; Secure Software Delivery
                 </h2>
 
-                <p className="animate-fade-in opacity-0-init delay-400 text-lg text-zinc-600 max-w-2xl mx-auto leading-relaxed mb-10"
+                <p className="text-lg text-zinc-600 max-w-2xl mx-auto leading-relaxed mb-10"
                 >
-                    I build cloud-native systems, security tooling, and automation.
-                    <br className="hidden md:block" /> This site documents my projects, engineering write-ups, and portfolio.
+                    Final-year B.Tech Computer Science student at NMIMS, graduating in June 2027. I build deployment pipelines, Go systems, and cloud projects. Open to a six-month internship and willing to relocate anywhere in India.
                 </p>
 
                 {/* Proof Strip */}
@@ -58,16 +57,16 @@ export function HubClient() {
                     transition={{ delay: 0.5 }}
                     className="flex flex-wrap justify-center gap-4 md:gap-8 text-xs md:text-sm font-bold text-zinc-500 uppercase tracking-wider mb-8"
                 >
-                    <div className="flex items-center gap-2 hover:text-emerald-700 transition-colors cursor-default">
-                        <Shield className="w-4 h-4 text-emerald-600" /> 100+ CTF Challenges Solved
-                    </div>
+                    <Link href="/projects/pipelineforge" className="flex items-center gap-2 hover:text-emerald-700 transition-colors">
+                        <Shield className="w-4 h-4 text-emerald-600" /> View PipelineForge
+                    </Link>
                     <div className="w-1.5 h-1.5 bg-zinc-300 rounded-full my-auto hidden md:block"></div>
-                    <div className="flex items-center gap-2 hover:text-blue-700 transition-colors cursor-default">
-                        <Terminal className="w-4 h-4 text-blue-600" /> Go-Based Security Tooling
-                    </div>
+                    <a href="https://github.com/pg-sharding/spqr/pull/1992" className="flex items-center gap-2 hover:text-blue-700 transition-colors">
+                        <Terminal className="w-4 h-4 text-blue-600" /> Merged SPQR PR #1992
+                    </a>
                     <div className="w-1.5 h-1.5 bg-zinc-300 rounded-full my-auto hidden md:block"></div>
                     <div className="flex items-center gap-2 hover:text-purple-700 transition-colors cursor-default">
-                        <Cpu className="w-4 h-4 text-purple-600" /> Cloud + Pentesting Focus
+                        <Cpu className="w-4 h-4 text-purple-600" /> Kubernetes · GitHub Actions
                     </div>
                 </motion.div>
 
@@ -129,14 +128,14 @@ export function HubClient() {
                         href="/freelance"
                         className="px-6 py-4 rounded-full bg-emerald-500 text-black hover:bg-emerald-400 font-bold tracking-wide transition-all shadow-md hover:scale-105 flex items-center gap-2 text-sm md:text-base"
                     >
-                        FREELANCE SERVICES <ArrowUpRight className="w-4 h-4" />
+                        DISCUSS A FREELANCE PROJECT <ArrowUpRight className="w-4 h-4" />
                     </Link>
 
                     <Link
-                        href="/contact"
+                        href="/contact#hiring"
                         className="px-6 py-3 rounded-full bg-white border border-zinc-200 hover:border-black font-bold text-zinc-600 hover:text-black transition-all hover:shadow-md flex items-center gap-2 text-sm"
                     >
-                        CONTACT &amp; HIRE
+                        CONTACT FOR HIRING
                     </Link>
 
                     <div className="flex gap-2">

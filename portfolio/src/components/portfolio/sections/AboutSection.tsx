@@ -15,13 +15,13 @@ export function AboutSection() {
                 >
                     <h2 className="text-2xl font-bold mb-6">INTRODUCTION</h2>
                     <p className="text-secondary leading-relaxed mb-6 font-medium">
-                        I am an early-career DevOps Engineer and Penetration Tester with hands-on experience in cloud infrastructure, security automation, and offensive security labs. I specialize in building secure CI/CD pipelines and conducting vulnerability assessments across cloud-native environments.
+                        I’m a final-year computer science student focused on DevOps, cloud infrastructure, and site reliability. For PipelineForge, I put together a CI/CD demo with GitHub Actions, Docker, Trivy, Helm, and Kubernetes.
                     </p>
                     <p className="text-secondary leading-relaxed mb-6 text-sm">
-                        Unlike typical students, I don't just study theory. I build and break real infrastructure in my home lab. I have extensive hands-on experience deploying Kubernetes clusters, writing custom security tools in Go, and simulating Red Team operations in controlled environments.
+                        I added four request-throughput metrics to the SPQR PostgreSQL router. The maintainers merged the change in February 2026.
                     </p>
                     <p className="text-secondary leading-relaxed mb-6 text-sm border-l-2 border-accent pl-4">
-                        <strong className="text-black">Goal:</strong> Seeking an internship or entry-level role as a DevOps Engineer, Security Engineer, or Penetration Tester where I can contribute to infrastructure defense and automation.
+                        <strong className="text-black">Goal:</strong> I’m looking for a six-month internship where I can help automate deployments, improve what teams can see about their systems, and learn from code reviews.
                     </p>
                 </motion.div>
             </div>
@@ -38,15 +38,15 @@ export function AboutSection() {
                     <div className="space-y-6">
                         <div className="flex justify-between border-b border-gray-100 pb-2">
                             <span className="font-mono text-xs text-gray-400">EDUCATION</span>
-                            <span className="font-bold text-sm text-right">NMIMS University<br /><span className="text-secondary font-normal">B.Tech CS (3rd Year)</span></span>
+                            <span className="font-bold text-sm text-right">NMIMS University<br /><span className="text-secondary font-normal">B.Tech CS · June 2027</span></span>
                         </div>
                         <div className="flex justify-between border-b border-gray-100 pb-2">
                             <span className="font-mono text-xs text-gray-400">FOCUS</span>
-                            <span className="font-bold text-sm text-right">DevOps<br />Cybersecurity<br />Pentesting</span>
+                            <span className="font-bold text-sm text-right">DevOps &amp; Cloud<br />Site Reliability<br />Cybersecurity</span>
                         </div>
                         <div className="flex justify-between border-b border-gray-100 pb-2">
                             <span className="font-mono text-xs text-gray-400">LOCATION</span>
-                            <span className="font-bold text-sm text-right">Shirpur, India</span>
+                            <span className="font-bold text-sm text-right">India · Open to relocation</span>
                         </div>
                     </div>
                     <div className="mt-8">

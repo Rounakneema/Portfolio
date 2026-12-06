@@ -2,18 +2,26 @@ export type PageType = 'home' | 'portfolio' | 'projects' | 'blog' | 'post' | 'fr
 
 const baseNodes = {
   "freelanceService": {
-    "@type": "ProfessionalService",
+    "@type": "Service",
     "@id": "https://rounakneema.in/freelance#service",
     "url": "https://rounakneema.in/freelance",
-    "name": "Rounak Neema — Freelance Software & Security Engineering",
+    "name": "Rounak Neema | Freelance Software Engineering",
     "provider": {
       "@id": "https://rounakneema.in/#person"
     },
-    "description": "High-reliability software development, authorized cybersecurity assessments, GitOps DevSecOps automation, and document AI systems.",
+    "description": "Freelance websites, web apps and app prototypes, AI workflow automation, backend integrations, cloud deployment and defensive security reviews.",
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
       "name": "Freelance Engineering Services",
       "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Websites, Web Apps and App Prototypes",
+            "url": "https://rounakneema.in/freelance"
+          }
+        },
         {
           "@type": "Offer",
           "itemOffered": {
