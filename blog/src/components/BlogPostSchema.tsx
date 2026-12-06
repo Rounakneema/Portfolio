@@ -1,4 +1,4 @@
-import { Post } from '@/lib/posts';
+import { blogAuthor, type Post } from '@/lib/posts';
 
 interface BlogPostSchemaProps {
     post: Post;
@@ -9,33 +9,28 @@ export default function BlogPostSchema({ post, url }: BlogPostSchemaProps) {
     const jsonLd = {
         '@context': 'https://schema.org',
         '@type': 'BlogPosting',
-        '@id': `${url}/#blogposting`,
-        'mainEntityOfPage': {
-            '@type': 'WebPage',
-            '@id': url
+        '@id': `${url}#blogposting`,
+        mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+        headline: post.title,
+        description: post.excerpt,
+        datePublished: post.publishedDate,
+        dateModified: post.modifiedDate,
+        author: {
+            '@type': 'Person',
+            '@id': blogAuthor.id,
+            name: blogAuthor.name,
+            url: blogAuthor.url,
         },
-        'headline': post.title,
-        'description': post.excerpt,
-        'datePublished': post.date,
-        'dateModified': post.date, // Assuming no separate modified date for now
-                'author': {
-            '@id': 'https://rounakneema.in/#person'
-        },
-        
-        'isPartOf': {
-            '@id': 'https://rounakneema.in/blog/#blog'
-        },
-        
-        'image': post.coverImage ? `https://rounakneema.in${post.coverImage}` : 'https://rounakneema.in/og-image.png',
-        'url': url,
-        'keywords': post.tags
+        isPartOf: { '@id': 'https://rounakneema.in/blog#blog' },
+        image: post.cover ? new URL(post.cover.path, url).href : undefined,
+        url,
+        keywords: post.tags,
     };
 
     return (
         <script
             type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
         />
     );
 }
-

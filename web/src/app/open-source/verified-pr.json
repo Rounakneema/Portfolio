@@ -1,0 +1,10 @@
+{
+  "repository": "pg-sharding/spqr",
+  "number": 1992,
+  "title": "Add RPS metric tracking to spqr-console",
+  "url": "https://github.com/pg-sharding/spqr/pull/1992",
+  "author": "Rounakneema",
+  "approvedBy": "Denchick",
+  "mergedBy": "reshke",
+  "mergedAt": "2026-02-16T17:59:14Z"
+}

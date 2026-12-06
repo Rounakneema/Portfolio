@@ -4,6 +4,7 @@ import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/shared
 import { ProjectJsonLd } from '@/components/ProjectJsonLd';
 
 export const metadata: Metadata = {
+    alternates: { canonical: 'https://osa.rounakneema.in/decisions' },
     title: 'OSA - Engineering Decisions',
     description: 'Deep dive into the technical trade-offs, offline-first design choices, and performance metrics.',
 };

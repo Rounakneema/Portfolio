@@ -1,90 +1,51 @@
-﻿---
-title: "Distroless vs Alpine for Go: Why We Switched"
+---
+title: "Distroless vs Alpine vs Scratch for Go Containers"
 date: "2025-02-04"
 tags: ["Go", "Docker", "Architecture", "Security"]
-excerpt: "Comparing Distroless, Alpine, and FROM scratch for Go microservices: how gcr.io/distroless/static-debian12 cut image size by 99% and eliminated OS CVEs."
+excerpt: "How to pick a runtime image for Go: compare static services, CGO workloads, TLS trust, image size, and production debugging trade-offs."
+cover:
+  path: "/blog/images/go-container-base-images.webp"
+  alt: "Conceptual illustration of three container base images with decreasing layers: Alpine, Distroless, and scratch."
+  width: 1440
+  height: 810
 ---
 
-When building Docker images for Go applications, developers historically defaulted to Alpine Linux. Alpine is small, fast, and familiar. However, bundling a full Linux distribution (even a lightweight one) inside a container designed to run a statically compiled binary introduces unnecessary risks and bloat.
+For a static Go HTTP service that calls other services over HTTPS, I would try Distroless Static first. It gives you the system CA bundle without shipping a shell. If the service needs a native library, start by identifying that dependency: a smaller image is not useful if it cannot start, resolve names, or connect over TLS.
 
-We migrated the [MetroMind](https://metromind.rounakneema.in/) microservice architecture from Alpine-based images to Google's Distroless (`gcr.io/distroless/static-debian12`) and `FROM scratch` containers. This single architectural decision shrank our image sizes from ~300MB to under 10MB and eliminated entire classes of OS-level vulnerabilities.
+## Choose by workload, not by language
 
-## Distroless vs Alpine vs Scratch for Go
+- **Static Go service with outbound HTTPS:** Distroless Static is a useful starting point. It includes CA certificates and timezone data, but not a shell or package manager. For an internal CA, make sure the runtime actually trusts it; the default public trust store is not enough.
+- **Static Go service with tightly controlled runtime inputs:** Try `scratch` when the binary can run without an OS userland and you know which files it needs. It ships no CA bundle or timezone database. You can copy those in explicitly or embed timezone data in the application, and use a numeric user ID to avoid needing a username lookup. Test anything that expects to write to a filesystem path.
+- **CGO or native-library workload:** Match the runtime to the binary and its shared libraries. Alpine uses musl, so a binary dynamically linked against glibc will not run on stock Alpine. A matching Debian runtime or a Distroless base with the required libraries can be a better fit. If you disable CGO, verify that packages still build and that DNS, identity lookup, and any native-backed features behave as expected.
+- **Service with a temporary need for a shell or package-installed tools:** A compatible Alpine runtime can simplify that setup. Check whether the shell is a runtime dependency or only a debugging convenience. Those are different requirements.
 
-If you are deciding between `alpine:latest`, `gcr.io/distroless/static-debian12`, and `FROM scratch` for Go services, here is how they compare in production:
+## An example for a static service
 
-| Feature | `alpine:latest` | `gcr.io/distroless/static-debian12` | `FROM scratch` |
-| :--- | :--- | :--- | :--- |
-| **Base Image Size** | ~7.8 MB + Go binary | ~2.4 MB + Go binary | 0 MB + Go binary |
-| **Shell (`/bin/sh`)** | Yes | No | No |
-| **Package Manager (`apk`)** | Yes | No | No |
-| **CA Certificates** | Included | Included | Must copy manually |
-| **Timezone (`tzdata`)** | Optional package | Included | Must copy manually |
-| **Non-root User** | Manual setup | Built-in (`:nonroot`) | Manual `USER` + `/etc/passwd` |
-| **OS-level CVE Surface** | musl + BusyBox + apk | Minimal (CA certs + tzdata) | Zero |
-
-## The Alpine Tax
-
-A standard Go Dockerfile usually looks like this:
+This multi-stage build keeps the Go toolchain out of the final image. The example assumes an application module at the build context root that builds successfully with CGO disabled. Use a supported Go version that matches the project, and pin approved base-image digests in deployment builds.
 
 ```dockerfile
-FROM golang:1.22 AS builder
-WORKDIR /src
-COPY . .
-RUN go build -o myapp main.go
-
-FROM alpine:latest
-WORKDIR /app
-COPY --from=builder /src/myapp .
-CMD ["./myapp"]
-```
-
-While `alpine:latest` adds under 8MB, it ships with a package manager (`apk`), a shell (`/bin/sh`), and standard BusyBox utilities. If an attacker achieves remote code execution (RCE) in your application, they land in an environment equipped with the tools necessary to download payloads, map the network, and pivot.
-
-Furthermore, container scanners regularly flag Alpine base images for CVEs in `musl` or `libcrypto` libraries. Triaging OS-level vulnerabilities wastes engineering time when a static Go binary does not require an OS userland.
-
-## Moving to `gcr.io/distroless/static-debian12`
-
-Go binaries compile statically. They contain their own runtime and do not require external dependencies like `libc` unless you specifically link C libraries using CGO.
-
-By disabling CGO during the build phase, you generate a standalone binary that runs directly on the Linux kernel without an OS abstraction layer:
-
-```dockerfile
-FROM golang:1.22 AS builder
+FROM golang:1.25 AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
 COPY . .
-# Disable CGO for a fully static binary
-RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags="-w -s" -o myapp main.go
+RUN CGO_ENABLED=0 go build -trimpath -o /service .
 
-# Use a non-root distroless base
-FROM gcr.io/distroless/static-debian12:nonroot
-COPY --from=builder /src/myapp /myapp
-USER nonroot:nonroot
-ENTRYPOINT ["/myapp"]
+FROM gcr.io/distroless/static-debian13:nonroot
+COPY --from=build /service /service
+ENTRYPOINT ["/service"]
 ```
 
-The `gcr.io/distroless/static-debian12:nonroot` image contains only the minimum required to run a static binary: CA certificates for outbound HTTPS requests, timezone data, and a non-root user (`65532`). It lacks a shell and a package manager. If an attacker exploits the application, they cannot spawn `/bin/sh` or install tools.
+The array form of `ENTRYPOINT` matters: Distroless has no shell to interpret a command string. For a `scratch` variant, keep the builder and swap the runtime stage only after checking what the service reads at startup and at runtime.
 
-## The `FROM scratch` Alternative
+## What a smaller runtime does and doesn't buy you
 
-For internal Go microservices that do not make outbound TLS calls (which require CA certificates) or need `tzdata`, you can build directly `FROM scratch`:
+Removing the compiler, shell, and unused packages reduces what is shipped. It does not fix vulnerabilities in the Go standard library, application dependencies, or copied runtime files. An image scanner finding zero known issues is not proof of safety. Scan application dependencies and the image, rebuild regularly, and combine the image choice with least privilege and a restricted runtime configuration.
 
-```dockerfile
-FROM scratch
-COPY --from=builder /src/myapp /myapp
-ENTRYPOINT ["/myapp"]
-```
+For a fair size comparison, build the same application revision for the same platform, then compare the final images using the same metric. Compressed transfer size and unpacked local size answer different questions. A build that moves the compiler into a separate stage and changes the runtime base at the same time cannot attribute the whole size difference to Distroless.
 
-`FROM scratch` is an empty container. The final image size matches the exact byte size of your stripped Go binary.
+## Debug and validate before switching
 
-## How to Debug Distroless Containers
+Test startup as the final user, HTTP health checks, DNS, public and private TLS trust, timezones, filesystem writes, and graceful shutdown. Prefer structured logs, metrics, and tracing for everyday troubleshooting. If you need a shell, use a Distroless debug variant in a controlled environment or a Kubernetes ephemeral debug container where your access policy permits it, rather than shipping a shell in every release.
 
-The most common objection to dropping Alpine is losing `docker exec -it <container> /bin/sh` or `kubectl exec`. In practice, removing interactive shells improved our observability discipline:
-
-1. **Use Kubernetes Ephemeral Debug Containers:** Run `kubectl debug -it <pod> --image=busybox:1.36 --target=<container>` to attach a temporary troubleshooting shell to the same process namespace without shipping a shell in production.
-2. **Use the `:debug` tag in staging:** `gcr.io/distroless/static-debian12:debug-nonroot` includes a BusyBox shell for staging environments while keeping the exact same runtime layout.
-3. **Emit structured logs and metrics:** Rely on JSON logs, Prometheus `/metrics`, and OpenTelemetry traces instead of exec'ing into live pods.
-
-For a deeper look at how we structured our Go services and telemetry around these containers, see the [MetroMind Architecture](https://metromind.rounakneema.in/architecture) breakdown.
+[Docker's multi-stage build guide](https://docs.docker.com/build/building/multi-stage/) and the [Distroless image documentation](https://github.com/GoogleContainerTools/distroless) are useful references. For a separate engineering example of container build checks and Kubernetes rollout design, see [PipelineForge](/projects/pipelineforge).

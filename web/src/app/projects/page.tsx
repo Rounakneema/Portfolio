@@ -1,25 +1,11 @@
+import { pageMetadata } from '@/lib/seo';
 import { Navbar } from '@/components/portfolio/layout/Navbar';
 import { Footer } from '@/components/portfolio/layout/Footer';
 import { ProjectsHubClient } from '@/components/ProjectsHubClient';
 import { projects } from '@/lib/projects';
 import JsonLd from '@/components/JsonLd';
 
-export const metadata = {
-    title: 'Engineering Projects | Rounak Neema',
-    description: 'A collection of engineering projects spanning high-performance network scanning, offline security analytics, DevOps tooling, and microservices platforms.',
-    alternates: { canonical: 'https://rounakneema.in/projects' },
-    openGraph: {
-        title: 'Engineering Projects | Rounak Neema',
-        description: 'A collection of engineering projects spanning high-performance network scanning, offline security analytics, DevOps tooling, and microservices platforms.',
-        url: 'https://rounakneema.in/projects',
-        siteName: 'Rounak Neema',
-        type: 'website',
-    },
-    robots: {
-        index: true,
-        follow: true,
-    },
-};
+export const metadata = pageMetadata("/projects", "Engineering Projects | Rounak Neema", "Project case studies in DevOps, defensive security, Go and applied AI. See what Rounak built, how he tested it and where to inspect the code.");
 
 export default function ProjectsPage() {
     return (
@@ -53,7 +39,7 @@ export default function ProjectsPage() {
                     <h2 className="font-bold mb-2">Start with the work</h2>
                     <div className="grid gap-3 md:grid-cols-2">
                         <a href="/projects/pipelineforge" className="underline font-medium">PipelineForge: GitOps CI/CD on Kubernetes</a>
-                        <a href="https://github.com/pg-sharding/spqr/pull/1992" className="underline font-medium">Open source: merged SPQR router metrics PR</a>
+                        <a href="/open-source" className="underline font-medium">Open source: merged SPQR router metrics PR</a>
                     </div>
                 </section>
                 <ProjectsHubClient />

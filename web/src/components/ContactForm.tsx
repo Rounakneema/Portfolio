@@ -66,7 +66,9 @@ export function ContactForm() {
             }
             setSent(true);
             const analytics = window as Window & { gtag?: (...args: unknown[]) => void };
-            analytics.gtag?.('event', 'generate_lead', { service: form.service, lead_type: 'freelance' });
+            if (window.location.hostname === 'rounakneema.in') {
+                analytics.gtag?.('event', 'generate_lead', { service: form.service, lead_type: 'freelance' });
+            }
         } catch {
             setError('The form didn’t confirm your submission. Use the email link below to send the same brief.');
         } finally {

@@ -10,7 +10,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const posts = getAllPosts();
     const postEntries: MetadataRoute.Sitemap = posts.map((post) => ({
         url: `${baseUrl}/blog/posts/${post.slug}`,
-        lastModified: new Date(post.date),
         changeFrequency: 'weekly',
         priority: 0.7,
     }));
@@ -65,6 +64,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
             changeFrequency: 'monthly',
             priority: 0.9,
         },
+        ...['/hire', '/open-source', '/tools', '/tools/cidr-calculator', '/tools/kubernetes-rbac-viewer', '/tools/log-anomaly-visualizer'].map(path => ({ url: baseUrl + path })),
         ...freelanceEntries,
         {
             url: `${baseUrl}/projects`,

@@ -4,6 +4,7 @@ import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/shared
 import { ProjectJsonLd } from '@/components/ProjectJsonLd';
 
 export const metadata: Metadata = {
+    alternates: { canonical: 'https://osa.rounakneema.in/docs' },
     title: 'OSA - Documentation & Manifests',
     description: 'Raw engineering documentation, Kubernetes manifests, and sidecar injection YAMLs for OSA.',
 };

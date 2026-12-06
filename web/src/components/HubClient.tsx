@@ -61,8 +61,8 @@ export function HubClient() {
                         <Shield className="w-4 h-4 text-emerald-600" /> View PipelineForge
                     </Link>
                     <div className="w-1.5 h-1.5 bg-zinc-300 rounded-full my-auto hidden md:block"></div>
-                    <a href="https://github.com/pg-sharding/spqr/pull/1992" className="flex items-center gap-2 hover:text-blue-700 transition-colors">
-                        <Terminal className="w-4 h-4 text-blue-600" /> Merged SPQR PR #1992
+                    <a href="/open-source" className="flex items-center gap-2 hover:text-blue-700 transition-colors">
+                        <Terminal className="w-4 h-4 text-blue-600" /> Open source: merged SPQR PR #1992
                     </a>
                     <div className="w-1.5 h-1.5 bg-zinc-300 rounded-full my-auto hidden md:block"></div>
                     <div className="flex items-center gap-2 hover:text-purple-700 transition-colors cursor-default">
@@ -132,10 +132,10 @@ export function HubClient() {
                     </Link>
 
                     <Link
-                        href="/contact#hiring"
+                        href="/hire"
                         className="px-6 py-3 rounded-full bg-white border border-zinc-200 hover:border-black font-bold text-zinc-600 hover:text-black transition-all hover:shadow-md flex items-center gap-2 text-sm"
                     >
-                        CONTACT FOR HIRING
+                        VIEW HIRING PROFILE
                     </Link>
 
                     <div className="flex gap-2">
@@ -234,14 +234,14 @@ export function HubClient() {
                         <dt>What projects has Rounak Neema built?</dt>
                         <dd>
                             <ul>
-                                <li>Revealr â€” High-Speed Go Network Scanner</li>
-                                <li>OSA â€” Offline Security Auditor for Air-Gapped Environments</li>
-                                <li>MetroMind â€” Enterprise AI Document Intelligence Platform</li>
-                                <li>PipelineForge â€” GitOps DevSecOps CI/CD Pipeline Automation</li>
-                                <li>SortMail â€” AI Operating Layer for Professional Email</li>
-                                <li>Klarity â€” AI Repository Intelligence for Technical Recruiting</li>
-                                <li>AXIOM OS â€” Local-First Personal AI Operating System</li>
-                                <li>Dizzy â€” Voice-to-Figma AI Interface Builder</li>
+                                <li>Revealr • Go network inventory project</li>
+                                <li>OSA • Offline Security Auditor for Air-Gapped Environments</li>
+                                <li>MetroMind • Hackathon document intelligence project</li>
+                                <li>PipelineForge • GitOps DevSecOps CI/CD Pipeline Automation</li>
+                                <li>SortMail • AI Operating Layer for Professional Email</li>
+                                <li>DevContext.AI • Repository walkthroughs for students and developers</li>
+                                <li>AXIOM OS • Local-First Personal AI Operating System</li>
+                                <li>Dizzy • Voice-to-Figma AI Interface Builder</li>
                             </ul>
                         </dd>
                     </dl>
