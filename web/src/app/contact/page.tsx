@@ -6,12 +6,12 @@ import JsonLd from '@/components/JsonLd';
 import { ContactForm } from '@/components/ContactForm';
 
 export const metadata = {
-    title: 'Contact & Hire // Rounak Neema',
-    description: 'Direct inquiry channel and project intake for freelance software development, cybersecurity assessments, and DevSecOps engineering with Rounak Neema.',
+    title: 'Hiring and Freelance Contact | Rounak Neema',
+    description: 'Contact Rounak Neema about a six-month DevOps or cloud engineering internship in India, or use the separate form for freelance projects.',
     alternates: { canonical: 'https://rounakneema.in/contact' },
     openGraph: {
-        title: 'Contact & Project Intake // Rounak Neema',
-        description: 'Start a freelance project, schedule an authorized security audit, or commission a backend MVP with Rounak Neema. Guaranteed response within 24 hours.',
+        title: 'Hiring and Freelance Contact | Rounak Neema',
+        description: 'Contact Rounak Neema about an engineering opportunity or a separate freelance inquiry.',
         url: 'https://rounakneema.in/contact',
         siteName: 'Rounak Neema',
         type: 'website',
@@ -30,34 +30,41 @@ export default function ContactPage() {
 
             <div className="px-6 md:px-12 max-w-[1200px] mx-auto pt-28">
                 {/* Header */}
-                <header className="mb-14 pb-8 border-b border-gray-200">
+                <header id="hiring" className="scroll-mt-28 mb-14 pb-8 border-b border-gray-200">
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full mb-4 bg-emerald-50 border border-emerald-200">
                         <span className="relative flex h-2 w-2">
                             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                         </span>
                         <span className="font-mono text-xs font-bold tracking-widest text-emerald-800 uppercase">
-                            Guaranteed Response Within 24 Hours
+                            Open to a six-month internship
                         </span>
                     </div>
 
                     <h1 className="text-4xl md:text-6xl font-black tracking-tighter text-black leading-tight mb-6">
-                        START A PROJECT OR INQUIRY.
+                        Hiring and freelance inquiries
                     </h1>
 
                     <p className="text-lg md:text-xl text-gray-600 leading-relaxed font-normal max-w-2xl">
-                        Whether you need a high-performance backend built, an authorized security audit performed, or a CI/CD pipeline automated, let's discuss your scope and timeline.
+                        I&apos;m a final-year B.Tech Computer Science student at NMIMS (June 2027). I&apos;m looking for a six-month DevOps, cloud or SRE internship and can relocate anywhere in India.
+                    </p>
+                    <div className="flex flex-wrap gap-4 mt-5">
+                        <a href="mailto:rounakneema414@gmail.com?subject=Engineering%20internship%20opportunity" className="font-bold underline">Email about a role</a>
+                        <a href="/resume-sre.pdf" className="font-bold underline">DevOps résumé</a>
+                        <a href="#freelance" className="font-bold underline">Freelance project intake</a>
+                    </div>
+                    <p className="sr-only">Freelance inquiries can use the existing form below.
                     </p>
                 </header>
 
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-20">
+                <div id="freelance" className="scroll-mt-28 grid grid-cols-1 lg:grid-cols-12 gap-12 mb-20">
                     {/* Left: Contact Information & Direct Channels */}
                     <div className="lg:col-span-5 space-y-8">
                         <div>
                             <span className="font-mono text-xs font-bold text-gray-500 uppercase tracking-widest block mb-2">Direct Communication</span>
                             <h2 className="text-2xl font-black text-black mb-4">Direct Channels</h2>
                             <p className="text-gray-600 text-sm leading-relaxed mb-6">
-                                Reach out directly via email or connect on LinkedIn and GitHub. I respond to all serious project inquiries and technical consulting requests within one business day.
+                                Reach out directly via email or connect on LinkedIn and GitHub.
                             </p>
 
                             <div className="space-y-4">
@@ -132,9 +139,9 @@ export default function ContactPage() {
                     <div className="lg:col-span-7 space-y-8">
                         <div className="border border-gray-200 rounded-2xl p-8 bg-white shadow-sm">
                             <span className="font-mono text-xs font-bold text-blue-600 uppercase tracking-widest block mb-2">Project Intake Form</span>
-                            <h2 className="text-2xl font-black text-black mb-2">Submit Scope &amp; Requirements</h2>
+                            <h2 className="text-2xl font-black text-black mb-2">Tell me about your project</h2>
                             <p className="text-gray-600 text-sm leading-relaxed mb-6">
-                                Fill in your parameters below to generate a detailed project briefing. I will evaluate your stack and respond with a technical assessment and timeline within 24 hours.
+                                Tell me what you want to build or fix. Include a deadline and budget range if you have them. Please don’t include passwords, API keys or private customer data.
                             </p>
 
                             <ContactForm />

@@ -5,11 +5,11 @@ import { projects } from '@/lib/projects';
 import JsonLd from '@/components/JsonLd';
 
 export const metadata = {
-    title: 'Projects Hub // Rounak Neema',
+    title: 'Engineering Projects | Rounak Neema',
     description: 'A collection of engineering projects spanning high-performance network scanning, offline security analytics, DevOps tooling, and microservices platforms.',
     alternates: { canonical: 'https://rounakneema.in/projects' },
     openGraph: {
-        title: 'Projects Hub // Rounak Neema',
+        title: 'Engineering Projects | Rounak Neema',
         description: 'A collection of engineering projects spanning high-performance network scanning, offline security analytics, DevOps tooling, and microservices platforms.',
         url: 'https://rounakneema.in/projects',
         siteName: 'Rounak Neema',
@@ -49,6 +49,13 @@ export default function ProjectsPage() {
                     </div>
                 </header>
 
+                <section className="mb-8 border border-gray-200 rounded-xl p-5" aria-label="Start here">
+                    <h2 className="font-bold mb-2">Start with the work</h2>
+                    <div className="grid gap-3 md:grid-cols-2">
+                        <a href="/projects/pipelineforge" className="underline font-medium">PipelineForge: GitOps CI/CD on Kubernetes</a>
+                        <a href="https://github.com/pg-sharding/spqr/pull/1992" className="underline font-medium">Open source: merged SPQR router metrics PR</a>
+                    </div>
+                </section>
                 <ProjectsHubClient />
             </div>
 

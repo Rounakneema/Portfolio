@@ -58,7 +58,7 @@ export default function AiDevelopmentServicesPage() {
 
                     <div className="flex flex-wrap gap-4">
                         <Link
-                            href="/contact?service=ai"
+                            href="/contact?service=ai#freelance"
                             className="bg-black text-white px-7 py-3.5 rounded-full font-bold text-sm tracking-wide hover:bg-zinc-800 transition-all shadow-md flex items-center gap-2 group"
                         >
                             START AN AI INTAKE <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -203,7 +203,7 @@ export default function AiDevelopmentServicesPage() {
                         Integrate document intelligence and vector search with proven, predictable engineering.
                     </p>
                     <Link
-                        href="/contact?service=ai"
+                        href="/contact?service=ai#freelance"
                         className="inline-flex items-center gap-2 bg-white text-black px-8 py-4 rounded-full font-bold text-sm hover:bg-gray-200 transition-all shadow-lg"
                     >
                         START AI PROJECT INTAKE <ArrowRight className="w-4 h-4" />

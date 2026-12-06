@@ -24,12 +24,10 @@ export function LookingForSection() {
                         <h3 className="text-3xl font-bold mb-8">OPEN TO ROLES</h3>
                         <ul className="space-y-4">
                             {[
-                                'DevSecOps Engineer / Intern',
-                                'Cloud Security Engineer',
-                                'Red Teaming / Offensive Security',
-                                'Security Infrastructure Engineer',
-                                'DevOps Engineer',
-                                'Cybersecurity Analyst'
+                                'DevOps, Cloud & Site Reliability',
+                                'Cybersecurity',
+                                'Applied AI Engineering',
+                                'Backend Engineering (Go, Python, Java)'
                             ].map(role => (
                                 <li key={role} className="flex items-center gap-4 text-xl font-medium text-secondary">
                                     <CheckCircle2 className="w-6 h-6 text-green-500 shrink-0" />

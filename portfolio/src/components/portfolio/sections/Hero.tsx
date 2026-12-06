@@ -4,19 +4,19 @@ export function Hero() {
     const stats = [
         { value: '1st', label: 'Place @ Techfest', sub: 'CTF Competition', delayClass: 'delay-100' },
         { value: '100+', label: 'CTF Challenges', sub: 'Solved (THM/HTB)', delayClass: 'delay-200' },
-        { value: '12+', label: 'Microservices', sub: 'Docker & Go & AI', delayClass: 'delay-300' },
+        { value: '4', label: 'Router Metrics', sub: 'Merged SPQR contribution', delayClass: 'delay-300' },
     ];
 
     return (
         <header className="mb-20">
             <div className="flex flex-col lg:flex-row justify-between items-end border-b border-black pb-8 mb-8 gap-8">
                 <div>
-                    <div className="flex items-center gap-3 mb-6 animate-fade-in-up opacity-0-init">
+                    <div className="flex flex-wrap items-center gap-3 mb-6 animate-fade-in-up opacity-0-init">
                         <span className="mono-tag bg-blue-50 text-blue-600 border-blue-200">
-                            EARLY CAREER // STUDENT
+                            FINAL-YEAR B.TECH // NMIMS
                         </span>
                         <span className="mono-tag bg-green-50 text-green-600 border-green-200">
-                            OPEN TO INTERNSHIPS & ENTRY-LEVEL ROLES
+                            OPEN TO A SIX-MONTH INTERNSHIP
                         </span>
                     </div>
 
@@ -41,13 +41,13 @@ export function Hero() {
                         <div className="text-lg md:text-xl font-medium text-secondary animate-fade-in-up opacity-0-init delay-300">
                             <div className="flex items-center gap-3 mb-4 text-black">
                                 <span className="text-accent font-bold">&gt;</span>
-                                SECURITY & INFRASTRUCTURE ENGINEER (EARLY CAREER)
+                                DEVOPS &amp; CLOUD ENGINEERING
                             </div>
                             <p className="text-base text-gray-600 max-w-xl leading-relaxed mb-4">
-                                Focused on cybersecurity, DevSecOps, and cloud security fundamentals through hands-on labs, CTFs, and self-built tools.
+                                Final-year B.Tech Computer Science student at NMIMS, graduating in June 2027.
                             </p>
                             <p className="text-base text-gray-500 max-w-xl leading-relaxed">
-                                I'm a computer science student building a strong foundation in offensive security, cloud infrastructure, and security automation. I learn by breaking systems in controlled environments, fixing them with code, and documenting what I understand.
+                                My project work includes automating Kubernetes deployments, building with AWS, and adding request metrics to an open-source PostgreSQL router.
                             </p>
                         </div>
                     </div>
@@ -76,7 +76,7 @@ export function Hero() {
                 <div className="w-1.5 h-1.5 bg-gray-300 rounded-full my-auto"></div>
                 <div className="flex items-center gap-3">
                     <Shield className="w-6 h-6 text-accent" />
-                    <span>Red Teaming</span>
+                    <span>Cloud Security</span>
                 </div>
                 <div className="w-1.5 h-1.5 bg-gray-300 rounded-full my-auto"></div>
                 <div className="flex items-center gap-3">
