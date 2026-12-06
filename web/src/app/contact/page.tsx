@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/seo';
 import { Navbar } from '@/components/portfolio/layout/Navbar';
 import { Footer } from '@/components/portfolio/layout/Footer';
 import Link from 'next/link';
@@ -5,22 +6,7 @@ import { Mail, Clock, ShieldCheck, CheckCircle2, ArrowRight, Github, Linkedin, F
 import JsonLd from '@/components/JsonLd';
 import { ContactForm } from '@/components/ContactForm';
 
-export const metadata = {
-    title: 'Hiring and Freelance Contact | Rounak Neema',
-    description: 'Contact Rounak Neema about a six-month DevOps or cloud engineering internship in India, or use the separate form for freelance projects.',
-    alternates: { canonical: 'https://rounakneema.in/contact' },
-    openGraph: {
-        title: 'Hiring and Freelance Contact | Rounak Neema',
-        description: 'Contact Rounak Neema about an engineering opportunity or a separate freelance inquiry.',
-        url: 'https://rounakneema.in/contact',
-        siteName: 'Rounak Neema',
-        type: 'website',
-    },
-    robots: {
-        index: true,
-        follow: true,
-    },
-};
+export const metadata = pageMetadata("/contact", "Hiring and Freelance Contact | Rounak Neema", "Contact Rounak Neema about a six-month DevOps or cloud engineering internship in India, or use the separate form for freelance projects.");
 
 export default function ContactPage() {
     return (
@@ -49,7 +35,7 @@ export default function ContactPage() {
                         I&apos;m a final-year B.Tech Computer Science student at NMIMS (June 2027). I&apos;m looking for a six-month DevOps, cloud or SRE internship and can relocate anywhere in India.
                     </p>
                     <div className="flex flex-wrap gap-4 mt-5">
-                        <a href="mailto:rounakneema414@gmail.com?subject=Engineering%20internship%20opportunity" className="font-bold underline">Email about a role</a>
+                        <a data-conversion="hiring_email_click" href="mailto:rounakneema414@gmail.com?subject=Engineering%20internship%20opportunity" className="font-bold underline">Email about a role</a>
                         <a href="/resume-sre.pdf" className="font-bold underline">DevOps résumé</a>
                         <a href="#freelance" className="font-bold underline">Freelance project intake</a>
                     </div>

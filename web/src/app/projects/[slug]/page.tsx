@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/seo';
 import { notFound } from 'next/navigation';
 import { Navbar } from '@/components/portfolio/layout/Navbar';
 import { Footer } from '@/components/portfolio/layout/Footer';
@@ -13,38 +14,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const project = getProjectBySlug(slug);
     if (!project) return {};
     
-    return {
-        title: `${project.title} | Rounak Neema`,
-        description: project.fullDescription.substring(0, 160),
-        keywords: [project.title, ...project.tech, project.category, 'Rounak Neema', 'Projects'],
-        alternates: { canonical: `https://rounakneema.in/projects/${project.slug}` },
-        robots: {
-            index: true,
-            follow: true,
-        },
-        openGraph: {
-            title: `${project.title} | Project by Rounak Neema`,
-            description: project.fullDescription.substring(0, 160),
-            url: `https://rounakneema.in/projects/${project.slug}`,
-            siteName: 'Rounak Neema',
-            images: [
-                {
-                    url: '/og-image.png',
-                    width: 1200,
-                    height: 630,
-                    alt: project.title,
-                }
-            ],
-            locale: 'en_US',
-            type: 'article',
-        },
-        twitter: {
-            card: 'summary_large_image',
-            title: `${project.title} | Rounak Neema`,
-            description: project.fullDescription.substring(0, 160),
-            creator: '@rounakneema',
-        }
-    };
+    return pageMetadata(
+        `/projects/${project.slug}`,
+        `${project.title} | Rounak Neema`,
+        project.fullDescription.length > 157 ? project.fullDescription.slice(0, 157).replace(/\s+\S*$/, '') + '…' : project.fullDescription,
+    );
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {

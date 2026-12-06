@@ -1,3 +1,4 @@
+import { authorDescription, authorName, authorProfile, siteOrigin } from '../../../shared/seo-identity';
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Script from 'next/script';
 import { Analytics } from "@vercel/analytics/next";
@@ -9,46 +10,11 @@ import { AnalyticsTracker } from '@/components/AnalyticsTracker';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Rounak Neema — Cybersecurity, Cloud & AI Systems Engineer',
-  description: 'Rounak Neema builds security tooling, cloud-native infrastructure, AI systems, and distributed backends. Portfolio, projects, and engineering logs.',
-  metadataBase: new URL('https://rounakneema.in'),
-  alternates: {
-    canonical: 'https://rounakneema.in', types: { 'application/rss+xml': 'https://rounakneema.in/feed.xml' },
-  },
-  keywords: [
-    'Rounak Neema',
-    'Cybersecurity',
-    'Cloud Security',
-    'DevOps Engineer',
-    'AI Systems',
-    'Red Teaming',
-    'Golang',
-    'Python',
-    'Kubernetes',
-    'Penetration Tester',
-  ],
-  authors: [{ name: 'Rounak Neema', url: 'https://rounakneema.in' }],
-  creator: 'Rounak Neema',
-  openGraph: {
-    type: 'website',
-    locale: 'en_US',
-    url: 'https://rounakneema.in',
-    title: 'Rounak Neema — Cybersecurity, Cloud & AI Systems Engineer',
-    description: 'Rounak Neema builds security tooling, cloud-native infrastructure, AI systems, and distributed backends.',
-    siteName: 'Rounak Neema',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Rounak Neema' }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Rounak Neema — Cybersecurity, Cloud & AI Systems Engineer',
-    description: 'Rounak Neema builds security tooling, cloud-native infrastructure, AI systems, and distributed backends.',
-    creator: '@rounakneema',
-    images: ['/og-image.png'],
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  metadataBase: new URL(siteOrigin),
+  title: 'Rounak Neema | Engineering Portfolio',
+  description: authorDescription,
+  authors: [{ name: authorName, url: authorProfile }],
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({
@@ -88,11 +54,11 @@ export default function RootLayout({
         <Script src="https://www.googletagmanager.com/gtag/js?id=G-9VE98GTMDY" strategy="afterInteractive" />
         <Script id="google-analytics" strategy="afterInteractive">
           {`
-            if (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+            if (window.location.hostname === 'rounakneema.in') {
               window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'G-9VE98GTMDY');
+              window.gtag = function () { window.dataLayer.push(arguments); };
+              window.gtag('js', new Date());
+              window.gtag('config', 'G-9VE98GTMDY');
             }
           `}
         </Script>

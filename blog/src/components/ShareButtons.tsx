@@ -2,14 +2,12 @@
 
 interface ShareButtonsProps {
     title: string;
-    slug: string;
+    url: string;
 }
 
-export function ShareButtons({ title, slug }: ShareButtonsProps) {
-    const url = `https://rounakneema.vercel.app/blog/posts/${slug}`;
-
+export function ShareButtons({ title, url }: ShareButtonsProps) {
     const copyToClipboard = () => {
-        navigator.clipboard.writeText(window.location.href);
+        navigator.clipboard.writeText(url);
     };
 
     return (

@@ -12,7 +12,7 @@ declare global {
 function isProductionHost(): boolean {
   if (typeof window === 'undefined') return false;
   const host = window.location.hostname;
-  return host !== 'localhost' && host !== '127.0.0.1';
+  return host === 'rounakneema.in' || host === 'www.rounakneema.in';
 }
 
 function sendEvent(name: string, params: Record<string, unknown>) {
@@ -41,7 +41,10 @@ export function AnalyticsTracker() {
   useEffect(() => {
     if (!isProductionHost()) return;
 
+    if (pathname === '/tools' || pathname.startsWith('/tools/')) return;
     exitSentRef.current = false;
+    if (pathname === '/hire') sendEvent('hire_page_view', { page_path: pathname });
+    if (pathname.startsWith('/projects/')) sendEvent('case_study_view', { page_path: pathname });
     let maxScrollPct = 0;
     let totalClicks = 0;
     let activeSeconds = 0;
@@ -100,15 +103,34 @@ export function AnalyticsTracker() {
 
       totalClicks += 1;
       const tag = clickable.tagName.toLowerCase();
-      const href = clickable instanceof HTMLAnchorElement ? clickable.getAttribute('href') || '' : '';
-      const isOutbound =
-        clickable instanceof HTMLAnchorElement &&
-        href.startsWith('http') &&
-        !href.includes(window.location.hostname);
+      const rawHref = clickable instanceof HTMLAnchorElement ? clickable.getAttribute('href') || '' : '';
+      let href = '';
+      let isOutbound = false;
+      if (rawHref.startsWith('mailto:')) {
+        // Mail links may contain a client's project brief and email. Never log the address, subject, or body.
+        href = 'mailto:';
+        if (clickable.getAttribute('data-conversion') === 'hiring_email_click') {
+          sendEvent('hiring_email_click', { page_path: pathname });
+        }
+      } else if (rawHref && !rawHref.startsWith('#')) {
+        try {
+          const targetUrl = new URL(rawHref, window.location.origin);
+          if (targetUrl.protocol === 'https:' || targetUrl.protocol === 'http:') {
+            isOutbound = targetUrl.origin !== window.location.origin;
+            href = isOutbound ? targetUrl.hostname : targetUrl.pathname;
+            const eventName = /^\/resume(?:-[a-z-]+)?\.pdf$/i.test(targetUrl.pathname) && !isOutbound
+              ? 'resume_download'
+              : targetUrl.hostname === 'github.com' && /^\/pg-sharding\/spqr\/pull\/1992$/.test(targetUrl.pathname)
+                ? 'open_source_pr_click'
+                : targetUrl.hostname === 'github.com' ? 'github_click' : null;
+            if (eventName) sendEvent(eventName, { page_path: pathname });
+          }
+        } catch { /* Ignore links that are not valid web URLs. */ }
+      }
 
       sendEvent('ui_click', {
         element_type: tag === 'a' ? 'link' : 'button',
-        element_label: getElementLabel(clickable),
+        element_label: rawHref.startsWith('mailto:') ? 'email link' : getElementLabel(clickable),
         element_id: clickable.id || undefined,
         href: href ? href.slice(0, 120) : undefined,
         is_outbound: isOutbound || undefined,

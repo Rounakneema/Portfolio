@@ -1,14 +1,12 @@
-// ... imports
-import Link from 'next/link';
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { format } from 'date-fns';
-import { getAllPosts, getPostBySlug, markdownToHtml } from '@/lib/posts';
+import { blogAuthor, getAllPosts, getPostBySlug, markdownToHtml } from '@/lib/posts';
 import { ShareButtons } from '@/components/ShareButtons';
 import { ReadingProgress } from '@/components/ReadingProgress';
 import { TableOfContents } from '@/components/TableOfContents';
 import { CodeBlockEnhancer } from '@/components/CodeBlockEnhancer';
 import { RelatedPosts } from '@/components/RelatedPosts';
-// import { NewsletterForm } from '@/components/NewsletterForm';
 import { ReadingFrame } from '@/components/ReadingFrame';
 import BlogPostSchema from '@/components/BlogPostSchema';
 import type { Metadata } from 'next';
@@ -34,11 +32,37 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
         return {};
     }
 
+    const canonical = `https://rounakneema.in/blog/posts/${post.slug}`;
+    const image = post.cover && {
+        url: new URL(post.cover.path, canonical).href,
+        width: post.cover.width,
+        height: post.cover.height,
+        alt: post.cover.alt,
+    };
+
     return {
         title: post.title,
         description: post.excerpt,
-        alternates: { canonical: `https://rounakneema.in/blog/posts/${post.slug}` },
+        authors: [{ name: blogAuthor.name, url: blogAuthor.url }],
+        alternates: { canonical },
         robots: { index: true, follow: true, 'max-image-preview': 'large' },
+        openGraph: {
+            type: 'article',
+            url: canonical,
+            siteName: 'Rounak Neema',
+            title: post.title,
+            description: post.excerpt,
+            authors: [blogAuthor.url],
+            publishedTime: post.publishedDate,
+            modifiedTime: post.modifiedDate,
+            ...(image ? { images: [image] } : {}),
+        },
+        twitter: {
+            card: image ? 'summary_large_image' : 'summary',
+            title: post.title,
+            description: post.excerpt,
+            ...(image ? { images: [{ url: image.url, alt: image.alt }] } : {}),
+        },
     };
 }
 
@@ -66,9 +90,9 @@ export default async function PostPage({ params }: PostPageProps) {
 
             <nav className="glass-header fixed top-0 left-0 right-0 z-40 px-6 py-4 flex justify-between items-center pl-40">
                 <div className="font-mono text-xs md:text-sm text-gray-500 flex items-center gap-2">
-                    <Link href="/" className="hover:text-cyan transition-colors">ROOT</Link>
+                    <a href="/" className="hover:text-cyan transition-colors">ROOT</a>
                     <span>/</span>
-                    <Link href="/blog" className="hover:text-cyan transition-colors">ARCHIVES</Link>
+                    <a href="/blog" className="hover:text-cyan transition-colors">ARCHIVES</a>
                     <span>/</span>
                     <span className="text-cyan uppercase">OP-{post.slug.substring(0, 8)}</span>
                 </div>
@@ -100,19 +124,33 @@ export default async function PostPage({ params }: PostPageProps) {
                                 {post.title}
                             </h1>
 
-                            <div className="flex items-center gap-8 font-mono text-sm text-gray-500">
-                                <div className="flex items-center gap-2">
-                                    <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-                                    <span className="text-gray-500">AUTHOR:</span>
-                                    <a href="https://rounakneema.in/portfolio" className="text-blue-600 hover:underline hover:text-blue-800 transition-colors">
-                                        ROUNAK NEEMA
+                            <p className="mb-5 text-lg leading-relaxed text-gray-700">{post.excerpt}</p>
+
+                            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-gray-600">
+                                <span>
+                                    By <a rel="author" href={blogAuthor.url} className="font-semibold text-blue-700 underline underline-offset-4">
+                                        {blogAuthor.name}
                                     </a>
-                                </div>
-                                <span>//</span>
-                                <span>DATE: {format(new Date(post.date), 'yyyy-MM-dd')}</span>
-                                <span>//</span>
-                                <span>READ_TIME: {post.readingTime}</span>
+                                </span>
+                                {post.publishedDate && (
+                                    <span>Published <time dateTime={post.publishedDate}>{format(new Date(`${post.publishedDate}T12:00:00`), 'MMM d, yyyy')}</time></span>
+                                )}
+                                {post.modifiedDate && (
+                                    <span>Updated <time dateTime={post.modifiedDate}>{format(new Date(`${post.modifiedDate}T12:00:00`), 'MMM d, yyyy')}</time></span>
+                                )}
+                                <span>{post.readingTime}</span>
                             </div>
+
+                            {post.cover && (
+                                <Image
+                                    src={post.cover.path}
+                                    alt={post.cover.alt}
+                                    width={post.cover.width}
+                                    height={post.cover.height}
+                                    className="mt-8 h-auto w-full rounded-xl"
+                                    priority
+                                />
+                            )}
                         </header>
 
                         <div
@@ -120,21 +158,20 @@ export default async function PostPage({ params }: PostPageProps) {
                         />
 
                         <div id="share" className="mt-16 pt-8 border-t border-gray-200">
-                            <ShareButtons title={post.title} slug={post.slug} />
+                            <ShareButtons title={post.title} url={postUrl} />
                         </div>
 
                         <div className="mt-8 flex items-center justify-between">
                             <div className="font-mono text-xs text-gray-500">
                                 END OF TRANSMISSION<span className="blink">_</span>
                             </div>
-                            <Link href="/" className="text-cyan font-mono text-xs hover:underline uppercase">
+                            <a href="/blog" className="text-cyan font-mono text-xs hover:underline uppercase">
                                 [ Return to Archive ]
-                            </Link>
+                            </a>
                         </div>
                     </ReadingFrame>
 
                     <RelatedPosts currentSlug={post.slug} currentTags={post.tags} posts={getAllPosts()} />
-                    {/* <NewsletterForm /> */}
 
                 </article>
             </main>

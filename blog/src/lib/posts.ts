@@ -1,3 +1,4 @@
+import { authorName, authorProfile, personId } from '../../../shared/seo-identity';
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
@@ -12,11 +13,24 @@ import readingTime from 'reading-time';
 
 const postsDirectory = path.join(process.cwd(), 'content/posts');
 
+export const blogAuthor = { name: authorName, url: authorProfile, id: personId };
+
+export interface PostCover {
+    path: string;
+    alt: string;
+    width: number;
+    height: number;
+}
+
 export interface PostMetadata {
     title: string;
     date: string;
     tags: string[];
-    cover?: string;
+    // Archive dates are not necessarily publication dates. Add publication
+    // or revision dates only when those events can be established.
+    publishedDate?: string;
+    modifiedDate?: string;
+    cover?: PostCover;
     excerpt: string;
     author?: string;
 }
