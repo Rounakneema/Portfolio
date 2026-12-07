@@ -1,109 +1,37 @@
-﻿---
-title: "AWS API Gateway mTLS & IAM: Zero-Trust Lambda Guide"
+---
+title: "AWS API Gateway mTLS: Setup, Truststore, and Lambda Permissions"
 date: "2025-06-28"
-tags: ["AWS", "Zero Trust", "API Security"]
-excerpt: "Configure mutual TLS (mTLS) on AWS API Gateway, disable the default execute-api endpoint, and scope Lambda IAM roles to strict least-privilege boundaries."
+tags: ["AWS", "Mutual TLS", "API Security"]
+excerpt: "Set up mutual TLS for an AWS API Gateway HTTP API. Configure the Regional domain and S3 truststore, disable execute-api, and verify access to Lambda."
 ---
 
-Serverless architectures shift the security perimeter. When deploying AWS Lambda functions behind API Gateway, traditional network controls like VPC security groups become secondary. The primary defense mechanism shifts directly to identity, certificate-based authentication, and IAM boundaries.
+AWS API Gateway mutual TLS (mTLS) requires a client certificate on a Regional custom domain. It verifies that the caller presents a certificate issued under a CA you trust. It does **not** decide which API routes that client may use, and enabling it on one domain does not change the API's other entry points.
 
-During the architecture phase of a high-compliance microservice, we identified several security weaknesses in standard API Gateway deployments: static API keys, exposed default `execute-api` endpoints, and broadly scoped IAM execution roles. We redesigned the perimeter around **mutual TLS (mTLS)** and **strictly scoped IAM policies**.
+This guide uses a public **HTTP API** with a Lambda integration. Regional REST APIs also support mTLS, but their configuration differs. API Gateway does not support mTLS for private APIs. For the API-type differences, see the [HTTP API mTLS guide](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-mutual-tls.html) and the [REST API mTLS guide](https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-mutual-tls.html).
 
-## Enforcing Mutual TLS (mTLS) at API Gateway
+## Set up mutual TLS on the API Gateway custom domain
 
-API keys provide identification, not authentication. They are easily leaked and frequently hardcoded into client applications. To authenticate machine-to-machine communication reliably without shared secrets, configure API Gateway to require **mTLS** on a custom domain.
+1. Create a **Regional custom domain** using an ACM certificate for the server hostname and a minimum TLS version of 1.2. The ACM certificate is for **server identity**, not the client truststore.
+2. Put the trusted client CA certificates in a **PEM truststore** in Amazon S3. Include the issuer chain required by AWS for the certificates your clients will present. Enable S3 versioning.
+3. Enable mTLS on the custom domain. Point it to the truststore URI and specify the S3 object version so you can tell which bundle is deployed.
+4. Map the custom domain to your API stage and configure its DNS record. Clients should use the custom hostname and present their own certificate and matching private key.
 
-With mTLS, the client validates the server's certificate, and API Gateway simultaneously validates the client's X.509 certificate against your trusted Certificate Authority (CA) before forwarding the request to Lambda.
+## Disable the default execute-api endpoint
 
-Upload your CA trust store bundle (`.pem`) to an Amazon S3 bucket (with versioning enabled), then attach it to your API Gateway custom domain:
+The generated `execute-api` endpoint is separate from the mTLS custom domain. If this API is meant to require the client certificate, disable the default endpoint in the deployment configuration and check that the API is not also mapped to a custom domain without the intended controls. In AWS SAM for an HTTP API, the property is [`DisableExecuteApiEndpoint`](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-httpapi.html).
 
-```bash
-aws apigatewayv2 create-domain-name \
-    --domain-name api.secure-service.internal \
-    --domain-name-configurations EndpointType=REGIONAL,CertificateArn=arn:aws:acm:us-east-1:123456789012:certificate/xyz \
-    --mutual-tls-authentication TruststoreUri=s3://truststore-bucket/truststore.pem
-```
+## Keep authorization and Lambda permissions separate
 
-If a client attempts to connect without a valid client certificate signed by your internal CA, API Gateway terminates the connection at the edge. The request never invokes the Lambda function, preventing unauthenticated traffic from consuming compute resources or inflating billing.
+- **Client identity:** mTLS validates the client certificate against the configured truststore. Use route-level authorization where callers need different rights. For HTTP APIs, choose an IAM, JWT, or Lambda authorizer as appropriate; a Lambda authorizer can inspect the certificate information API Gateway sends it.
+- **Permission to invoke Lambda:** The function's resource-based policy grants API Gateway invocation rights. Scope the source ARN to the API, stage, method, and route where practical. A different policy controls any separate Lambda function URL or direct invocation path.
+- **Permission inside Lambda:** The execution role is what the running function uses to access AWS resources. For example, allow the DynamoDB actions the function needs against the application table rather than granting access to every table. Some actions cannot be scoped to a resource ARN; if a wildcard is required, scope the actions and apply supported conditions.
 
-### Critical Pitfall: Disable the Default `execute-api` Endpoint
+AWS provides separate references for [API Gateway invocation permissions](https://docs.aws.amazon.com/lambda/latest/dg/services-apigateway.html) and [Lambda execution roles](https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html).
 
-Enabling mTLS on a custom domain does **not** automatically disable the default `https://{api-id}.execute-api.{region}.amazonaws.com` endpoint. If you leave the default endpoint active, attackers can bypass your mTLS custom domain entirely.
+## Verify the configuration before rollout
 
-Disable it explicitly when deploying your API:
+In a staging environment you control, confirm that a trusted certificate with route access succeeds. Confirm that a request with no certificate, an untrusted issuer, or an expired client certificate is denied. Also check that a trusted certificate **without** route access is denied and that the default hostname no longer serves the API.
 
-```bash
-aws apigatewayv2 update-api \
-    --api-id abc123xyz \
-    --disable-execute-api-endpoint
-```
+API Gateway does not check certificate revocation. Plan short-lived client certificates and a separate response for a compromised certificate, such as denying its identity in an authorizer. To rotate a CA, test a truststore version containing both CA chains, migrate clients, and then remove the old chain. Monitor certificate expiry and review warnings from truststore updates.
 
-## Restricting the API Gateway Invocation Role
-
-By default, AWS SAM or the Serverless Framework grants API Gateway permission to invoke your Lambda function via resource-based policies attached to the function itself:
-
-```json
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Principal": {
-        "Service": "apigateway.amazonaws.com"
-      },
-      "Action": "lambda:InvokeFunction",
-      "Resource": "arn:aws:lambda:us-east-1:123456789012:function:ProcessPayment",
-      "Condition": {
-        "ArnLike": {
-          "AWS:SourceArn": "arn:aws:execute-api:us-east-1:123456789012:api-id/prod/POST/payments"
-        }
-      }
-    }
-  ]
-}
-```
-
-Tighten the `AWS:SourceArn` condition to specify the exact stage, HTTP method, and route (`api-id/prod/POST/payments`) instead of `/*/*/*`. If a route is misconfigured later, the Lambda resource policy blocks unintended invocations.
-
-## Scoping Lambda Execution Roles (No Wildcards)
-
-The most severe blast radius in serverless environments occurs when Lambda execution roles carry wildcard permissions. If an attacker exploits an application dependency inside the Lambda function, they inherit the function's IAM role.
-
-Audit your execution roles and remove all wildcard (`*`) resources.
-
-Before:
-
-```json
-{
-  "Effect": "Allow",
-  "Action": [
-    "dynamodb:PutItem",
-    "dynamodb:GetItem"
-  ],
-  "Resource": "*"
-}
-```
-
-After:
-
-```json
-{
-  "Effect": "Allow",
-  "Action": [
-    "dynamodb:PutItem",
-    "dynamodb:GetItem"
-  ],
-  "Resource": "arn:aws:dynamodb:us-east-1:123456789012:table/ProductionPayments"
-}
-```
-
-Also remove `iam:PassRole` unless the function explicitly provisions resources, and add `iam:PassedToService` conditions where needed. A Lambda function that writes to DynamoDB has no reason to list S3 buckets or describe EC2 instances.
-
-## Zero-Trust API Gateway Checklist
-
-1. **Enforce mTLS** on a Regional custom domain with an S3-versioned CA trust store.
-2. **Disable `execute-api`** (`--disable-execute-api-endpoint`) so traffic cannot bypass mTLS.
-3. **Pin `AWS:SourceArn`** in the Lambda resource policy to the exact stage, method, and path.
-4. **Eliminate `*` resources** in Lambda execution roles and store any third-party credentials in AWS Secrets Manager with short-lived IAM access rather than environment variables.
-
-Building a zero-trust serverless perimeter means treating every Lambda function as an isolated workload with its own minimal privilege boundary. If you are building secure backend infrastructure or DevSecOps pipelines, explore my [DevSecOps & Cloud Security](https://rounakneema.in/freelance/devsecops) work or [PipelineForge](https://pipelineforge.rounakneema.in/).
+For help reviewing an AWS backend or deployment pipeline, see my [DevSecOps and cloud security work](/freelance/devsecops).
