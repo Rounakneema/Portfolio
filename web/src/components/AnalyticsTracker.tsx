@@ -20,20 +20,6 @@ function sendEvent(name: string, params: Record<string, unknown>) {
   window.gtag('event', name, params);
 }
 
-function getElementContext(el: HTMLElement): string {
-  const container = el.closest('section[id], nav, header, footer, article, main');
-  if (!container) return 'body';
-  const id = container.getAttribute('id');
-  if (id) return `${container.tagName.toLowerCase()}#${id}`;
-  return container.tagName.toLowerCase();
-}
-
-function getElementLabel(el: HTMLElement): string {
-  const explicit = el.getAttribute('data-track') || el.getAttribute('aria-label') || el.getAttribute('title');
-  const raw = explicit || el.textContent || '';
-  return raw.replace(/\s+/g, ' ').trim().slice(0, 80) || el.tagName.toLowerCase();
-}
-
 export function AnalyticsTracker() {
   const pathname = usePathname();
   const exitSentRef = useRef(false);
@@ -96,47 +82,37 @@ export function AnalyticsTracker() {
     };
 
     const handleClick = (e: MouseEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (!target) return;
-      const clickable = target.closest('button, a, [role="button"], [data-track]') as HTMLElement | null;
+      if (!(e.target instanceof Element)) return;
+      const clickable = e.target.closest('button, a, [role="button"], [data-track]');
       if (!clickable) return;
-
       totalClicks += 1;
-      const tag = clickable.tagName.toLowerCase();
       const rawHref = clickable instanceof HTMLAnchorElement ? clickable.getAttribute('href') || '' : '';
-      let href = '';
-      let isOutbound = false;
-      if (rawHref.startsWith('mailto:')) {
-        // Mail links may contain a client's project brief and email. Never log the address, subject, or body.
-        href = 'mailto:';
-        if (clickable.getAttribute('data-conversion') === 'hiring_email_click') {
-          sendEvent('hiring_email_click', { page_path: pathname });
-        }
-      } else if (rawHref && !rawHref.startsWith('#')) {
-        try {
-          const targetUrl = new URL(rawHref, window.location.origin);
-          if (targetUrl.protocol === 'https:' || targetUrl.protocol === 'http:') {
-            isOutbound = targetUrl.origin !== window.location.origin;
-            href = isOutbound ? targetUrl.hostname : targetUrl.pathname;
-            const eventName = /^\/resume(?:-[a-z-]+)?\.pdf$/i.test(targetUrl.pathname) && !isOutbound
-              ? 'resume_download'
-              : targetUrl.hostname === 'github.com' && /^\/pg-sharding\/spqr\/pull\/1992$/.test(targetUrl.pathname)
-                ? 'open_source_pr_click'
-                : targetUrl.hostname === 'github.com' ? 'github_click' : null;
-            if (eventName) sendEvent(eventName, { page_path: pathname });
-          }
-        } catch { /* Ignore links that are not valid web URLs. */ }
+      const params = { page_path: pathname, transport_type: 'beacon' };
+      let url: URL | undefined;
+      try { if (rawHref) url = new URL(rawHref, window.location.href); } catch { /* malformed link */ }
+      const host = url?.hostname || '';
+      if (url?.protocol === 'mailto:') {
+        const kind = clickable.getAttribute('data-conversion');
+        if (kind === 'hiring_email_click') sendEvent(kind, { ...params, lead_type: 'recruitment', contact_method: 'email' });
+        else if (kind === 'freelance_contact_click') sendEvent(kind, { ...params, lead_type: 'freelance', contact_method: 'email' });
+        else sendEvent('contact_click', { ...params, contact_method: 'email' });
+        return;
       }
-
-      sendEvent('ui_click', {
-        element_type: tag === 'a' ? 'link' : 'button',
-        element_label: rawHref.startsWith('mailto:') ? 'email link' : getElementLabel(clickable),
-        element_id: clickable.id || undefined,
-        href: href ? href.slice(0, 120) : undefined,
-        is_outbound: isOutbound || undefined,
-        section: getElementContext(clickable),
-        page_path: pathname,
-      });
+      if (url?.protocol === 'tel:') { sendEvent('contact_click', { ...params, contact_method: 'phone' }); return; }
+      if (url?.protocol === 'whatsapp:' || ['wa.me', 'api.whatsapp.com', 'web.whatsapp.com'].includes(host)) {
+        sendEvent('whatsapp_click', params); return;
+      }
+      if (clickable.closest('form')) return;
+      if (url?.protocol === 'https:' || url?.protocol === 'http:') {
+        const firstParty = host === 'rounakneema.in' || host.endsWith('.rounakneema.in');
+        const eventName = firstParty && /\/resume(?:-[a-z-]+)?\.pdf$/i.test(url.pathname) ? 'resume_download'
+          : host === 'github.com' ? (/^\/pg-sharding\/spqr\/pull\/1992\/?$/.test(url.pathname) ? 'open_source_pr_click' : 'github_click')
+          : ['linkedin.com', 'www.linkedin.com'].includes(host) ? 'linkedin_click'
+          : ['calendly.com', 'cal.com'].includes(host) ? 'consultation_click' : null;
+        if (eventName) { sendEvent(eventName, params); return; }
+      }
+      // Do not serialize DOM text, IDs, input values, or destination URLs.
+      sendEvent('ui_click', { ...params, element_type: clickable instanceof HTMLAnchorElement ? 'link' : 'button' });
     };
 
     const observer = new IntersectionObserver(

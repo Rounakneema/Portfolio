@@ -140,7 +140,7 @@ export default function ContactPage() {
 
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <a
-                                    href="mailto:rounakneema414@gmail.com?subject=Project%20Inquiry%3A%20Backend%20Engineering%20%2F%20MVP%20Development&body=Hello%20Rounak%2C%0A%0AI%20would%20like%20to%20discuss%20a%20backend%20software%20project.%0A%0A1.%20Project%20Overview%3A%20%0A2.%20Technical%20Stack%20(Go%2C%20Python%2C%20API%2C%20DB)%3A%20%0A3.%20Desired%20Timeline%3A%20%0A4.%20Budget%20Range%20%2F%20Engagement%20Model%3A%20%0A%0ABest%20regards%2C"
+                                    data-conversion="freelance_contact_click" href="mailto:rounakneema414@gmail.com?subject=Project%20Inquiry%3A%20Backend%20Engineering%20%2F%20MVP%20Development&body=Hello%20Rounak%2C%0A%0AI%20would%20like%20to%20discuss%20a%20backend%20software%20project.%0A%0A1.%20Project%20Overview%3A%20%0A2.%20Technical%20Stack%20(Go%2C%20Python%2C%20API%2C%20DB)%3A%20%0A3.%20Desired%20Timeline%3A%20%0A4.%20Budget%20Range%20%2F%20Engagement%20Model%3A%20%0A%0ABest%20regards%2C"
                                     className="p-4 border border-gray-200 rounded-xl bg-white hover:border-black transition-all block group"
                                 >
                                     <div className="flex items-center justify-between mb-1">
@@ -152,7 +152,7 @@ export default function ContactPage() {
                                 </a>
 
                                 <a
-                                    href="mailto:rounakneema414@gmail.com?subject=Inquiry%3A%20Authorized%20Cybersecurity%20Assessment&body=Hello%20Rounak%2C%0A%0AWe%20are%20looking%20to%20schedule%20an%20authorized%20security%20assessment.%0A%0A1.%20Application%20%2F%20Target%20Scope%3A%20%0A2.%20Assessment%20Type%20(Web%20App%2C%20API%2C%20AWS%20IAM)%3A%20%0A3.%20Target%20Start%20Date%3A%20%0A4.%20Compliance%20or%20Security%20Objectives%3A%20%0A%0ABest%20regards%2C"
+                                    data-conversion="freelance_contact_click" href="mailto:rounakneema414@gmail.com?subject=Inquiry%3A%20Authorized%20Cybersecurity%20Assessment&body=Hello%20Rounak%2C%0A%0AWe%20are%20looking%20to%20schedule%20an%20authorized%20security%20assessment.%0A%0A1.%20Application%20%2F%20Target%20Scope%3A%20%0A2.%20Assessment%20Type%20(Web%20App%2C%20API%2C%20AWS%20IAM)%3A%20%0A3.%20Target%20Start%20Date%3A%20%0A4.%20Compliance%20or%20Security%20Objectives%3A%20%0A%0ABest%20regards%2C"
                                     className="p-4 border border-gray-200 rounded-xl bg-white hover:border-black transition-all block group"
                                 >
                                     <div className="flex items-center justify-between mb-1">
@@ -164,7 +164,7 @@ export default function ContactPage() {
                                 </a>
 
                                 <a
-                                    href="mailto:rounakneema414@gmail.com?subject=Inquiry%3A%20DevSecOps%20%26%20CI%2FCD%20Automation&body=Hello%20Rounak%2C%0A%0AWe%20would%20like%20assistance%20with%20our%20DevSecOps%20and%20deployment%20pipelines.%0A%0A1.%20Current%20Infrastructure%20(GitHub%20Actions%2C%20Docker%2C%20Kubernetes)%3A%20%0A2.%20Key%20Objectives%20(Distroless%20packaging%2C%20Trivy%20gates%2C%20CI%20speed)%3A%20%0A3.%20Target%20Timeline%3A%20%0A%0ABest%20regards%2C"
+                                    data-conversion="freelance_contact_click" href="mailto:rounakneema414@gmail.com?subject=Inquiry%3A%20DevSecOps%20%26%20CI%2FCD%20Automation&body=Hello%20Rounak%2C%0A%0AWe%20would%20like%20assistance%20with%20our%20DevSecOps%20and%20deployment%20pipelines.%0A%0A1.%20Current%20Infrastructure%20(GitHub%20Actions%2C%20Docker%2C%20Kubernetes)%3A%20%0A2.%20Key%20Objectives%20(Distroless%20packaging%2C%20Trivy%20gates%2C%20CI%20speed)%3A%20%0A3.%20Target%20Timeline%3A%20%0A%0ABest%20regards%2C"
                                     className="p-4 border border-gray-200 rounded-xl bg-white hover:border-black transition-all block group"
                                 >
                                     <div className="flex items-center justify-between mb-1">
@@ -176,7 +176,7 @@ export default function ContactPage() {
                                 </a>
 
                                 <a
-                                    href="mailto:rounakneema414@gmail.com?subject=Inquiry%3A%20AI%20Engineering%20%26%20Document%20Automation&body=Hello%20Rounak%2C%0A%0AWe%20have%20an%20AI%20%2F%20document%20intelligence%20project%20to%20discuss.%0A%0A1.%20Use%20Case%20(OCR%2C%20Contract%20Intelligence%2C%20RAG%2C%20Local%20Ollama)%3A%20%0A2.%20Document%20Volume%20%2F%20Scale%3A%20%0A3.%20Privacy%20Requirements%20(Cloud%20vs%20On-Prem)%3A%20%0A4.%20Target%20Completion%20Date%3A%20%0A%0ABest%20regards%2C"
+                                    data-conversion="freelance_contact_click" href="mailto:rounakneema414@gmail.com?subject=Inquiry%3A%20AI%20Engineering%20%26%20Document%20Automation&body=Hello%20Rounak%2C%0A%0AWe%20have%20an%20AI%20%2F%20document%20intelligence%20project%20to%20discuss.%0A%0A1.%20Use%20Case%20(OCR%2C%20Contract%20Intelligence%2C%20RAG%2C%20Local%20Ollama)%3A%20%0A2.%20Document%20Volume%20%2F%20Scale%3A%20%0A3.%20Privacy%20Requirements%20(Cloud%20vs%20On-Prem)%3A%20%0A4.%20Target%20Completion%20Date%3A%20%0A%0ABest%20regards%2C"
                                     className="p-4 border border-gray-200 rounded-xl bg-white hover:border-black transition-all block group"
                                 >
                                     <div className="flex items-center justify-between mb-1">

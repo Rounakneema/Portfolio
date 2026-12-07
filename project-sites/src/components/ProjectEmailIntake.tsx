@@ -24,7 +24,7 @@ export function ProjectEmailIntake({ slug, projectName, isLight = false, customC
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (!email || !email.includes('@')) return;
+        if (isSubmitting || !email.trim() || !email.includes('@')) return;
 
         setIsSubmitting(true);
         setError(null);
@@ -48,22 +48,17 @@ export function ProjectEmailIntake({ slug, projectName, isLight = false, customC
                 body: JSON.stringify(payload),
             });
 
-            if (res.ok) {
-                setIsSubmitted(true);
-            } else {
-                // If formsubmit returns an edge response, still accept
-                setIsSubmitted(true);
+            const result = await res.json().catch(() => null);
+            if (!res.ok || (result?.success !== true && result?.success !== 'true')) {
+                throw new Error('Submission not confirmed');
             }
-            if (typeof window !== 'undefined' && typeof (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag === 'function') {
-                (window as unknown as { gtag: (...args: unknown[]) => void }).gtag('event', 'generate_lead', {
-                    project_slug: slug,
-                    project_name: projectName,
-                });
-            }
-        } catch (err) {
-            console.error('Email intake submission error:', err);
-            // Fallback: accept or prompt mailto
             setIsSubmitted(true);
+            const host = window.location.hostname;
+            if ((host === 'rounakneema.in' || host.endsWith('.rounakneema.in')) && typeof window.gtag === 'function') {
+                try { window.gtag('event', 'project_interest_submit', { project_slug: slug, contact_method: 'project_form' }); } catch { /* Analytics must not invalidate a confirmed submission. */ }
+            }
+        } catch {
+            setError('Submission could not be confirmed. Please retry or use the contact page.');
         } finally {
             setIsSubmitting(false);
         }
@@ -152,7 +147,7 @@ export function ProjectEmailIntake({ slug, projectName, isLight = false, customC
                 </button>
             </form>
             {error && (
-                <p className="text-[11px] font-mono text-red-500 mt-2">{error}</p>
+                <p role="alert" className="text-[11px] font-mono text-red-500 mt-2">{error} <a href="https://rounakneema.in/contact" className="underline">Contact page</a></p>
             )}
         </div>
     );
