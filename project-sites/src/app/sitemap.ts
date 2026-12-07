@@ -18,7 +18,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return [
       {
         url: baseUrl,
-        lastModified: new Date(),
         changeFrequency: 'monthly',
         priority: 1,
       },
@@ -43,7 +42,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const map: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
-      lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 1,
     }
@@ -52,18 +50,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   validPaths.forEach(path => {
     map.push({
       url: `${baseUrl}/${path}`,
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.8,
     });
-  });
-
-  // llms.txt exists for all projects
-  map.push({
-    url: `${baseUrl}/llms.txt`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly',
-    priority: 0.5,
   });
 
   return map;

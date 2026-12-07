@@ -29,6 +29,8 @@ export function Footer() {
                     <a href="/freelance/ai-development" className="text-gray-400 hover:text-white transition-colors">AI &amp; Document Ingest</a>
                     <a href="/freelance" className="text-blue-400 hover:text-blue-300 transition-colors font-bold mt-1">All Services &rarr;</a>
                     <a href="/projects" className="text-blue-400 hover:text-blue-300 transition-colors font-bold mt-1">Projects Hub &rarr;</a>
+                    <a href="/tools" className="hover:underline">Engineering tools</a>
+                    <a href="/open-source" className="hover:underline">Open source</a>
                 </div>
 
                 {/* Right: icons + tagline */}

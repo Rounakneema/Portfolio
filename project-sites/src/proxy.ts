@@ -61,12 +61,22 @@ export default function proxy(req: NextRequest) {
     subdomain = subdomain.replace('www.', '');
   }
 
+  const projectHosts = new Set(['axiomos', 'devcontext', 'dizzy', 'metromind', 'osa', 'pipelineforge', 'revealr', 'sortmail']);
+  if (hostWithoutPort.endsWith('.rounakneema.in') && projectHosts.has(subdomain)) {
+    const prefix = `/${subdomain}`;
+    if (url.pathname === prefix || url.pathname.startsWith(prefix + '/')) {
+      const canonical = url.clone();
+      canonical.pathname = url.pathname.slice(prefix.length) || '/';
+      return NextResponse.redirect(canonical, 308);
+    }
+  }
+
   // If accessed via a specific subdomain (e.g. revealr.rounakneema.in)
   if (subdomain && subdomain !== 'www') {
     // Support axiom-os alias mapped to axiomos
     const targetSubdomain = subdomain === 'axiom-os' ? 'axiomos' : subdomain;
     // Avoid double prefixing
-    if (!url.pathname.startsWith(`/${targetSubdomain}`)) {
+    if (url.pathname !== `/${targetSubdomain}` && !url.pathname.startsWith(`/${targetSubdomain}/`)) {
       url.pathname = `/${targetSubdomain}${url.pathname}`;
     }
     return NextResponse.rewrite(url);

@@ -12,8 +12,8 @@ export function ProjectsSection() {
             title: 'Revealr',
             tags: [{ text: 'GO', type: 'blue' }, { text: 'PYTHON', type: 'default' }, { text: 'SQLITE', type: 'default' }],
             challenge: 'Network scanning on local networks required high throughput and stateful tracking of changes.',
-            solution: 'High-concurrency adaptive network scanner achieving 50k ports/min.',
-            fullDescription: "Revealr is a high-performance network scanner built in Go. It uses raw sockets for custom packet generation and achieves throughput (50k ports/min). It features a stateful engine using SQLite to resume scans and perform historical diffing to detect new services.",
+            solution: 'Go and Python network inventory prototype with saved results and change tracking for authorized environments.',
+            fullDescription: "Revealr records network inventory in a controlled environment. It saves results to SQLite so changes over time can be reviewed.",
             bullets: [
                 { label: 'Key Feature', text: 'Achieves 50,000 ports/minute scan throughput on local networks.' },
                 { label: 'Architecture', text: 'Stateful engine with SQLite for resuming scans and historical diffing.' },
@@ -31,7 +31,7 @@ export function ProjectsSection() {
                     { text: '    ├── 22/tcp  OPEN  (ssh)', color: 'text-gray-300' },
                     { text: '    ├── 80/tcp  OPEN  (http) -> nginx/1.18.0', color: 'text-gray-300' },
                     { text: '    └── 8080/tcp OPEN (http) -> Node.js Express', color: 'text-yellow-400' },
-                    { text: '[*] Scan complete in 0.8s (50k pps)', color: 'text-blue-400' }
+                    { text: '[*] Illustrative inventory complete', color: 'text-blue-400' }
                 ]
             }
         },

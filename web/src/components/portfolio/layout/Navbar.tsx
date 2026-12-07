@@ -39,8 +39,8 @@ export function Navbar() {
                     <a href="/blog" className="text-sm font-bold hover:text-accent transition-colors flex items-center gap-1.5 tracking-wide">
                         <PenTool className="w-4 h-4" /> WRITINGS
                     </a>
-                    <a href="/contact" className="text-sm font-bold hover:text-accent transition-colors tracking-wide">
-                        CONTACT
+                    <a href="/hire" className="text-sm font-bold hover:text-accent transition-colors tracking-wide">
+                        HIRING
                     </a>
                     <div className="h-4 w-px bg-gray-200"></div>
                     <a href="https://github.com/rounakneema" target="_blank" rel="noopener noreferrer" className="text-sm font-bold hover:text-accent transition-colors flex items-center gap-1.5 tracking-wide">
@@ -55,6 +55,8 @@ export function Navbar() {
                 {/* Mobile Menu Button */}
                 <button
                     className="md:hidden p-2 hover:bg-gray-100 rounded"
+                    aria-label="Toggle navigation"
+                    aria-expanded={isMenuOpen}
                     onClick={() => setIsMenuOpen(!isMenuOpen)}
                 >
                     {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -80,8 +82,8 @@ export function Navbar() {
                             <a href="/blog" className="text-sm font-bold py-2 border-b border-gray-100 flex items-center gap-2">
                                 <PenTool className="w-4 h-4" /> WRITINGS
                             </a>
-                            <a href="/contact" className="text-sm font-bold py-2 border-b border-gray-100">
-                                CONTACT &amp; HIRE
+                            <a href="/hire" className="text-sm font-bold py-2 border-b border-gray-100">
+                                HIRING PROFILE
                             </a>
                             <a href="https://github.com/rounakneema" target="_blank" rel="noopener noreferrer" className="text-sm font-bold flex items-center gap-3 py-2">
                                 <Github className="w-4 h-4" /> GITHUB

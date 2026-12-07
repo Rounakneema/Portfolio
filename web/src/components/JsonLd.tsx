@@ -1,3 +1,4 @@
+import { person } from '../../../shared/seo-identity';
 export type PageType = 'home' | 'portfolio' | 'projects' | 'blog' | 'post' | 'freelance';
 
 const baseNodes = {
@@ -68,91 +69,7 @@ const baseNodes = {
     },
     "inLanguage": "en-IN"
   },
-  "person": {
-    "@type": "Person",
-    "@id": "https://rounakneema.in/#person",
-    "name": "Rounak Neema",
-    "url": "https://rounakneema.in",
-    "image": "https://rounakneema.in/og-image.png",
-    "description": "Computer Science engineering student and early-career Security & Infrastructure Engineer focused on cybersecurity, DevSecOps, cloud infrastructure, security automation, backend engineering, and AI systems.",
-    "jobTitle": "Security & Infrastructure Engineer (Early Career)",
-    "nationality": {
-      "@type": "Country",
-      "name": "India"
-    },
-    "affiliation": {
-      "@id": "https://rounakneema.in/#nmims"
-    },
-    "sameAs": [
-      "https://github.com/rounakneema",
-      "https://www.linkedin.com/in/Rnks23",
-      "https://twitter.com/rounakneema"
-    ],
-    "knowsAbout": [
-      "Cybersecurity",
-      "Information Security",
-      "DevSecOps",
-      "Cloud Security",
-      "Cloud Infrastructure",
-      "DevOps",
-      "Penetration Testing",
-      "Red Teaming",
-      "Network Security",
-      "Network Scanning",
-      "Vulnerability Testing",
-      "Security Automation",
-      "Threat Detection",
-      "Linux",
-      "Linux Internals",
-      "TCP/IP",
-      "Go",
-      "Python",
-      "Java",
-      "Bash",
-      "SQL",
-      "Docker",
-      "Kubernetes",
-      "CI/CD",
-      "GitHub Actions",
-      "PostgreSQL",
-      "SQLite",
-      "AI Engineering",
-      "Artificial Intelligence",
-      "AI Systems",
-      "Backend Engineering",
-      "Distributed Systems",
-      "Microservices",
-      "REST APIs",
-      "Software Engineering"
-    ],
-    "hasOccupation": {
-      "@type": "Occupation",
-      "name": "Security & Infrastructure Engineer",
-      "occupationLocation": {
-        "@type": "Country",
-        "name": "India"
-      },
-      "skills": [
-        "Cybersecurity",
-        "DevSecOps",
-        "Cloud Security",
-        "Penetration Testing",
-        "Network Security",
-        "Go",
-        "Python",
-        "Docker",
-        "Kubernetes",
-        "CI/CD",
-        "Security Automation"
-      ]
-    },
-    "seeks": {
-      "@type": "Demand",
-      "name": "Internships and Entry-Level Engineering Opportunities",
-      "description": "Open to internships, entry-level roles, and learning-focused opportunities in cybersecurity, security engineering, DevOps, DevSecOps, cloud infrastructure, and penetration testing."
-    },
-    "award": "1st Place — Techfest CTF Competition"
-  },
+  "person": person,
   "webpageHome": {
     "@type": "WebPage",
     "@id": "https://rounakneema.in/#webpage",

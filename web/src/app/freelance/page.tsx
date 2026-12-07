@@ -1,19 +1,11 @@
+import { pageMetadata } from '@/lib/seo';
 import Link from 'next/link';
 import { ArrowRight, Code2, Cpu, Server, Shield } from 'lucide-react';
 import { Navbar } from '@/components/portfolio/layout/Navbar';
 import { Footer } from '@/components/portfolio/layout/Footer';
 import JsonLd from '@/components/JsonLd';
 
-const title = 'Freelance Web, App, AI & Cloud Development | Rounak Neema';
-const description = 'Need a business website, an app prototype, an AI workflow or help deploying software? Discuss a freelance project with Rounak Neema.';
-const url = 'https://rounakneema.in/freelance';
-
-export const metadata = {
-    title,
-    description,
-    alternates: { canonical: url },
-    openGraph: { title, description, url, siteName: 'Rounak Neema', type: 'website' },
-};
+export const metadata = pageMetadata("/freelance", "Freelance Web, App, AI & Cloud Development | Rounak Neema", "Need a business website, an app prototype, an AI workflow or help deploying software? Discuss a freelance project with Rounak Neema.");
 
 const offers = [
     {

@@ -24,7 +24,7 @@ export function ProjectEmailIntake({ slug, projectName, isLight = false, customC
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (isSubmitting || !email || !email.includes('@')) return;
+        if (isSubmitting || !email.trim() || !email.includes('@')) return;
 
         setIsSubmitting(true);
         setError(null);
@@ -53,15 +53,12 @@ export function ProjectEmailIntake({ slug, projectName, isLight = false, customC
                 throw new Error('Submission not confirmed');
             }
             setIsSubmitted(true);
-            if ((window.location.hostname === 'rounakneema.in' || window.location.hostname.endsWith('.rounakneema.in')) && typeof window.gtag === 'function') {
-                window.gtag('event', 'generate_lead', {
-                    project_slug: slug,
-                    lead_type: 'freelance',
-                    contact_method: 'project_form',
-                });
+            const host = window.location.hostname;
+            if ((host === 'rounakneema.in' || host.endsWith('.rounakneema.in')) && typeof window.gtag === 'function') {
+                try { window.gtag('event', 'project_interest_submit', { project_slug: slug, contact_method: 'project_form' }); } catch { /* Analytics must not invalidate a confirmed submission. */ }
             }
         } catch {
-            setError('Submission could not be confirmed. Please retry or use the contact page.'); 
+            setError('Submission could not be confirmed. Please retry or use the contact page.');
         } finally {
             setIsSubmitting(false);
         }
@@ -150,7 +147,7 @@ export function ProjectEmailIntake({ slug, projectName, isLight = false, customC
                 </button>
             </form>
             {error && (
-                <p className="text-[11px] font-mono text-red-500 mt-2">{error} <a href="https://rounakneema.in/contact" className="underline">Contact page</a></p>
+                <p role="alert" className="text-[11px] font-mono text-red-500 mt-2">{error} <a href="https://rounakneema.in/contact" className="underline">Contact page</a></p>
             )}
         </div>
     );

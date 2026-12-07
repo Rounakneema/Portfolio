@@ -5,6 +5,7 @@ import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/shared
 import { ProjectJsonLd } from '@/components/ProjectJsonLd';
 
 export const metadata: Metadata = {
+    alternates: { canonical: 'https://osa.rounakneema.in/architecture' },
     title: 'OSA - Architecture Spec',
     description: 'System topology and technical architecture of the Offline Security Auditor / LogShield.',
 };

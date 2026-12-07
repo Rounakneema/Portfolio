@@ -20,20 +20,6 @@ function sendEvent(name: string, params: Record<string, unknown>) {
   window.gtag('event', name, params);
 }
 
-function getElementContext(el: HTMLElement): string {
-  const container = el.closest('section[id], nav, header, footer, article, main');
-  if (!container) return 'body';
-  const id = container.getAttribute('id');
-  if (id) return `${container.tagName.toLowerCase()}#${id}`;
-  return container.tagName.toLowerCase();
-}
-
-function getElementLabel(el: HTMLElement): string {
-  const explicit = el.getAttribute('data-track') || el.getAttribute('aria-label') || el.getAttribute('title');
-  const raw = explicit || el.textContent || '';
-  return raw.replace(/\s+/g, ' ').trim().slice(0, 80) || el.tagName.toLowerCase();
-}
-
 export function AnalyticsTracker() {
   const pathname = usePathname();
   const exitSentRef = useRef(false);
@@ -93,56 +79,37 @@ export function AnalyticsTracker() {
     };
 
     const handleClick = (e: MouseEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (!target) return;
-      const clickable = target.closest('button, a, [role="button"], [data-track]') as HTMLElement | null;
+      if (!(e.target instanceof Element)) return;
+      const clickable = e.target.closest('button, a, [role="button"], [data-track]');
       if (!clickable) return;
-
       totalClicks += 1;
-      const tag = clickable.tagName.toLowerCase();
-      const href = clickable instanceof HTMLAnchorElement ? clickable.getAttribute('href') || '' : '';
-      // Do not transmit mailto bodies, phone numbers, URL queries, or form text.
-      const explicitEvent = clickable.getAttribute('data-analytics-event');
-      const leadType = clickable.getAttribute('data-lead-type');
-      let url: URL | undefined;
-      try { if (href) url = new URL(href, window.location.href); } catch { /* invalid link */ }
-      const host = url?.hostname.toLowerCase() || '';
-      const path = url?.pathname || '';
+      const rawHref = clickable instanceof HTMLAnchorElement ? clickable.getAttribute('href') || '' : '';
       const params = { page_path: pathname, transport_type: 'beacon' };
-      const allowed = ['recruiter_contact_click', 'freelance_contact_click', 'consultation_click', 'resume_download', 'whatsapp_click'];
-      if (explicitEvent && allowed.includes(explicitEvent)) {
-        sendEvent(explicitEvent, { ...params, lead_type: leadType === 'recruitment' || leadType === 'freelance' ? leadType : undefined });
+      let url: URL | undefined;
+      try { if (rawHref) url = new URL(rawHref, window.location.href); } catch { /* malformed link */ }
+      const host = url?.hostname || '';
+      if (url?.protocol === 'mailto:') {
+        const kind = clickable.getAttribute('data-conversion');
+        if (kind === 'hiring_email_click') sendEvent(kind, { ...params, lead_type: 'recruitment', contact_method: 'email' });
+        else if (kind === 'freelance_contact_click') sendEvent(kind, { ...params, lead_type: 'freelance', contact_method: 'email' });
+        else sendEvent('contact_click', { ...params, contact_method: 'email' });
         return;
       }
-      if (url?.protocol === 'mailto:' || url?.protocol === 'tel:') {
-        sendEvent('contact_click', { ...params, contact_method: url.protocol === 'mailto:' ? 'email' : 'phone' });
-        return;
-      }
-      if (host === 'wa.me' || host === 'api.whatsapp.com' || host === 'web.whatsapp.com' || url?.protocol === 'whatsapp:') {
-        sendEvent('whatsapp_click', params);
-        return;
-      }
-      if (/\/(?:[^/]*resume[^/]*|[^/]*cv[^/]*)\.pdf$/i.test(path)) {
-        sendEvent('resume_download', params);
-      } else if (host === 'github.com') {
-        sendEvent('github_click', params);
-      } else if (host === 'linkedin.com' || host === 'www.linkedin.com') {
-        sendEvent('linkedin_click', params);
-      } else if (host === 'calendly.com' || host === 'cal.com') {
-        sendEvent('consultation_click', params);
+      if (url?.protocol === 'tel:') { sendEvent('contact_click', { ...params, contact_method: 'phone' }); return; }
+      if (url?.protocol === 'whatsapp:' || ['wa.me', 'api.whatsapp.com', 'web.whatsapp.com'].includes(host)) {
+        sendEvent('whatsapp_click', params); return;
       }
       if (clickable.closest('form')) return;
-      const isHttp = url?.protocol === 'https:' || url?.protocol === 'http:';
-      sendEvent('ui_click', {
-        element_type: tag === 'a' ? 'link' : 'button',
-        element_label: getElementLabel(clickable),
-        element_id: clickable.id || undefined,
-        // Only record an external hostname or a same-site path, never a full URL.
-        href: isHttp ? (host === window.location.hostname ? path : host) : undefined,
-        is_outbound: isHttp ? host !== window.location.hostname : undefined,
-        section: getElementContext(clickable),
-        page_path: pathname,
-      });
+      if (url?.protocol === 'https:' || url?.protocol === 'http:') {
+        const firstParty = host === 'rounakneema.in' || host.endsWith('.rounakneema.in');
+        const eventName = firstParty && /\/resume(?:-[a-z-]+)?\.pdf$/i.test(url.pathname) ? 'resume_download'
+          : host === 'github.com' ? (/^\/pg-sharding\/spqr\/pull\/1992\/?$/.test(url.pathname) ? 'open_source_pr_click' : 'github_click')
+          : ['linkedin.com', 'www.linkedin.com'].includes(host) ? 'linkedin_click'
+          : ['calendly.com', 'cal.com'].includes(host) ? 'consultation_click' : null;
+        if (eventName) { sendEvent(eventName, params); return; }
+      }
+      // Do not serialize DOM text, IDs, input values, or destination URLs.
+      sendEvent('ui_click', { ...params, element_type: clickable instanceof HTMLAnchorElement ? 'link' : 'button' });
     };
 
     const observer = new IntersectionObserver(

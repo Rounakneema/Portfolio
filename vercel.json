@@ -1,29 +1,39 @@
 {
-    "functions":  {
-                      "api/index.go":  {
-                                           "includeFiles":  "api/static/**"
-                                       }
-                  },
-    "rewrites":  [
-                     {
-                         "source":  "/(.*)",
-                         "destination":  "/api/index.go"
-                     }
-                 ],
-    "buildCommand":  "node scripts/build-all.js \u0026\u0026 node bundler.js",
-    "outputDirectory":  "api/static",
-    "redirects":  [
-                      {
-                          "destination":  "https://rounakneema.in/$1",
-                          "permanent":  true,
-                          "source":  "/(.*)",
-                          "has":  [
-                                      {
-                                          "value":  "www.rounakneema.in",
-                                          "type":  "host"
-                                      }
-                                  ]
-                      }
-                  ],
-    "trailingSlash":  false
+    "functions": {
+        "api/index.go": {
+            "includeFiles": "api/static/**"
+        }
+    },
+    "rewrites": [
+        {
+            "source": "/(.*)",
+            "destination": "/api/index.go"
+        }
+    ],
+    "buildCommand": "node scripts/build-all.js && node scripts/verify-seo.mjs && node bundler.js",
+    "outputDirectory": "api/static",
+    "redirects": [
+        {
+            "source": "/blog/blog",
+            "destination": "/blog",
+            "permanent": true
+        },
+        {
+            "source": "/posts/go-raw-packet-scanner",
+            "destination": "/blog/posts/go-raw-packet-scanner",
+            "permanent": true
+        },
+        {
+            "destination": "https://rounakneema.in/$1",
+            "permanent": true,
+            "source": "/(.*)",
+            "has": [
+                {
+                    "value": "www.rounakneema.in",
+                    "type": "host"
+                }
+            ]
+        }
+    ],
+    "trailingSlash": false
 }
