@@ -93,7 +93,7 @@ export function DizzyWaitlist() {
             Join the Dizzy waitlist
           </h2>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-neutral-700">
-            Dizzy is in development. If you want to try turning spoken ideas into editable Figma designs, leave your email for an invitation when early access opens. Joining is free and doesn’t reserve a paid plan.
+            Leave your email for early-access updates. The waitlist is free and open to everyone. No payment or invite code required.
           </p>
         </div>
         <div>

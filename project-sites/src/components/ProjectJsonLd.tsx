@@ -7,16 +7,17 @@ export function ProjectJsonLd({ slug, pageType, pageTitle, pageDescription }: { 
     if (!project) return null;
 
     const baseUrl = `https://${project.subdomain}`;
+    const isDizzy = slug === 'dizzy';
     
     // Core Entity (SoftwareApplication)
     const softwareApp = {
         '@context': 'https://schema.org',
         '@type': 'SoftwareApplication',
         '@id': `${baseUrl}/#software`,
-        'name': project.title,
-        'url': baseUrl,
-        'description': project.subtitle,
-        'applicationCategory': 'SoftwareApplication',
+        'name': isDizzy ? 'Dizzy' : project.title,
+        'url': isDizzy ? `${baseUrl}/` : baseUrl,
+        'description': isDizzy ? project.fullDescription : project.subtitle,
+        'applicationCategory': isDizzy ? 'MultimediaApplication' : 'SoftwareApplication',
         'author': {
             '@id': 'https://rounakneema.in/#person'
         }
@@ -31,8 +32,8 @@ export function ProjectJsonLd({ slug, pageType, pageTitle, pageDescription }: { 
             '@context': 'https://schema.org',
             '@type': 'WebSite',
             '@id': `${baseUrl}/#website`,
-            'name': project.title,
-            'url': baseUrl,
+            'name': isDizzy ? 'Dizzy' : project.title,
+            'url': isDizzy ? `${baseUrl}/` : baseUrl,
             'publisher': {
                 '@id': 'https://rounakneema.in/#person'
             }
@@ -62,6 +63,7 @@ export function ProjectJsonLd({ slug, pageType, pageTitle, pageDescription }: { 
         jsonLd.push({
             '@context': 'https://schema.org',
             '@type': 'FAQPage',
+            ...(isDizzy ? { '@id': `${baseUrl}/#faq`, url: `${baseUrl}/`, about: { '@id': `${baseUrl}/#software` } } : {}),
             'mainEntity': faqEntities
         });
     } else {
