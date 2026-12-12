@@ -7,12 +7,12 @@ import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/shared
 import { ContextFeatureExplorer } from '@/components/dizzy/ContextFeatureExplorer';
 import { SearchableFaq } from '@/components/shared/SearchableFaq';
 import { projectFaqs } from '@/lib/projectFaqs';
-import { ProjectEmailIntake } from '@/components/ProjectEmailIntake';
+import { DizzyWaitlist } from '@/components/dizzy/DizzyWaitlist';
 import dizzyMockup from '@/assets/dizzy-context-mockup.png';
 
 export const metadata = {
   title: 'Dizzy - Voice-to-Figma AI Interface Builder',
-  description: 'Design by voice, on your terms. Dizzy turns natural speech into editable Figma UI designs with full project context and design system memory.',
+  description: 'Dizzy is developing voice-to-Figma editing. Join the early-access waitlist for updates on turning spoken ideas into editable interface designs.',
   alternates: {
     canonical: 'https://dizzy.rounakneema.in',
   },
@@ -35,7 +35,7 @@ export default function DizzyPage() {
           {/* Left Column: Typography & CTAs */}
           <div className="lg:col-span-5 flex flex-col items-start">
             <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-neutral-500 mb-6 font-mono">
-              VOICE DESIGN AGENT
+              PRE-LAUNCH · VOICE DESIGN FOR FIGMA
             </span>
 
             <h1 className="text-5xl sm:text-6xl lg:text-[76px] font-bold tracking-tight text-neutral-900 leading-[1.04] mb-8">
@@ -45,15 +45,15 @@ export default function DizzyPage() {
             </h1>
 
             <p className="text-neutral-600 text-base sm:text-lg leading-relaxed max-w-md mb-10">
-              Dizzy turns your voice into editable UI designs. Generate, refine, and iterate directly on a canvas with full project context and design system memory.
+              Dizzy is building a way to turn spoken instructions into editable Figma designs. Imagine saying, “Move billing into Settings. Keep our buttons. Don’t touch the sidebar.” Join the list to try it when early access opens.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
               <a
-                href="https://rounakneema.in/contact"
+                href="#waitlist"
                 className="px-6 py-3.5 bg-neutral-950 hover:bg-neutral-800 text-white font-medium text-sm rounded-xl transition-all shadow-sm active:scale-95 text-center flex-1 sm:flex-none"
               >
-                Start Building
+                Join the waitlist
               </a>
               <a
                 href="#workflow"
@@ -66,6 +66,7 @@ export default function DizzyPage() {
 
           {/* Right Column: Hero Canvas Mockup */}
           <div className="lg:col-span-7">
+            <p className="mb-2 text-xs font-semibold text-neutral-700">Concept preview · not a live editor</p>
             <div className="rounded-2xl border border-neutral-200/90 shadow-[0_20px_50px_rgba(0,0,0,0.06)] bg-white overflow-hidden text-neutral-900 text-xs select-none">
               
               {/* App Top Bar */}
@@ -95,12 +96,7 @@ export default function DizzyPage() {
                   <span className="w-5 h-5 rounded-full bg-neutral-100 text-neutral-600 flex items-center justify-center text-[10px] font-bold">
                     ℹ
                   </span>
-                  <a
-                    href="https://rounakneema.in/contact"
-                    className="px-3 py-1 bg-neutral-900 hover:bg-neutral-800 text-white rounded text-[11px] font-medium transition-colors"
-                  >
-                    Share
-                  </a>
+                  <span className="px-3 py-1 bg-neutral-900 text-white rounded text-[11px] font-medium">Share</span>
                   <div className="flex items-center gap-1 text-[11px] font-medium text-neutral-700">
                     <span>100%</span>
                     <span className="text-[9px] text-neutral-400">▼</span>
@@ -388,6 +384,8 @@ export default function DizzyPage() {
 
         </div>
       </section>
+
+      <DizzyWaitlist />
 
       {/* ========================================================= */}
       {/* SECTION 01: WORKFLOW                                      */}
@@ -714,14 +712,7 @@ export default function DizzyPage() {
             projectName="Dizzy"
           />
 
-          {/* Email Intake & Custom Tooling Inquiry */}
-          <div className="mt-16">
-            <ProjectEmailIntake
-              slug="dizzy"
-              projectName="Dizzy"
-              isLight={true}
-            />
-          </div>
+
 
         </div>
       </section>
