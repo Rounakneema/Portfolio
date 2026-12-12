@@ -1,3 +1,4 @@
+import { FlagshipCaseStudy } from '@/components/FlagshipCaseStudy';
 import { pageMetadata } from '@/lib/seo';
 import { notFound } from 'next/navigation';
 import { Navbar } from '@/components/portfolio/layout/Navbar';
@@ -32,6 +33,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
             <div className="px-6 md:px-12 max-w-[1400px] mx-auto pt-24">
                 <ProjectDetailClient project={project} />
+            <FlagshipCaseStudy slug={project.slug} />
             </div>
 
             <div className="px-6 md:px-12 max-w-[1400px] mx-auto mt-12">
