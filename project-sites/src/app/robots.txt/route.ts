@@ -5,6 +5,12 @@ export async function GET() {
   const headersList = await headers();
   const host = headersList.get('host') || 'revealr.rounakneema.in';
   
+  // llms.txt is a Markdown reference, not a Sitemap protocol file.
+  const isDizzy = host === 'dizzy.rounakneema.in';
+  const sitemapLines = isDizzy
+    ? 'Sitemap: https://dizzy.rounakneema.in/sitemap.xml'
+    : `Sitemap: https://${host}/sitemap.xml\nSitemap: https://${host}/llms.txt`;
+
   const content = `User-agent: *
 Allow: /
 
@@ -21,9 +27,8 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-# Sitemaps and AI Documentation
-Sitemap: https://${host}/sitemap.xml
-Sitemap: https://${host}/llms.txt
+# Sitemaps
+${sitemapLines}
 `;
 
   return new NextResponse(content, {
