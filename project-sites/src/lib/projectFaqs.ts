@@ -394,52 +394,52 @@ export const projectFaqs: Record<string, FaqItem[]> = {
   dizzy: [
     {
       question: "What is Dizzy?",
-      answer: "Dizzy is a voice-to-Figma concept in development. The goal is to let you describe edits in your own words and apply them as native, editable Figma changes.",
+      answer: "Dizzy is a voice-first editing tool for Figma in development. The goal is to let you say what to change, review the proposed edit, and keep working in the same Figma file.",
       category: "About the Project"
     },
     {
-      question: "How is Dizzy different from image generators?",
-      answer: "We are exploring targeted edits to existing Figma frames, styles, and component instances instead of generating a flat image. Supported actions have not been announced.",
+      question: "Can I use Dizzy now?",
+      answer: "Not yet. Dizzy is in development and is not publicly available. The free waitlist is open for early-access updates. No release date has been announced.",
+      category: "Access & Pricing"
+    },
+    {
+      question: "Is the waitlist free?",
+      answer: "Yes. Anyone can join, and no card or invite code is required. Joining does not commit you to a paid plan. Product pricing has not been announced.",
+      category: "Access & Pricing"
+    },
+    {
+      question: "How is this different from generating a new design?",
+      answer: "Dizzy is designed around making a small edit to an existing file. For example, if you ask it to shorten a headline, the goal is to change the words without changing the font, layout, or other layers. The examples on this site are not a live demo.",
       category: "Benefits & Differentiation"
     },
     {
-      question: "Will Dizzy use my existing design tokens?",
-      answer: "Reusing Figma Variables, Styles, and components is part of the design. Compatibility with particular libraries, tokens, and variants still needs testing.",
+      question: "Will Dizzy use my fonts, colours, and components?",
+      answer: "That is the goal. We are exploring how to use the styles and components already in your Figma file, along with references you share. Compatibility with specific libraries, variables, and variants is still being tested.",
       category: "Features & Use Cases"
     },
     {
-      question: "How might Dizzy connect to Figma?",
-      answer: "The proposed architecture uses the Figma Plugin API, a command buffer, and a local WebSocket bridge. The architecture pages include examples of how those pieces could work together, not production performance results.",
+      question: "Will I be able to review the edit first?",
+      answer: "The planned workflow lets you see the proposed change before applying it. The goal is an editable Figma layer, not a screenshot or a rebuilt frame.",
       category: "How It Works"
     },
     {
-      question: "Will Dizzy remember the context of an edit?",
-      answer: "We are exploring whether Dizzy can use the active selection and recent edits to resolve a follow-up command, such as ‘add a badge to that card.’ Cross-session behavior is not confirmed.",
+      question: "Will it understand follow-up edits?",
+      answer: "We are testing whether Dizzy can use your current selection and recent edits to understand requests like ‘try a shorter version.’ We have not confirmed what, if anything, will carry across sessions.",
       category: "How It Works"
+    },
+    {
+      question: "Will I need to install anything?",
+      answer: "We are designing for Figma Desktop with a plugin. Setup instructions, supported operating systems, and microphone requirements will be confirmed before early access.",
+      category: "Access & Pricing"
     },
     {
       question: "What information does the waitlist collect?",
-      answer: "The waitlist asks for an email address, consent to receive early-access updates, and an optional use case. You do not need to share Figma files or microphone access to join. Data handling for the eventual product is not finalized.",
+      answer: "It asks for your email, permission to send early-access and launch updates, and an optional use case. FormSubmit processes the signup. You do not need to share a Figma file or enable your microphone to join.",
       category: "Trust & Security"
     },
     {
-      question: "What will I need to try Dizzy?",
-      answer: "The current design targets Figma Desktop and a plugin. Installation, operating-system support, and microphone requirements will be confirmed before early access.",
-      category: "Access & Showcase Status"
-    },
-    {
-      question: "Can I use Dizzy now?",
-      answer: "Dizzy is in development and is not available for public self-serve use yet. Join the free waitlist for early-access updates. Pricing and access dates have not been announced.",
-      category: "Access & Showcase Status"
-    },
-    {
-      question: "Can I ask about custom Figma tooling?",
-      answer: "For a different project or a custom build, contact Rounak through the portfolio contact page. Join the waitlist if you want news about Dizzy itself.",
-      category: "Access & Showcase Status"
-    },
-    {
-      question: "Who is Dizzy designed for?",
-      answer: "We want to learn from product designers, design-system teams, and builders who make repetitive layout changes in Figma.",
+      question: "Who is Dizzy for?",
+      answer: "We are starting with product designers, design-system teams, and builders who make frequent revisions in Figma and want those changes to respect what is already in the file.",
       category: "Target Audience"
     }
   ]
