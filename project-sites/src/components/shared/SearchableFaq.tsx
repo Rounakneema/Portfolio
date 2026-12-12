@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useId } from 'react';
 import { FaqItem } from '@/lib/projectFaqs';
 
 interface SearchableFaqProps {
@@ -10,6 +10,7 @@ interface SearchableFaqProps {
   title?: string;
   eyebrow?: string;
   projectName?: string;
+  keepAnswersMounted?: boolean;
 }
 
 export function SearchableFaq({
@@ -18,11 +19,13 @@ export function SearchableFaq({
   accentColor = 'text-blue-500',
   title = 'Frequently Asked Questions',
   eyebrow = 'FAQ · SEARCHABLE KNOWLEDGE',
-  projectName = 'Project'
+  projectName = 'Project',
+  keepAnswersMounted = false
 }: SearchableFaqProps) {
   const [query, setQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
-  const [openIndices, setOpenIndices] = useState<number[]>([0]); // First item open by default
+  const [openQuestions, setOpenQuestions] = useState<string[]>(items[0] ? [items[0].question] : []);
+  const accordionId = useId();
 
   // Extract unique categories
   const categories = useMemo(() => {
@@ -48,9 +51,9 @@ export function SearchableFaq({
     });
   }, [items, query, selectedCategory]);
 
-  const toggleItem = (idx: number) => {
-    setOpenIndices((prev) =>
-      prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx]
+  const toggleItem = (question: string) => {
+    setOpenQuestions((prev) =>
+      prev.includes(question) ? prev.filter((name) => name !== question) : [...prev, question]
     );
   };
 
@@ -82,6 +85,7 @@ export function SearchableFaq({
         </div>
         <input
           type="text"
+          aria-label={`Search ${projectName} FAQs`}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={`Search questions about ${projectName} (e.g. architecture, latency, privacy, licensing)...`}
@@ -161,10 +165,11 @@ export function SearchableFaq({
       ) : (
         <div className="space-y-3">
           {filteredItems.map((item, idx) => {
-            const isOpen = openIndices.includes(idx);
+            const isOpen = openQuestions.includes(item.question);
+            const panelId = `${accordionId}-answer-${idx}`;
             return (
               <div
-                key={idx}
+                key={item.question}
                 className={`rounded-2xl border transition-all ${
                   isLight
                     ? isOpen
@@ -177,9 +182,10 @@ export function SearchableFaq({
               >
                 <button
                   type="button"
-                  onClick={() => toggleItem(idx)}
+                  onClick={() => toggleItem(item.question)}
                   className="w-full p-5 sm:p-6 text-left flex items-start justify-between gap-4 focus:outline-none"
                   aria-expanded={isOpen}
+                  aria-controls={isOpen || keepAnswersMounted ? panelId : undefined}
                 >
                   <div className="space-y-1">
                     {item.category && (
@@ -202,8 +208,8 @@ export function SearchableFaq({
                   </div>
                 </button>
 
-                {isOpen && (
-                  <div className="px-5 pb-5 sm:px-6 sm:pb-6 pt-0">
+                {(isOpen || keepAnswersMounted) && (
+                  <div id={panelId} hidden={!isOpen} className="px-5 pb-5 sm:px-6 sm:pb-6 pt-0">
                     <p className={`text-sm sm:text-base leading-relaxed border-t pt-4 ${
                       isLight ? 'text-neutral-600 border-neutral-100' : 'text-neutral-300 border-neutral-800/80'
                     }`}>

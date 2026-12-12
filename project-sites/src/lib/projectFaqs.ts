@@ -394,53 +394,138 @@ export const projectFaqs: Record<string, FaqItem[]> = {
   dizzy: [
     {
       question: "What is Dizzy?",
-      answer: "Dizzy is a voice-first editing tool for Figma in development. The goal is to let you say what to change, review the proposed edit, and keep working in the same Figma file.",
-      category: "About the Project"
+      answer: "Dizzy is a voice-first editing tool for existing Figma designs, being built by Rounak Neema. The goal is to say what to change, review the proposed edit, and keep working in the same editable Figma file. Dizzy is in development.",
+      category: "About Dizzy"
     },
     {
-      question: "Can I use Dizzy now?",
-      answer: "Not yet. Dizzy is in development and is not publicly available. The free waitlist is open for early-access updates. No release date has been announced.",
-      category: "Access & Pricing"
+      question: "Can I use Dizzy today?",
+      answer: "Not yet. Dizzy is not publicly available as a self-serve product. The website shows concept examples, and the waitlist is open for early-access updates. No release date has been announced.",
+      category: "Early access"
     },
     {
-      question: "Is the waitlist free?",
-      answer: "Yes. Anyone can join, and no card or invite code is required. Joining does not commit you to a paid plan. Product pricing has not been announced.",
-      category: "Access & Pricing"
+      question: "Is the Dizzy waitlist free?",
+      answer: "Yes. Anyone can join the free waitlist without a payment card or invite code. Joining does not commit you to a paid plan. Product pricing has not been announced.",
+      category: "Early access"
     },
     {
-      question: "How is this different from generating a new design?",
-      answer: "Dizzy is designed around making a small edit to an existing file. For example, if you ask it to shorten a headline, the goal is to change the words without changing the font, layout, or other layers. The examples on this site are not a live demo.",
-      category: "Benefits & Differentiation"
+      question: "What does voice-to-Figma editing mean?",
+      answer: "It means describing a design revision out loud and getting a proposed change to an existing Figma layer. For example, say “shorten this headline, keep the font and layout,” then review the suggested wording before applying it.",
+      category: "Voice and edits"
     },
     {
-      question: "Will Dizzy use my fonts, colours, and components?",
-      answer: "That is the goal. We are exploring how to use the styles and components already in your Figma file, along with references you share. Compatibility with specific libraries, variables, and variants is still being tested.",
-      category: "Features & Use Cases"
+      question: "How is Dizzy different from an AI UI generator?",
+      answer: "Dizzy is being designed for small revisions to a screen that already exists. A generator can help explore new layouts; the Dizzy test is whether the requested change lands without replacing unrelated design work.",
+      category: "About Dizzy"
     },
     {
-      question: "Will I be able to review the edit first?",
-      answer: "The planned workflow lets you see the proposed change before applying it. The goal is an editable Figma layer, not a screenshot or a rebuilt frame.",
-      category: "How It Works"
+      question: "Will Dizzy replace my existing Figma file?",
+      answer: "The planned workflow targets a layer or component in your existing file, rather than replacing the frame or exporting a flat image. Supported edits still need testing.",
+      category: "Voice and edits"
     },
     {
-      question: "Will it understand follow-up edits?",
-      answer: "We are testing whether Dizzy can use your current selection and recent edits to understand requests like ‘try a shorter version.’ We have not confirmed what, if anything, will carry across sessions.",
-      category: "How It Works"
+      question: "What does a good Dizzy command sound like?",
+      answer: "Name the target, say what to change, and mention anything that must stay. For example: “On the desktop checkout, change the button label to Review order. Keep the existing button style.”",
+      category: "Voice and edits"
     },
     {
-      question: "Will I need to install anything?",
-      answer: "We are designing for Figma Desktop with a plugin. Setup instructions, supported operating systems, and microphone requirements will be confirmed before early access.",
-      category: "Access & Pricing"
+      question: "Can I review a proposed edit before applying it?",
+      answer: "That is the planned workflow. You should be able to see the intended change and decide whether to apply it. The site examples are not a live demonstration.",
+      category: "Voice and edits"
     },
     {
-      question: "What information does the waitlist collect?",
-      answer: "It asks for your email, permission to send early-access and launch updates, and an optional use case. FormSubmit processes the signup. You do not need to share a Figma file or enable your microphone to join.",
-      category: "Trust & Security"
+      question: "What if the voice instruction could refer to two layers?",
+      answer: "The intended behavior is to ask you to pick the target rather than guess. For example, if desktop and mobile frames both contain a pricing header, a request about “the header” should not edit both.",
+      category: "Voice and edits"
+    },
+    {
+      question: "Will Dizzy understand follow-up requests like “make it shorter”?",
+      answer: "We are testing whether the current selection and recent edit can resolve a follow-up. Context across sessions has not been confirmed.",
+      category: "Voice and edits"
+    },
+    {
+      question: "What kinds of revisions is Dizzy starting with?",
+      answer: "The first examples focus on single, reviewable edits to existing dashboard UI, such as changing headline text or targeting an existing component. Batch editing and a complete list of supported actions have not been announced.",
+      category: "Voice and edits"
+    },
+    {
+      question: "Will the output be editable in Figma?",
+      answer: "That is the goal. A revised headline should remain an editable text layer, not a screenshot. Figma integration and supported actions are still in development.",
+      category: "Voice and edits"
+    },
+    {
+      question: "What happens if longer text changes the layout?",
+      answer: "Text can wrap or move adjacent elements even when spacing settings stay the same. The goal is to surface that impact in review rather than silently resize unrelated layers. Responsive behavior still needs testing.",
+      category: "Design systems"
+    },
+    {
+      question: "Can Dizzy use our typography and named text styles?",
+      answer: "Reusing existing text styles is part of the design. The goal is to change the words while keeping the selected type style, and to flag unsupported formatting rather than silently swap fonts. Mixed styles and library compatibility are not yet confirmed.",
+      category: "Design systems"
+    },
+    {
+      question: "Can it use Figma variables instead of hard-coded colours?",
+      answer: "The proposed workflow can look for available variables already used in the file. Keeping a binding is different from copying a matching hex value; compatibility with particular collections and modes is still being tested.",
+      category: "Design systems"
+    },
+    {
+      question: "Will a button stay attached to our shared component?",
+      answer: "That is a design goal. For a label change, the preferred approach is to update the existing instance or its exposed property, not draw a lookalike. Supported component and variant operations are not yet confirmed.",
+      category: "Design systems"
+    },
+    {
+      question: "Can I give Dizzy brand guidelines or design inspiration?",
+      answer: "We are exploring how to use the current file together with approved references for tone, colour and typography. An inspiration image should inform the decision, not override the team's existing styles and components. Supported reference formats have not been announced.",
+      category: "Design systems"
+    },
+    {
+      question: "How is Dizzy different from Figma Make?",
+      answer: "Figma Make is useful for generating functional prototypes and apps, and it already supports dictation. Dizzy is exploring a narrower workflow: a spoken revision to an existing Figma file, with a review of what will change. This is a workflow distinction, not a benchmark.",
+      category: "About Dizzy"
+    },
+    {
+      question: "Is Dizzy the same as Figma’s MCP server?",
+      answer: "No. Figma’s MCP server already supports writing editable content to the canvas. Dizzy is a separate project exploring a voice-first workflow for small, reviewable revisions. No specific production MCP integration is being announced here.",
+      category: "Integration"
+    },
+    {
+      question: "Do I need Figma Desktop or a plugin?",
+      answer: "The proposed setup targets Figma Desktop and a plugin. Installation steps, supported operating systems, permissions and microphone requirements will be confirmed before early access.",
+      category: "Integration"
+    },
+    {
+      question: "Will Dizzy work in the browser or on mobile?",
+      answer: "Browser and mobile editing support have not been announced. The current concept focuses on editing existing files in Figma Desktop.",
+      category: "Integration"
+    },
+    {
+      question: "Does Dizzy publish a website or generate production code?",
+      answer: "That is not the current focus. Dizzy is being built around editable Figma changes; a Figma edit is not a published website or deployable app.",
+      category: "About Dizzy"
     },
     {
       question: "Who is Dizzy for?",
-      answer: "We are starting with product designers, design-system teams, and builders who make frequent revisions in Figma and want those changes to respect what is already in the file.",
-      category: "Target Audience"
+      answer: "It is intended for product designers, design-system teams, and builders who revise existing Figma screens and want to avoid redoing the parts that already work.",
+      category: "About Dizzy"
+    },
+    {
+      question: "Can a team join the waitlist?",
+      answer: "Anyone on a team can join the free waitlist and optionally describe their use case. A shared team plan, seat model and admin controls have not been announced.",
+      category: "Early access"
+    },
+    {
+      question: "What does the waitlist collect?",
+      answer: "It asks for your email address, consent to receive early-access and launch updates, and an optional use case. FormSubmit processes the signup. You do not need to share a Figma file or enable your microphone to join.",
+      category: "Privacy"
+    },
+    {
+      question: "Does Dizzy send design files or voice recordings to an AI provider?",
+      answer: "Joining the waitlist does not send a design file or voice recording. Processing, retention, and provider policies for the eventual editing product have not been finalized. The current site does not claim offline processing or zero retention.",
+      category: "Privacy"
+    },
+    {
+      question: "How can I remove my email from the waitlist?",
+      answer: "Use the contact link beneath the signup form to ask for removal. You do not need to send a design file or give access to your Figma account.",
+      category: "Privacy"
     }
   ]
 };

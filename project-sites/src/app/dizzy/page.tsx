@@ -1,4 +1,5 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import { projects } from '@/lib/projects';
 import { notFound } from 'next/navigation';
@@ -10,12 +11,17 @@ import { projectFaqs } from '@/lib/projectFaqs';
 import { DizzyWaitlist } from '@/components/dizzy/DizzyWaitlist';
 import dizzyMockup from '@/assets/dizzy-context-mockup.png';
 
-export const metadata = {
-  title: 'Dizzy - Voice-first editing for Figma',
-  description: 'Dizzy is building voice-first Figma edits that change what you ask for without redoing the rest. Join the free early-access waitlist.',
-  alternates: {
-    canonical: 'https://dizzy.rounakneema.in',
-  },
+const dizzyUrl = 'https://dizzy.rounakneema.in/';
+const dizzyTitle = 'Dizzy | Voice-to-Figma Editing for Existing Designs';
+const dizzyDescription = 'Dizzy is a voice-to-Figma editor in development for reviewable edits to existing designs, with the goal of preserving your styles and components.';
+
+export const metadata: Metadata = {
+  title: dizzyTitle,
+  description: dizzyDescription,
+  alternates: { canonical: dizzyUrl },
+  robots: { index: true, follow: true, 'max-image-preview': 'large' },
+  openGraph: { type: 'website', url: dizzyUrl, siteName: 'Dizzy', title: dizzyTitle, description: dizzyDescription },
+  twitter: { card: 'summary', title: dizzyTitle, description: dizzyDescription },
 };
 
 export default function DizzyPage() {
@@ -702,15 +708,18 @@ export default function DizzyPage() {
             </div>
           </div>
 
-          {/* Searchable FAQ Component for SEO */}
+          {/* Searchable product FAQ */}
+          <div id="faq" className="scroll-mt-24">
           <SearchableFaq
             items={projectFaqs.dizzy}
             theme="light"
             accentColor="text-blue-600"
-            title="Frequently Asked Questions"
+            title="Dizzy FAQ: voice edits, Figma, and early access"
             eyebrow="EARLY ACCESS &amp; PRODUCT QUESTIONS"
             projectName="Dizzy"
+            keepAnswersMounted
           />
+          </div>
 
 
 
