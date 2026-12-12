@@ -414,7 +414,7 @@ export const projectFaqs: Record<string, FaqItem[]> = {
     },
     {
       question: "Will Dizzy remember the context of an edit?",
-      answer: "We are exploring whether Dizzy can use the active selection and recent edits to resolve a follow-up command, such as ‘add a badge to that card.’ Cross-session behavior is not confirmed.",
+      answer: "We are exploring whether Dizzy can use the active selection and recent edits to resolve a follow-up command, such as ‘add a badge to that card.’ If the target is ambiguous, the proposed test expects a clarification without editing the wrong layer. This behavior is not available to test publicly yet.",
       category: "How It Works"
     },
     {
@@ -428,8 +428,8 @@ export const projectFaqs: Record<string, FaqItem[]> = {
       category: "Access & Showcase Status"
     },
     {
-      question: "Can I use Dizzy now?",
-      answer: "Dizzy is in development and is not available for public self-serve use yet. Join the free waitlist for early-access updates. Pricing and access dates have not been announced.",
+      question: "Is Dizzy available now?",
+      answer: "No. Dizzy is in development, and the site illustrates proposed tests rather than a live editor. The free waitlist is open to everyone. Dates and pricing have not been announced.",
       category: "Access & Showcase Status"
     },
     {

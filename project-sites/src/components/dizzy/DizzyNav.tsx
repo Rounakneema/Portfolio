@@ -7,9 +7,9 @@ export function DizzyNav() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
-    { name: 'Product', href: '/#features' },
-    { name: 'Features', href: '/#workflow' },
-    { name: 'Use Cases', href: '/#built-for' },
+    { name: 'Edit test', href: '/#workflow' },
+    { name: 'Follow-up', href: '/#features' },
+    { name: 'For designers', href: '/#built-for' },
     { name: 'Services', href: 'https://rounakneema.in/freelance' },
     { name: 'Docs', href: '/docs' },
   ];
