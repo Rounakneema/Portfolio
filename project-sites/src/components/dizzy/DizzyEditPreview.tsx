@@ -35,8 +35,9 @@ export function DizzyEditPreview() {
         </div>
         <div className="relative z-10 w-[74%] min-w-0 pt-4 sm:pt-5">
           <p className="text-[9px] font-bold uppercase tracking-[.14em] text-[#4e6248] sm:text-[10px]">Indoor plants, simply</p>
-          <p className="mt-1.5 min-h-[3.5rem] font-serif text-[clamp(1.28rem,3.6vw,2.35rem)] leading-[1.06] tracking-tight text-[#25392c] sm:min-h-[5.1rem]">
-            {after ? 'Make room to grow.' : 'Make a little more room for something green.'}
+          <p className="mt-1.5 grid font-serif text-[clamp(1.28rem,3.6vw,2.35rem)] leading-[1.06] tracking-tight text-[#25392c]">
+            <span aria-hidden="true" className="invisible col-start-1 row-start-1">Make a little more room for something green.</span>
+            <span className="col-start-1 row-start-1">{after ? 'Make room to grow.' : 'Make a little more room for something green.'}</span>
           </p>
           <p className="mt-2 text-[10px] leading-snug text-[#455a45] sm:text-xs">Find a plant that fits how you live.</p>
           <div className="mt-3 inline-flex items-center gap-1 rounded-full bg-[#2c4b37] px-2.5 py-1.5 text-[10px] font-semibold text-white">Explore plants <ArrowUpRight aria-hidden="true" size={10} /></div>
