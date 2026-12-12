@@ -394,8 +394,13 @@ export const projectFaqs: Record<string, FaqItem[]> = {
   dizzy: [
     {
       question: "What is Dizzy?",
-      answer: "Dizzy is a voice-first editing tool for existing Figma designs, being built by Rounak Neema. The goal is to say what to change, review the proposed edit, and keep working in the same editable Figma file. Dizzy is in development.",
+      answer: "Dizzy is an editing tool with voice and text input for existing Figma designs, being built by Rounak Neema. The goal is to say or type what to change, review the proposed edit, and keep working in the same editable Figma file. Dizzy is in development.",
       category: "About Dizzy"
+    },
+    {
+      question: "Do I have to use a microphone, or can I type my edits?",
+      answer: "You can type the instruction instead of speaking it. Use the same kind of prompt either way: name the layer, describe what should change, and say what to keep. Typing does not require a microphone. Dizzy is still in development.",
+      category: "Voice, text and edits"
     },
     {
       question: "Can I use Dizzy today?",
@@ -410,7 +415,7 @@ export const projectFaqs: Record<string, FaqItem[]> = {
     {
       question: "What does voice-to-Figma editing mean?",
       answer: "It means describing a design revision out loud and getting a proposed change to an existing Figma layer. For example, say “shorten this headline, keep the font and layout,” then review the suggested wording before applying it.",
-      category: "Voice and edits"
+      category: "Voice, text and edits"
     },
     {
       question: "How is Dizzy different from an AI UI generator?",
@@ -420,37 +425,37 @@ export const projectFaqs: Record<string, FaqItem[]> = {
     {
       question: "Will Dizzy replace my existing Figma file?",
       answer: "The planned workflow targets a layer or component in your existing file, rather than replacing the frame or exporting a flat image. Supported edits still need testing.",
-      category: "Voice and edits"
+      category: "Voice, text and edits"
     },
     {
-      question: "What does a good Dizzy command sound like?",
+      question: "How should I write or say a Dizzy prompt?",
       answer: "Name the target, say what to change, and mention anything that must stay. For example: “On the desktop checkout, change the button label to Review order. Keep the existing button style.”",
-      category: "Voice and edits"
+      category: "Voice, text and edits"
     },
     {
       question: "Can I review a proposed edit before applying it?",
       answer: "That is the planned workflow. You should be able to see the intended change and decide whether to apply it. The site examples are not a live demonstration.",
-      category: "Voice and edits"
+      category: "Voice, text and edits"
     },
     {
-      question: "What if the voice instruction could refer to two layers?",
+      question: "What if an instruction could refer to two layers?",
       answer: "The intended behavior is to ask you to pick the target rather than guess. For example, if desktop and mobile frames both contain a pricing header, a request about “the header” should not edit both.",
-      category: "Voice and edits"
+      category: "Voice, text and edits"
     },
     {
       question: "Will Dizzy understand follow-up requests like “make it shorter”?",
       answer: "We are testing whether the current selection and recent edit can resolve a follow-up. Context across sessions has not been confirmed.",
-      category: "Voice and edits"
+      category: "Voice, text and edits"
     },
     {
       question: "What kinds of revisions is Dizzy starting with?",
       answer: "The first examples focus on single, reviewable edits to existing dashboard UI, such as changing headline text or targeting an existing component. Batch editing and a complete list of supported actions have not been announced.",
-      category: "Voice and edits"
+      category: "Voice, text and edits"
     },
     {
       question: "Will the output be editable in Figma?",
       answer: "That is the goal. A revised headline should remain an editable text layer, not a screenshot. Figma integration and supported actions are still in development.",
-      category: "Voice and edits"
+      category: "Voice, text and edits"
     },
     {
       question: "What happens if longer text changes the layout?",
@@ -479,17 +484,17 @@ export const projectFaqs: Record<string, FaqItem[]> = {
     },
     {
       question: "How is Dizzy different from Figma Make?",
-      answer: "Figma Make is useful for generating functional prototypes and apps, and it already supports dictation. Dizzy is exploring a narrower workflow: a spoken revision to an existing Figma file, with a review of what will change. This is a workflow distinction, not a benchmark.",
+      answer: "Figma Make is useful for generating functional prototypes and apps, and it already supports dictation. Dizzy is exploring a narrower workflow: a spoken or typed revision to an existing Figma file, with a review of what will change. This is a workflow distinction, not a benchmark.",
       category: "About Dizzy"
     },
     {
       question: "Is Dizzy the same as Figma’s MCP server?",
-      answer: "No. Figma’s MCP server already supports writing editable content to the canvas. Dizzy is a separate project exploring a voice-first workflow for small, reviewable revisions. No specific production MCP integration is being announced here.",
+      answer: "No. Figma’s MCP server already supports writing editable content to the canvas. Dizzy is a separate project exploring a voice-and-text workflow for small, reviewable revisions. No specific production MCP integration is being announced here.",
       category: "Integration"
     },
     {
       question: "Do I need Figma Desktop or a plugin?",
-      answer: "The proposed setup targets Figma Desktop and a plugin. Installation steps, supported operating systems, permissions and microphone requirements will be confirmed before early access.",
+      answer: "The proposed setup targets Figma Desktop and a plugin. Installation steps, supported operating systems, permissions and any microphone requirements for voice input will be confirmed before early access.",
       category: "Integration"
     },
     {

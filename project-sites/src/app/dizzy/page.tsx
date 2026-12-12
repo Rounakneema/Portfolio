@@ -12,8 +12,8 @@ import { DizzyWaitlist } from '@/components/dizzy/DizzyWaitlist';
 import dizzyMockup from '@/assets/dizzy-context-mockup.png';
 
 const dizzyUrl = 'https://dizzy.rounakneema.in/';
-const dizzyTitle = 'Dizzy | Voice-to-Figma Editing for Existing Designs';
-const dizzyDescription = 'Dizzy is a voice-to-Figma editor in development for reviewable edits to existing designs, with the goal of preserving your styles and components.';
+const dizzyTitle = 'Dizzy | Voice & Text Editing for Figma';
+const dizzyDescription = 'Dizzy is an editor in development for existing Figma designs. Speak or type a revision, review the change, and keep working in the same file.';
 
 export const metadata: Metadata = {
   title: dizzyTitle,
@@ -41,17 +41,17 @@ export default function DizzyPage() {
           {/* Left Column: Typography & CTAs */}
           <div className="lg:col-span-5 flex flex-col items-start">
             <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-neutral-500 mb-6 font-mono">
-              PRE-LAUNCH · VOICE DESIGN FOR FIGMA
+              PRE-LAUNCH · VOICE &amp; TEXT FOR FIGMA
             </span>
 
             <h1 className="text-5xl sm:text-6xl lg:text-[76px] font-bold tracking-tight text-neutral-900 leading-[1.04] mb-8">
               Design<br />
-              by voice,<br />
-              <span className="text-neutral-400 font-bold">on your terms.</span>
+              by voice<br />
+              <span className="text-neutral-400 font-bold">or by text.</span>
             </h1>
 
             <p className="text-neutral-600 text-base sm:text-lg leading-relaxed max-w-md mb-10">
-              Ask AI to shorten a headline and it can come back with a different font, layout, and look. We’re building Dizzy so you can say what to change, keep the design choices that already work, and continue editing in Figma.
+              Ask AI to shorten a headline and it can come back with a different font, layout, and look. We’re building Dizzy so you can say or type what to change, keep the design choices that already work, and continue editing in Figma.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
@@ -409,7 +409,7 @@ export default function DizzyPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-16">
             <div className="lg:col-span-7">
               <h2 className="text-4xl sm:text-5xl lg:text-[56px] font-bold tracking-tight text-neutral-900 leading-[1.08]">
-                Say the edit.<br />
+                Speak or type.<br />
                 Review what changed.
               </h2>
             </div>
@@ -427,14 +427,14 @@ export default function DizzyPage() {
             <div className="space-y-4 p-5 rounded-2xl bg-neutral-50/70 border border-neutral-200/80">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-mono font-bold text-blue-600 block">01 / INPUT</span>
-                <span className="text-[10px] font-mono text-neutral-400">Spoken brief</span>
+                <span className="text-[10px] font-mono text-neutral-400">Voice or text</span>
               </div>
-              <h3 className="text-xl font-bold tracking-tight text-neutral-900">Say what to change</h3>
+              <h3 className="text-xl font-bold tracking-tight text-neutral-900">Describe the change</h3>
               <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">
-                Select the element you want to edit, then say what should change and what should stay.
+                Select the element you want to edit, then say or type what should change and what should stay.
               </p>
               <div className="p-3 bg-white rounded-xl border border-neutral-200/60 text-xs font-mono text-neutral-700">
-                <span className="text-[10px] text-neutral-400 block uppercase mb-1">Voice Input</span>
+                <span className="text-[10px] text-neutral-400 block uppercase mb-1">Example prompt</span>
                 &quot;Shorten this headline. Keep the type and layout.&quot;
               </div>
             </div>
@@ -579,13 +579,13 @@ export default function DizzyPage() {
                 </div>
                 <h3 className="text-xl font-bold tracking-tight text-neutral-900">Founders &amp; Builders</h3>
                 <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">
-                  Explore how spoken product ideas could become rough Figma layouts for feedback.
+                  Explore how spoken or typed product ideas could become rough Figma layouts for feedback.
                 </p>
               </div>
 
               <div className="space-y-3 pt-4 border-t border-neutral-200/60">
                 <div className="p-3 bg-white rounded-xl border border-neutral-200/70 text-xs font-mono text-neutral-800">
-                  <span className="text-[10px] text-neutral-400 block uppercase mb-1">Spoken Prompt</span>
+                  <span className="text-[10px] text-neutral-400 block uppercase mb-1">Example prompt</span>
                   &quot;Generate a multi-tier SaaS pricing page with annual billing toggle and enterprise feature checklist.&quot;
                 </div>
                 <div className="text-[11px] text-neutral-500 leading-normal">
@@ -603,13 +603,13 @@ export default function DizzyPage() {
                 </div>
                 <h3 className="text-xl font-bold tracking-tight text-neutral-900">Product Teams</h3>
                 <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">
-                  Explore whether voice could turn a discussion or a user story into a draft wireframe.
+                  Explore how a spoken note or a written user story could become a draft wireframe.
                 </p>
               </div>
 
               <div className="space-y-3 pt-4 border-t border-neutral-200/60">
                 <div className="p-3 bg-white rounded-xl border border-neutral-200/70 text-xs font-mono text-neutral-800">
-                  <span className="text-[10px] text-neutral-400 block uppercase mb-1">Spoken Prompt</span>
+                  <span className="text-[10px] text-neutral-400 block uppercase mb-1">Example prompt</span>
                   &quot;Take user story #42 checkout flow and structure it as a 3-step modal with credit card and UPI tabs.&quot;
                 </div>
                 <div className="text-[11px] text-neutral-500 leading-normal">
@@ -627,13 +627,13 @@ export default function DizzyPage() {
                 </div>
                 <h3 className="text-xl font-bold tracking-tight text-neutral-900">Design Systems Leads</h3>
                 <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">
-                  Test whether voice edits could reuse tokens and variants from an existing design system.
+                  Test whether spoken or typed edits could reuse tokens and variants from an existing design system.
                 </p>
               </div>
 
               <div className="space-y-3 pt-4 border-t border-neutral-200/60">
                 <div className="p-3 bg-white rounded-xl border border-neutral-200/70 text-xs font-mono text-neutral-800">
-                  <span className="text-[10px] text-neutral-400 block uppercase mb-1">Spoken Prompt</span>
+                  <span className="text-[10px] text-neutral-400 block uppercase mb-1">Example prompt</span>
                   &quot;Switch all button instances to primary-subtle and tighten vertical stack spacing to space-4.&quot;
                 </div>
                 <div className="text-[11px] text-neutral-500 leading-normal">
@@ -657,7 +657,7 @@ export default function DizzyPage() {
 
               <div className="space-y-3 pt-4 border-t border-neutral-200/60">
                 <div className="p-3 bg-white rounded-xl border border-neutral-200/70 text-xs font-mono text-neutral-800">
-                  <span className="text-[10px] text-neutral-400 block uppercase mb-1">Spoken Prompt</span>
+                  <span className="text-[10px] text-neutral-400 block uppercase mb-1">Example prompt</span>
                   &quot;Wrap this profile header in a responsive banner container with 16px padding and border-neutral-200.&quot;
                 </div>
                 <div className="text-[11px] text-neutral-500 leading-normal">
@@ -714,7 +714,7 @@ export default function DizzyPage() {
             items={projectFaqs.dizzy}
             theme="light"
             accentColor="text-blue-600"
-            title="Dizzy FAQ: voice edits, Figma, and early access"
+            title="Dizzy FAQ: voice and text edits, Figma, and early access"
             eyebrow="EARLY ACCESS &amp; PRODUCT QUESTIONS"
             projectName="Dizzy"
             keepAnswersMounted

@@ -7,7 +7,7 @@ const useCases = {
   prototype: 'Prototyping a new product',
   design_system: 'Working with a design system',
   client_work: 'Designing for clients',
-  exploring: 'Exploring voice design',
+  exploring: 'Exploring voice or text editing',
 } as const;
 
 export function buildDizzyWaitlistPayload(form: FormData) {

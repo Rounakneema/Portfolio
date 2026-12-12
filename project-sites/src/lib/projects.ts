@@ -320,32 +320,32 @@ export const projects: Project[] = [
     },
     {
         slug: 'dizzy',
-        title: 'Dizzy — Voice-to-Figma AI Interface Builder',
-        subtitle: 'Voice-to-Native-Figma UI Creation Concept',
+        title: 'Dizzy — Voice & Text Editing for Figma',
+        subtitle: 'Spoken or typed edits to existing Figma designs',
         status: 'concept',
         category: 'Design Engineering',
         subdomain: 'dizzy.rounakneema.in',
         tags: [
             { text: 'GENERATIVE UI', type: 'purple' },
-            { text: 'VOICE', type: 'red' },
+            { text: 'VOICE + TEXT', type: 'red' },
             { text: 'FIGMA', type: 'blue' },
         ],
         tech: ['Web Speech API', 'Figma Plugin API', 'Figma MCP', 'TypeScript', 'WebSockets'],
         challenge:
-            'Most generative design tools output static images or throwaway mockups. Designers need voice tools that directly update Auto-Layout components and design tokens in Figma.',
+            'Most generative design tools output static images or throwaway mockups. Designers need small, editable changes that retain the styles and components they already use.',
         solution:
-            'A proposed voice listener that would map spoken instructions to document edits through the Figma Plugin API.',
+            'A proposed workflow that maps spoken or typed instructions to reviewable edits through the Figma Plugin API.',
         fullDescription:
-            'Dizzy is a pre-launch voice-to-Figma concept. It explores turning a spoken instruction into a targeted edit to an existing frame, style, or layout. Public access and pricing have not been announced.',
+            'Dizzy is an in-development Figma editor that accepts voice and typed prompts. It focuses on targeted, reviewable changes to existing designs. Public access and pricing have not been announced.',
         bullets: [
             { label: 'Native Figma Output', text: 'Proposed native edits to Auto-Layout frames and design tokens in Figma.' },
             { label: 'Semantic Command Tree', text: 'Proposed document tree for incremental property edits.' },
-            { label: 'Speech Pipeline', text: 'Proposed speech input and intent parsing pipeline.' },
+            { label: 'Speech Pipeline', text: 'Proposed speech transcription and text input feed into the same intent parser.' },
             { label: 'Design System Alignment', text: 'Goal: resolve color and spacing requests against defined design tokens.' },
         ],
         links: [],
         metrics: [
-            { label: 'Input', value: 'Streaming Voice' },
+            { label: 'Input', value: 'Voice or text' },
             { label: 'Output', value: 'Figma Native' },
             { label: 'Integration', value: 'Figma Plugin + MCP' },
             { label: 'State', value: 'AST Buffer' },
