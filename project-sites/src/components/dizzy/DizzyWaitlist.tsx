@@ -1,0 +1,140 @@
+'use client';
+
+import { useRef, useState, type FormEvent } from 'react';
+
+const formUrl = 'https://formsubmit.co/ajax/rounakneema414@gmail.com';
+const useCases = {
+  prototype: 'Prototyping a new product',
+  design_system: 'Working with a design system',
+  client_work: 'Designing for clients',
+  exploring: 'Exploring voice design',
+} as const;
+
+export function buildDizzyWaitlistPayload(form: FormData) {
+  const enteredEmail = form.get('email');
+  const email = typeof enteredEmail === 'string' ? enteredEmail.trim() : '';
+  const reason = form.get('use_case');
+  if (!email || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+      form.get('consent') !== 'yes' || form.get('_honey')) {
+    return null;
+  }
+  const useCase = typeof reason === 'string' && Object.hasOwn(useCases, reason)
+    ? useCases[reason as keyof typeof useCases] : undefined;
+  return {
+    email,
+    consent: 'Dizzy early-access invitation and related launch updates',
+    consent_version: 'dizzy-waitlist-v1',
+    ...(useCase ? { use_case: useCase } : {}),
+    _subject: 'Dizzy waitlist signup',
+    _url: 'https://dizzy.rounakneema.in/#waitlist',
+    _template: 'table',
+    _captcha: 'false',
+  };
+}
+
+export async function submitDizzyWaitlist(
+  payload: NonNullable<ReturnType<typeof buildDizzyWaitlistPayload>>,
+  send = fetch,
+) {
+  const response = await send(formUrl, {
+    method: 'POST',
+    credentials: 'omit',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(12000),
+  });
+  const result: { success?: boolean | string; message?: string } | null = await response.json().catch(() => null);
+  return response.ok &&
+    (result?.success === true || result?.success === 'true') &&
+    !(typeof result.message === 'string' && /activat|confirm your (email|form)/i.test(result.message));
+}
+
+export function DizzyWaitlist() {
+  const submitting = useRef(false);
+  const [state, setState] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
+  const [error, setError] = useState('');
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (submitting.current || state === 'success') return;
+    const form = event.currentTarget;
+    const payload = buildDizzyWaitlistPayload(new FormData(form));
+    if (!payload) {
+      setError('Enter a valid email address and confirm you want Dizzy updates.');
+      setState('error');
+      return;
+    }
+    submitting.current = true;
+    setState('sending');
+    setError('');
+    try {
+      if (!await submitDizzyWaitlist(payload)) throw new Error('Unconfirmed submission');
+      form.reset();
+      setState('success');
+      if (window.location.hostname === 'dizzy.rounakneema.in' && typeof window.gtag === 'function') {
+        try {
+          window.gtag('event', 'project_interest_submit', { project_slug: 'dizzy', contact_method: 'waitlist' });
+        } catch { /* Analytics must not invalidate an accepted signup. */ }
+      }
+    } catch {
+      setError('We couldn’t confirm your signup. Please try again.');
+      setState('error');
+    } finally {
+      submitting.current = false;
+    }
+  }
+
+  return (
+    <section id="waitlist" aria-labelledby="dizzy-waitlist-title" className="scroll-mt-20 max-w-[1400px] mx-auto px-6 md:px-10 pb-16">
+      <div className="rounded-2xl border border-neutral-200 bg-neutral-50 p-6 sm:p-9 grid gap-8 lg:grid-cols-2">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-widest text-blue-800 mb-3">Early access</p>
+          <h2 id="dizzy-waitlist-title" className="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-950">
+            Join the Dizzy waitlist
+          </h2>
+          <p className="mt-4 max-w-md text-sm leading-relaxed text-neutral-700">
+            Dizzy is in development. If you want to try turning spoken ideas into editable Figma designs, leave your email for an invitation when early access opens. Joining is free and doesn’t reserve a paid plan.
+          </p>
+        </div>
+        <div>
+          <form onSubmit={handleSubmit} method="post" aria-busy={state === 'sending'} hidden={state === 'success'} className="space-y-4">
+            <div>
+              <label htmlFor="dizzy-email" className="block text-sm font-semibold text-neutral-950 mb-1.5">Email address</label>
+              <input id="dizzy-email" name="email" type="email" autoComplete="email" required maxLength={254}
+                className="w-full rounded-lg border border-neutral-400 bg-white px-3 py-2.5 text-neutral-950 focus-visible:outline-2 focus-visible:outline-blue-700" />
+            </div>
+            <div>
+              <label htmlFor="dizzy-use-case" className="block text-sm font-semibold text-neutral-950 mb-1.5">
+                What would you try first? <span className="font-normal text-neutral-600">(optional)</span>
+              </label>
+              <select id="dizzy-use-case" name="use_case" defaultValue=""
+                className="w-full rounded-lg border border-neutral-400 bg-white px-3 py-2.5 text-neutral-950 focus-visible:outline-2 focus-visible:outline-blue-700">
+                <option value="">Select a use case</option>
+                {Object.entries(useCases).map(([value, label]) => <option value={value} key={value}>{label}</option>)}
+              </select>
+            </div>
+            <div hidden aria-hidden="true">
+              <label htmlFor="dizzy-company-url">Leave this blank</label>
+              <input id="dizzy-company-url" name="_honey" tabIndex={-1} autoComplete="off" maxLength={80} />
+            </div>
+            <label className="flex items-start gap-2.5 text-sm text-neutral-900">
+              <input name="consent" value="yes" type="checkbox" required className="mt-0.5 h-4 w-4 shrink-0 accent-blue-700" />
+              <span>Email me a Dizzy early-access invitation and related launch updates.</span>
+            </label>
+            <p className="text-xs leading-relaxed text-neutral-700">
+              FormSubmit processes your signup. To remove your email from the list, use the <a href="https://rounakneema.in/contact" className="underline">contact page</a>.
+            </p>
+            <button type="submit" disabled={state === 'sending'} className="w-full sm:w-auto rounded-lg bg-neutral-950 px-5 py-2.5 text-sm font-semibold text-white hover:bg-neutral-800 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
+              {state === 'sending' ? 'Submitting…' : 'Join the waitlist'}
+            </button>
+          </form>
+          <p role="status" aria-live="polite" className="text-sm font-medium text-emerald-800">
+            {state === 'success' ? 'We received your waitlist request. Watch your inbox for early-access updates when they’re available.' : ''}
+          </p>
+          {state === 'error' && <p role="alert" className="mt-3 text-sm font-medium text-red-800">{error}</p>}
+          <noscript><p className="mt-3 text-sm text-neutral-700">This form needs JavaScript. Use the <a href="https://rounakneema.in/contact" className="underline">contact page</a> to ask about early access instead.</p></noscript>
+        </div>
+      </div>
+    </section>
+  );
+}
