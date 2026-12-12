@@ -47,11 +47,6 @@ const servicePillarMap: Record<string, {
         description: 'We integrate private on-premise LLMs with Ollama and lightweight Go background daemons so your sensitive data never leaves your infrastructure.',
         url: 'https://rounakneema.in/freelance/ai-development',
     },
-    dizzy: {
-        title: 'Need Voice-to-Canvas or Custom Figma Tooling?',
-        description: 'We build custom Figma plugins, voice-driven canvas prototypes, and MCP integrations for product design and engineering teams.',
-        url: 'https://rounakneema.in/freelance/ai-development',
-    },
 };
 
 const defaultService = {
@@ -285,6 +280,15 @@ export function ProjectFooter({ slug }: { slug: string }) {
         <footer className={`w-full ${theme.bgClass} ${theme.textClass} ${theme.fontFamily || ''}`}>
             <div className={`mt-12 pt-8 border-t ${theme.borderClass} w-full max-w-7xl mx-auto px-6 pb-12 opacity-95`}>
                 
+                {slug === 'dizzy' ? (
+                    <div className={`mb-12 p-6 md:p-8 rounded-2xl border ${theme.bannerBg} flex flex-col md:flex-row items-start md:items-center justify-between gap-6`}>
+                        <div className="space-y-2">
+                            <h4 className="text-lg md:text-xl font-bold tracking-tight">Try Dizzy when early access opens</h4>
+                            <p className={`text-xs md:text-sm ${theme.mutedClass}`}>Dizzy is in development. Join the free waitlist for early-access updates; no payment or account is required.</p>
+                        </div>
+                        <a href="/#waitlist" className={`px-5 py-3 ${theme.ctaPrimary} text-xs rounded-lg font-semibold`}>Join the waitlist</a>
+                    </div>
+                ) : (<>
                 {/* Commercial Engineering Service Funnel Banner */}
                 <div className={`mb-12 p-6 md:p-8 rounded-2xl border ${theme.bannerBg} flex flex-col md:flex-row items-start md:items-center justify-between gap-6 transition-all`}>
                     <div className="space-y-2">
@@ -331,6 +335,8 @@ export function ProjectFooter({ slug }: { slug: string }) {
                         }}
                     />
                 </div>
+
+                </>)}
 
                 <div className="flex flex-col lg:flex-row justify-between gap-12 text-xs font-mono">
                     {/* Metadata */}

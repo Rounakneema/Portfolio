@@ -334,14 +334,14 @@ export const projects: Project[] = [
         challenge:
             'Most generative design tools output static images or throwaway mockups. Designers need voice tools that directly update Auto-Layout components and design tokens in Figma.',
         solution:
-            'A client-side voice listener that maps spoken instructions to an in-memory document tree, pushing incremental property updates through the Figma Plugin API.',
+            'A proposed voice listener that would map spoken instructions to document edits through the Figma Plugin API.',
         fullDescription:
-            'Dizzy connects voice input directly to a Figma document. The system transcribes audio in real time, resolves spoken instructions against the active selection, and computes minimal property diffs. When you say "make the card wider" or "change the theme to dark slate", the engine patches only the affected frames and styles while leaving the rest of the canvas intact.',
+            'Dizzy is a pre-launch voice-to-Figma concept. It explores turning a spoken instruction into a targeted edit to an existing frame, style, or layout. Public access and pricing have not been announced.',
         bullets: [
-            { label: 'Native Figma Output', text: 'Updates editable Auto-Layout frames and design tokens through the Figma Plugin API.' },
-            { label: 'Semantic Command Tree', text: 'Maintains document state in memory to allow incremental property edits without regenerating full screens.' },
-            { label: 'Speech Pipeline', text: 'Web Speech API with Voice Activity Detection feeds partial transcripts to property-specific parsers.' },
-            { label: 'Design System Alignment', text: 'Resolves color and spacing requests against defined design tokens rather than random hex values.' },
+            { label: 'Native Figma Output', text: 'Proposed native edits to Auto-Layout frames and design tokens in Figma.' },
+            { label: 'Semantic Command Tree', text: 'Proposed document tree for incremental property edits.' },
+            { label: 'Speech Pipeline', text: 'Proposed speech input and intent parsing pipeline.' },
+            { label: 'Design System Alignment', text: 'Goal: resolve color and spacing requests against defined design tokens.' },
         ],
         links: [],
         metrics: [

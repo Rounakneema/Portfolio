@@ -19,13 +19,13 @@ export default function DizzyDecisionsPage() {
         {/* Header */}
         <header className="mb-20">
           <div className="text-[11px] font-semibold tracking-[0.2em] uppercase text-neutral-500 font-mono mb-4">
-            ENGINEERING RATIONALE
+            PROPOSED ENGINEERING TRADE-OFFS
           </div>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-neutral-900 leading-[1.05] mb-6">
             Trade-offs &amp; Decisions
           </h1>
           <p className="text-lg lg:text-xl font-normal text-neutral-600 max-w-3xl leading-relaxed">
-            Key trade-offs across streaming speech recognition, incremental AST mutation, and Figma plugin IPC.
+            Design options under consideration for streaming speech recognition, incremental edits, and a Figma plugin bridge. The examples are illustrative and do not record tested behavior.
           </p>
         </header>
 
@@ -45,20 +45,20 @@ export default function DizzyDecisionsPage() {
             </div>
             <div className="md:col-span-7 space-y-6 text-neutral-600 text-base leading-relaxed">
               <p>
-                Waiting for someone to stop speaking before transcribing adds 1.2 to 2 seconds of latency before any canvas feedback appears. For interactive layout editing, this delay interrupts creative work.
+                Waiting until a speaker finishes may delay canvas feedback. Streaming partial speech could shorten the wait, but acting too early can apply a command before the speaker corrects it.
               </p>
               
               <div className="border-l-2 border-neutral-900 pl-6 py-1 space-y-2">
                 <span className="text-neutral-900 font-semibold block text-sm">Streaming Execution</span>
                 <p className="text-neutral-600 text-sm leading-relaxed">
-                  We feed 250ms partial audio chunks directly to the parser. When parsing confidence exceeds 0.85, the mutation executes immediately. If confidence falls below that threshold, the system buffers the intent until the next chunk clarifies it.
+                  One design option is to buffer partial speech and show a preview when the target and intended change are clear. Timing and confidence thresholds still need testing.
                 </p>
               </div>
 
               <div className="border-l-2 border-neutral-300 pl-6 py-1 space-y-2">
                 <span className="text-neutral-900 font-semibold block text-sm">Handling Mid-Sentence Corrections</span>
                 <p className="text-neutral-600 text-sm leading-relaxed">
-                  Speakers often correct themselves mid-sentence (&quot;Make the card blue, no, dark slate&quot;). Because mutations pass through the in-memory buffer before dispatch, the engine overwrites pending properties before sending the final WebSocket packet to Figma.
+                  Speakers often correct themselves mid-sentence (&quot;Make the card blue, no, dark slate&quot;). A command buffer could let a corrected phrase replace a pending edit before any change is sent to Figma.
                 </p>
               </div>
             </div>
@@ -87,7 +87,7 @@ export default function DizzyDecisionsPage() {
             <div className="p-6 rounded-xl border border-neutral-900 bg-white space-y-4 shadow-sm">
               <h4 className="text-lg font-bold text-neutral-900 tracking-tight">Semantic AST Buffering</h4>
               <p className="text-sm text-neutral-600 leading-relaxed">
-                Dizzy keeps an in-memory JSON tree of the document. Spoken commands mutate only the targeted node&apos;s attributes (such as padding, layoutMode, or fill color). Neighboring layers, component instances, and manual tweaks stay preserved.
+                The proposed design keeps a partial document tree and changes only the requested attributes of the selected node. Preserving unrelated layers and manual edits is a goal to verify during testing.
               </p>
             </div>
           </div>
@@ -134,10 +134,10 @@ node.paddingBottom = 32;`}
             </div>
             <div className="md:col-span-7 space-y-4 text-neutral-600 text-base leading-relaxed">
               <p>
-                Figma&apos;s plugin sandbox runs on the main application thread. Executing fifty individual property assignments across multiple frames causes visible frame drops and canvas stuttering.
+                Many separate updates could interrupt canvas editing. The effect depends on the implementation and needs to be measured.
               </p>
               <p>
-                Dizzy&apos;s diff engine coalesces multiple property updates into a single transaction per animation frame. The local WebSocket bridge sends one structured payload, and the plugin applies all mutations within a single synchronous pass before relinquishing thread control back to Figma.
+                The proposed approach batches related changes into one structured message to limit unnecessary work. The batching strategy and its effect on the canvas are not yet validated.
               </p>
             </div>
           </div>
