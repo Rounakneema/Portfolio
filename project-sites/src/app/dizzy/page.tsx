@@ -11,8 +11,8 @@ import { DizzyWaitlist } from '@/components/dizzy/DizzyWaitlist';
 import dizzyMockup from '@/assets/dizzy-context-mockup.png';
 
 export const metadata = {
-  title: 'Dizzy - Voice-to-Figma AI Interface Builder',
-  description: 'Dizzy is developing voice-to-Figma editing. Join the early-access waitlist for updates on turning spoken ideas into editable interface designs.',
+  title: 'Dizzy - Voice-first editing for Figma',
+  description: 'Dizzy is building voice-first Figma edits that change what you ask for without redoing the rest. Join the free early-access waitlist.',
   alternates: {
     canonical: 'https://dizzy.rounakneema.in',
   },
@@ -45,7 +45,7 @@ export default function DizzyPage() {
             </h1>
 
             <p className="text-neutral-600 text-base sm:text-lg leading-relaxed max-w-md mb-10">
-              Dizzy is building a way to turn spoken instructions into editable Figma designs. Imagine saying, “Move billing into Settings. Keep our buttons. Don’t touch the sidebar.” Join the list to try it when early access opens.
+              Ask AI to shorten a headline and it can come back with a different font, layout, and look. We’re building Dizzy so you can say what to change, keep the design choices that already work, and continue editing in Figma.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
@@ -53,7 +53,7 @@ export default function DizzyPage() {
                 href="#waitlist"
                 className="px-6 py-3.5 bg-neutral-950 hover:bg-neutral-800 text-white font-medium text-sm rounded-xl transition-all shadow-sm active:scale-95 text-center flex-1 sm:flex-none"
               >
-                Join the waitlist
+                Join the free waitlist
               </a>
               <a
                 href="#workflow"
@@ -403,13 +403,13 @@ export default function DizzyPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-16">
             <div className="lg:col-span-7">
               <h2 className="text-4xl sm:text-5xl lg:text-[56px] font-bold tracking-tight text-neutral-900 leading-[1.08]">
-                Speak. Generate.<br />
-                Edit. Keep going.
+                Say the edit.<br />
+                Review what changed.
               </h2>
             </div>
             <div className="lg:col-span-5 lg:flex lg:justify-end">
               <p className="text-neutral-600 text-base sm:text-lg leading-relaxed max-w-md">
-                An illustrated look at the proposed workflow: say what to change, review the intended edit, and apply it to a selected Figma element. These are concept examples, not a live demo.
+                The goal is simple: change the part you asked for and leave the rest alone. Here’s how a headline edit could work. This is an example, not a live demo.
               </p>
             </div>
           </div>
@@ -421,31 +421,31 @@ export default function DizzyPage() {
             <div className="space-y-4 p-5 rounded-2xl bg-neutral-50/70 border border-neutral-200/80">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-mono font-bold text-blue-600 block">01 / INPUT</span>
-                <span className="text-[10px] font-mono text-neutral-400">Streamed VAD</span>
+                <span className="text-[10px] font-mono text-neutral-400">Spoken brief</span>
               </div>
-              <h3 className="text-xl font-bold tracking-tight text-neutral-900">Spoken Intent</h3>
+              <h3 className="text-xl font-bold tracking-tight text-neutral-900">Say what to change</h3>
               <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">
-                Describe screens or flows naturally without clicking menus or wrestling with coordinates.
+                Select the element you want to edit, then say what should change and what should stay.
               </p>
               <div className="p-3 bg-white rounded-xl border border-neutral-200/60 text-xs font-mono text-neutral-700">
                 <span className="text-[10px] text-neutral-400 block uppercase mb-1">Voice Input</span>
-                &quot;Create a furniture store hero with an organic sofa, minimal shop nav, and a primary CTA.&quot;
+                &quot;Shorten this headline. Keep the type and layout.&quot;
               </div>
             </div>
 
             {/* Step 02 */}
             <div className="space-y-4 p-5 rounded-2xl bg-neutral-50/70 border border-neutral-200/80">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-mono font-bold text-blue-600 block">02 / COMPILE</span>
-                <span className="text-[10px] font-mono text-neutral-400">AST Builder</span>
+                <span className="text-xs font-mono font-bold text-blue-600 block">02 / CONTEXT</span>
+                <span className="text-[10px] font-mono text-neutral-400">Existing design</span>
               </div>
-              <h3 className="text-xl font-bold tracking-tight text-neutral-900">Canvas Generation</h3>
+              <h3 className="text-xl font-bold tracking-tight text-neutral-900">Use what’s already there</h3>
               <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">
-                The proposed parser would turn a request into a document structure with Auto-Layout rules.
+                The planned workflow would use the selected text and its existing type style, rather than inventing a new one.
               </p>
               <div className="p-3 bg-white rounded-xl border border-neutral-200/60 text-xs font-mono text-neutral-700">
                 <span className="text-[10px] text-neutral-400 block uppercase mb-1">Illustrative Output</span>
-                Frame: 1440x900px, Auto-Layout Horizontal, 4 Nested Components, Bound Brand Tokens.
+                Selected: dashboard headline. Keep: font, size, colour, and layout.
               </div>
             </div>
 
@@ -455,29 +455,29 @@ export default function DizzyPage() {
                 <span className="text-xs font-mono font-bold text-blue-600 block">03 / REFINE</span>
                 <span className="text-[10px] font-mono text-neutral-400">Targeted Changes</span>
               </div>
-              <h3 className="text-xl font-bold tracking-tight text-neutral-900">Semantic Edits</h3>
+              <h3 className="text-xl font-bold tracking-tight text-neutral-900">Review the proposed edit</h3>
               <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">
-                The goal is to use voice to target selected layers and adjust spacing, tokens, or variants.
+                Check the suggested wording before anything is applied to the file.
               </p>
               <div className="p-3 bg-white rounded-xl border border-neutral-200/60 text-xs font-mono text-neutral-700">
-                <span className="text-[10px] text-neutral-400 block uppercase mb-1">Voice Patch</span>
-                &quot;Change the sofa color to warm beige and make the hero headline 64 pixels.&quot;
+                <span className="text-[10px] text-neutral-400 block uppercase mb-1">Example change</span>
+                &quot;Here’s what’s happening.&quot; becomes &quot;Today’s overview.&quot;
               </div>
             </div>
 
             {/* Step 04 */}
             <div className="space-y-4 p-5 rounded-2xl bg-neutral-50/70 border border-neutral-200/80">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-mono font-bold text-blue-600 block">04 / EXPORT</span>
-                <span className="text-[10px] font-mono text-neutral-400">WebSocket MCP</span>
+                <span className="text-xs font-mono font-bold text-blue-600 block">04 / APPLY</span>
+                <span className="text-[10px] font-mono text-neutral-400">Editable in Figma</span>
               </div>
-              <h3 className="text-xl font-bold tracking-tight text-neutral-900">Native Figma Sync</h3>
+              <h3 className="text-xl font-bold tracking-tight text-neutral-900">Keep working in Figma</h3>
               <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">
-                A planned desktop plugin would apply selected changes as editable Figma layers.
+                The plan is to update the selected text layer so you can continue editing it normally in Figma.
               </p>
               <div className="p-3 bg-white rounded-xl border border-neutral-200/60 text-xs font-mono text-neutral-700">
                 <span className="text-[10px] text-neutral-400 block uppercase mb-1">Illustrative Sync</span>
-                The example updates the selected frame and leaves unrelated layers unchanged.
+                One headline changes. The font, layout, and other layers stay the same.
               </div>
             </div>
 
@@ -521,7 +521,7 @@ export default function DizzyPage() {
               </h2>
 
               <p className="text-neutral-600 text-base sm:text-lg leading-relaxed mb-10">
-                We’re exploring how Dizzy could use your current selection and available Figma styles and components, so you can specify what changes and what stays put.
+                A good edit should still look like your work. We’re testing how Dizzy can use your typography, colours, components, existing copy, and design references so you don’t have to explain your brand from scratch every time.
               </p>
 
               {/* Interactive Context Feature Explorer */}
@@ -556,7 +556,7 @@ export default function DizzyPage() {
             </div>
             <div className="lg:col-span-5 lg:flex lg:justify-end">
               <p className="text-neutral-600 text-base sm:text-lg leading-relaxed max-w-md">
-                These are examples we want to test with early users. They show where voice could help with repetitive setup and targeted edits.
+                We’re looking for people who regularly revise Figma files. These examples show the kinds of instructions we want to test with early users.
               </p>
             </div>
           </div>
