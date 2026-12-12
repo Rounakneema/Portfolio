@@ -173,7 +173,7 @@ flowchart TD
 
                 {/* Section 4: Benchmark Evidence & Offline Trace */}
                 <ScrollReveal direction="up" delay={0.1}>
-                    <section>
+                    <section id="benchmarks">
                         <h2 className="text-2xl md:text-3xl font-bold uppercase tracking-tight border-b-2 border-[#ffb800] pb-4 mb-8 text-white">
                             04. Analytics Benchmark &amp; Live Session Trace Evidence
                         </h2>
