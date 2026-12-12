@@ -2,12 +2,12 @@
 title: "Dizzy vs. Figma Make, Google Stitch, and v0: What should a UI prompt leave behind?"
 date: "2026-12-12"
 tags: ["Figma", "AI", "Design Tools", "Dizzy"]
-excerpt: "Compare four workflows for the same dashboard revision, from an editable Figma design to a prototype or working code."
+excerpt: "Four different workflows for the same dashboard edit. What moves, what stays untouched, and what can your team edit afterward?"
 ---
 
-“Move billing into Settings. Keep our current buttons. Don’t touch the sidebar.”
+“Move Billing into Settings. Keep the buttons. Don’t touch the sidebar.”
 
-That’s a small request when you’re sitting next to the designer. Give it to an AI tool and the result can look right at a glance while quietly replacing a shared component or rearranging a screen you never asked it to touch. The better question: What do you need to hand off next? An editable design, a prototype someone can click through, or code someone can ship?
+There’s one requested change and two boundaries. If Billing moves but an existing button loses its component link, or the sidebar shifts, the result isn’t right, even if the screenshot looks convincing. I’d compare what each workflow leaves untouched as well as what it produces: an editable Figma file, a prototype you can click through, or code you can review and ship.
 
 *Disclosure: I’m building Dizzy. This piece compares the documented workflows of Figma Make, Google Stitch, and v0 with the workflow I want to test in Dizzy. It’s not a hands-on benchmark. Dizzy is pre-launch.*
 
@@ -30,15 +30,17 @@ If the designer and engineer have agreed on the change, [v0](https://vercel.com/
 
 ## The narrower job I want to test with Dizzy
 
-I’m starting with small changes on existing SaaS dashboards. For the first test, I’d build a sample Figma file with a sidebar, a shared button component, and a Settings screen. Each tool would get the same brief and the same starting assets where its workflow allows. The requested change and the constraints would be scored separately:
+I want to start with small changes on existing SaaS dashboards. I’d make a sample Figma file with a sidebar, a shared button component, and a Settings screen. Each tool would get the same brief and equivalent starting assets where its workflow allows. The requested change and the constraints would be scored separately:
 
 1. Did Billing move to the requested place?
 2. Did the sidebar remain unchanged?
 3. Does the button still reference the existing component where the output format supports that?
 4. How many corrections and manual edits were needed before handoff?
 
-I’d publish the input, the outputs, and any differences in how the tools accepted them. I wouldn’t score a code-first tool poorly for delivering code; I’d note that it answers a different question. And I wouldn’t claim any time savings until I’d watched people use the workflow on real revisions.
+Then I’d try a second sentence: “Now add a badge to it.” If the target is unclear, asking before making another edit is a pass. Silently changing the wrong layer is a fail. This is a test plan, not a report of how any tool performed. I’d publish the starting assets, outputs, and workflow limitations before drawing conclusions.
 
-If you design dashboards in Figma, which small change are you tired of explaining? Tell me the request and what needed to stay put. A made-up example is fine; no client file needed.
+My takeaway: pick the workflow for the artifact you need, then inspect both the changes and the parts you asked it to leave alone. A prototype can pass a navigation test without preserving a Figma component. A native edit should pass a different test: anyone opening the file can still work with the layers, buttons, and sidebar you meant to keep.
+
+If you design dashboards in Figma, what change did you have to explain twice? A made-up example is fine; say what should change and what must stay put. No client file needed.
 
 The [Dizzy early-access waitlist](https://dizzy.rounakneema.in/#waitlist) is free and open to everyone.
