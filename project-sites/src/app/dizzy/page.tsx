@@ -1,5 +1,4 @@
 import React from 'react';
-import Image from 'next/image';
 import type { Metadata } from 'next';
 import { ProjectJsonLd } from '@/components/ProjectJsonLd';
 import { SearchableFaq } from '@/components/shared/SearchableFaq';
@@ -9,8 +8,6 @@ import { DizzyWaitlist } from '@/components/dizzy/DizzyWaitlist';
 const baseUrl = 'https://dizzy.rounakneema.in';
 const headline = 'Move Billing into Settings. Keep the buttons. Don’t touch the sidebar.';
 const description = 'Dizzy is a voice-to-Figma concept in development. See the planned edit-and-preserve test, and join the free early-access waitlist.';
-const imagePath = '/images/dizzy-edit-test.jpg';
-const imageAlt = 'Illustrative before and after: Billing moves from Overview into Settings while the sidebar and existing buttons stay in place.';
 
 export const metadata: Metadata = {
   title: 'Dizzy: Voice edits for Figma | Free early-access waitlist',
@@ -22,13 +19,11 @@ export const metadata: Metadata = {
     siteName: 'Dizzy',
     title: headline,
     description,
-    images: [{ url: baseUrl + imagePath, width: 1200, height: 630, alt: imageAlt }],
   },
   twitter: {
-    card: 'summary_large_image',
+    card: 'summary',
     title: headline,
     description,
-    images: [{ url: baseUrl + imagePath, alt: imageAlt }],
   },
 };
 
@@ -43,8 +38,8 @@ export default function DizzyPage() {
     <main className="min-h-screen bg-white text-slate-950">
       <ProjectJsonLd slug="dizzy" />
       <section aria-labelledby="dizzy-title" className="mx-auto max-w-[1400px] px-6 pt-14 pb-12 md:px-10 lg:pt-20">
-        <div className="grid items-center gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+        <div className="max-w-3xl">
+          <div className="max-w-2xl">
             <p className="mb-5 text-xs font-semibold tracking-widest uppercase text-blue-800">Pre-launch · Voice edits for Figma</p>
             <h1 id="dizzy-title" className="mb-5 text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.35rem]">
               Move Billing into Settings. Keep the buttons. <span className="text-blue-800">Don’t touch the sidebar.</span>
@@ -57,11 +52,6 @@ export default function DizzyPage() {
               <a href="#workflow" className="rounded-xl border border-slate-400 bg-white px-5 py-3 text-sm font-semibold text-slate-900 hover:bg-slate-50">See the proposed test</a>
             </div>
           </div>
-          <figure className="lg:col-span-7">
-            <Image src={imagePath} width={1200} height={630} alt={imageAlt} priority
-              sizes="(max-width: 1023px) 100vw, 58vw" className="h-auto w-full rounded-2xl border border-slate-200" />
-            <figcaption className="mt-3 text-xs text-slate-700">Illustration of the expected result. Not a live demo.</figcaption>
-          </figure>
         </div>
       </section>
 
