@@ -428,13 +428,13 @@ export const projectFaqs: Record<string, FaqItem[]> = {
       category: "Trust & Security"
     },
     {
-      question: "Is Dizzy a commercial SaaS product or an engineering showcase?",
-      answer: "Dizzy is an engineering showcase project created by Rounak Neema to demonstrate advanced voice-to-canvas AST compilation and real-time Figma MCP tooling. It is not a commercial SaaS product looking for retail subscribers.",
+      question: "Can I use Dizzy now?",
+      answer: "Dizzy is in development and is not available for public self-serve use yet. Join the free waitlist for early-access updates. Pricing and access dates have not been announced.",
       category: "Access & Showcase Status"
     },
     {
       question: "Can we hire Rounak Neema to build custom Figma plugins, voice interfaces, or MCP tools?",
-      answer: "Yes. Rounak Neema partners with engineering and design systems teams to build custom Figma plugins, generative design tooling, and Model Context Protocol (MCP) integrations. Submit your email below or reach out at rounakneema414@gmail.com.",
+      answer: "Yes. Rounak Neema partners with engineering and design systems teams to build custom Figma plugins, generative design tooling, and Model Context Protocol (MCP) integrations. Reach out at rounakneema414@gmail.com for custom tooling inquiries, or join the waitlist for updates about Dizzy itself.",
       category: "Access & Showcase Status"
     },
     {
