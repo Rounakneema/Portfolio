@@ -59,7 +59,7 @@ export default function DizzyPage() {
                 href="#workflow"
                 className="px-6 py-3.5 bg-white hover:bg-neutral-50 text-neutral-800 border border-neutral-300 font-medium text-sm rounded-xl transition-all text-center flex-1 sm:flex-none"
               >
-                See How It Works
+                See the planned workflow
               </a>
             </div>
           </div>
@@ -409,7 +409,7 @@ export default function DizzyPage() {
             </div>
             <div className="lg:col-span-5 lg:flex lg:justify-end">
               <p className="text-neutral-600 text-base sm:text-lg leading-relaxed max-w-md">
-                Go from an idea to a complete, editable design in seconds. Make changes by voice, select specific elements, and refine with precision without breaking your flow.
+                An illustrated look at the proposed workflow: say what to change, review the intended edit, and apply it to a selected Figma element. These are concept examples, not a live demo.
               </p>
             </div>
           </div>
@@ -441,10 +441,10 @@ export default function DizzyPage() {
               </div>
               <h3 className="text-xl font-bold tracking-tight text-neutral-900">Canvas Generation</h3>
               <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">
-                The parser compiles your spoken prompt into a nested document hierarchy with Auto-Layout rules.
+                The proposed parser would turn a request into a document structure with Auto-Layout rules.
               </p>
               <div className="p-3 bg-white rounded-xl border border-neutral-200/60 text-xs font-mono text-neutral-700">
-                <span className="text-[10px] text-neutral-400 block uppercase mb-1">Generated Output</span>
+                <span className="text-[10px] text-neutral-400 block uppercase mb-1">Illustrative Output</span>
                 Frame: 1440x900px, Auto-Layout Horizontal, 4 Nested Components, Bound Brand Tokens.
               </div>
             </div>
@@ -453,11 +453,11 @@ export default function DizzyPage() {
             <div className="space-y-4 p-5 rounded-2xl bg-neutral-50/70 border border-neutral-200/80">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-mono font-bold text-blue-600 block">03 / REFINE</span>
-                <span className="text-[10px] font-mono text-neutral-400">&lt;180ms Latency</span>
+                <span className="text-[10px] font-mono text-neutral-400">Targeted Changes</span>
               </div>
               <h3 className="text-xl font-bold tracking-tight text-neutral-900">Semantic Edits</h3>
               <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">
-                Target any layer and speak mutations. Change tokens, tighten paddings, or swap variants.
+                The goal is to use voice to target selected layers and adjust spacing, tokens, or variants.
               </p>
               <div className="p-3 bg-white rounded-xl border border-neutral-200/60 text-xs font-mono text-neutral-700">
                 <span className="text-[10px] text-neutral-400 block uppercase mb-1">Voice Patch</span>
@@ -473,11 +473,11 @@ export default function DizzyPage() {
               </div>
               <h3 className="text-xl font-bold tracking-tight text-neutral-900">Native Figma Sync</h3>
               <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">
-                Transfers state into your active Figma document via the desktop plugin with clean layer trees.
+                A planned desktop plugin would apply selected changes as editable Figma layers.
               </p>
               <div className="p-3 bg-white rounded-xl border border-neutral-200/60 text-xs font-mono text-neutral-700">
-                <span className="text-[10px] text-neutral-400 block uppercase mb-1">Sync Status</span>
-                Figma Plugin API committed 8 nodes in 142ms. Zero detached instances.
+                <span className="text-[10px] text-neutral-400 block uppercase mb-1">Illustrative Sync</span>
+                The example updates the selected frame and leaves unrelated layers unchanged.
               </div>
             </div>
 
@@ -495,7 +495,7 @@ export default function DizzyPage() {
           {/* Section Eyebrow */}
           <div className="flex items-center gap-6 mb-12 text-xs font-semibold text-neutral-500 tracking-wider font-mono">
             <span>02</span>
-            <span className="uppercase tracking-[0.2em]">DESIGNED FOR REAL WORK</span>
+            <span className="uppercase tracking-[0.2em]">PLANNED FEATURES</span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
@@ -505,7 +505,7 @@ export default function DizzyPage() {
               <div className="relative mx-auto rounded-2xl lg:rounded-3xl overflow-hidden border border-neutral-200/90 shadow-[0_20px_50px_rgba(0,0,0,0.08)] bg-neutral-100 group transition-all duration-300 hover:shadow-[0_25px_60px_rgba(0,0,0,0.12)]">
                 <Image
                   src={dizzyMockup}
-                  alt="Dizzy Voice-to-UI Interface running on a laptop with live Figma canvas and design tokens"
+                  alt="Concept illustration of the proposed Dizzy interface next to a Figma canvas"
                   placeholder="blur"
                   className="w-full h-auto object-cover block"
                   priority={true}
@@ -517,11 +517,11 @@ export default function DizzyPage() {
             <div className="lg:col-span-5 flex flex-col justify-center">
               <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-tight text-neutral-900 leading-[1.08] mb-6">
                 Your context.<br />
-                Always in sync.
+                In the design loop.
               </h2>
 
               <p className="text-neutral-600 text-base sm:text-lg leading-relaxed mb-10">
-                Dizzy remembers your project, brand style, components, and previous edits so you can build consistently across sessions.
+                We’re exploring how Dizzy could use your current selection and available Figma styles and components, so you can specify what changes and what stays put.
               </p>
 
               {/* Interactive Context Feature Explorer */}
@@ -543,7 +543,7 @@ export default function DizzyPage() {
           {/* Section Eyebrow */}
           <div className="flex items-center gap-6 mb-12 text-xs font-semibold text-neutral-500 tracking-wider font-mono">
             <span>03</span>
-            <span className="uppercase tracking-[0.2em]">BUILT FOR REAL WORKFLOWS</span>
+            <span className="uppercase tracking-[0.2em]">WORKFLOWS TO EXPLORE</span>
           </div>
 
           {/* Heading */}
@@ -551,12 +551,12 @@ export default function DizzyPage() {
             <div className="lg:col-span-7">
               <h2 className="text-4xl sm:text-5xl lg:text-[56px] font-bold tracking-tight text-neutral-900 leading-[1.08]">
                 Teams and builders<br />
-                who design at speed.
+                we’d like to learn from.
               </h2>
             </div>
             <div className="lg:col-span-5 lg:flex lg:justify-end">
               <p className="text-neutral-600 text-base sm:text-lg leading-relaxed max-w-md">
-                Dizzy removes the manual friction of drawing boxes, adjusting paddings, and looking up token variables. Here is how different disciplines use voice-to-Figma in production.
+                These are examples we want to test with early users. They show where voice could help with repetitive setup and targeted edits.
               </p>
             </div>
           </div>
@@ -569,11 +569,11 @@ export default function DizzyPage() {
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-mono font-bold text-blue-600 uppercase tracking-wider">01 / VALIDATION</span>
-                  <span className="text-[10px] font-mono text-neutral-400">Zero Figma Prep</span>
+                  <span className="text-[10px] font-mono text-neutral-400">Early mockups</span>
                 </div>
                 <h3 className="text-xl font-bold tracking-tight text-neutral-900">Founders &amp; Builders</h3>
                 <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">
-                  Turn product ideas into presentation-ready pitch screens without hiring an external agency or wrestling with design menus.
+                  Explore how spoken product ideas could become rough Figma layouts for feedback.
                 </p>
               </div>
 
@@ -583,7 +583,7 @@ export default function DizzyPage() {
                   &quot;Generate a multi-tier SaaS pricing page with annual billing toggle and enterprise feature checklist.&quot;
                 </div>
                 <div className="text-[11px] text-neutral-500 leading-normal">
-                  <strong className="text-neutral-800">Output:</strong> Responsive Auto-Layout canvas frame with cards, toggles, and typography hierarchy ready for customer interviews.
+                  <strong className="text-neutral-800">Example:</strong> An editable pricing-page layout with cards, toggles, and a clear text hierarchy.
                 </div>
               </div>
             </div>
@@ -593,11 +593,11 @@ export default function DizzyPage() {
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-mono font-bold text-blue-600 uppercase tracking-wider">02 / SPRINTS</span>
-                  <span className="text-[10px] font-mono text-neutral-400">Live During Calls</span>
+                  <span className="text-[10px] font-mono text-neutral-400">Sprint planning</span>
                 </div>
                 <h3 className="text-xl font-bold tracking-tight text-neutral-900">Product Teams</h3>
                 <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">
-                  Convert verbal discussions, user stories, and PRD requirements directly into visual wireframes during live sprint planning.
+                  Explore whether voice could turn a discussion or a user story into a draft wireframe.
                 </p>
               </div>
 
@@ -607,7 +607,7 @@ export default function DizzyPage() {
                   &quot;Take user story #42 checkout flow and structure it as a 3-step modal with credit card and UPI tabs.&quot;
                 </div>
                 <div className="text-[11px] text-neutral-500 leading-normal">
-                  <strong className="text-neutral-800">Output:</strong> Step-by-step user flow linked directly to your team Jira tickets, eliminating two-week wireframing backlogs.
+                  <strong className="text-neutral-800">Example:</strong> A draft checkout flow with three steps for your team to review.
                 </div>
               </div>
             </div>
@@ -617,11 +617,11 @@ export default function DizzyPage() {
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-mono font-bold text-blue-600 uppercase tracking-wider">03 / GOVERNANCE</span>
-                  <span className="text-[10px] font-mono text-neutral-400">Token Compliant</span>
+                  <span className="text-[10px] font-mono text-neutral-400">Token reuse</span>
                 </div>
                 <h3 className="text-xl font-bold tracking-tight text-neutral-900">Design Systems Leads</h3>
                 <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">
-                  Protect component libraries from rogue hex codes and detached components. Every generated element maps to your tokens.
+                  Test whether voice edits could reuse tokens and variants from an existing design system.
                 </p>
               </div>
 
@@ -631,7 +631,7 @@ export default function DizzyPage() {
                   &quot;Switch all button instances to primary-subtle and tighten vertical stack spacing to space-4.&quot;
                 </div>
                 <div className="text-[11px] text-neutral-500 leading-normal">
-                  <strong className="text-neutral-800">Output:</strong> Figma Variables and Styles updated cleanly across selected frames with zero detached component instances.
+                  <strong className="text-neutral-800">Example:</strong> An update to the selected button variants and spacing using existing design tokens.
                 </div>
               </div>
             </div>
@@ -640,12 +640,12 @@ export default function DizzyPage() {
             <div className="p-6 rounded-2xl border border-neutral-200/80 bg-neutral-50/50 hover:bg-neutral-50 transition-colors flex flex-col justify-between space-y-5">
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono font-bold text-blue-600 uppercase tracking-wider">04 / CODE READY</span>
-                  <span className="text-[10px] font-mono text-neutral-400">1:1 JSX Mapping</span>
+                  <span className="text-xs font-mono font-bold text-blue-600 uppercase tracking-wider">04 / HANDOFF</span>
+                  <span className="text-[10px] font-mono text-neutral-400">Editable layouts</span>
                 </div>
                 <h3 className="text-xl font-bold tracking-tight text-neutral-900">Full-Stack Developers</h3>
                 <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">
-                  Inspect clean Auto-Layout structures that translate directly into Tailwind CSS flexbox and grid containers without manual translation.
+                  Explore how structured Auto-Layout frames could make design handoff easier to read.
                 </p>
               </div>
 
@@ -655,7 +655,7 @@ export default function DizzyPage() {
                   &quot;Wrap this profile header in a responsive banner container with 16px padding and border-neutral-200.&quot;
                 </div>
                 <div className="text-[11px] text-neutral-500 leading-normal">
-                  <strong className="text-neutral-800">Output:</strong> Semantic node tree with flex-col, gap-4, and exact CSS token values ready for React and Next.js frontend code.
+                  <strong className="text-neutral-800">Example:</strong> A responsive header frame with explicit spacing and border styles.
                 </div>
               </div>
             </div>
@@ -678,10 +678,10 @@ export default function DizzyPage() {
                 ENGINEERING SPECIFICATION
               </span>
               <h3 className="text-2xl font-bold tracking-tight text-neutral-900">
-                Inspect System Architecture &amp; WebSocket MCP Protocol
+                Explore the proposed architecture
               </h3>
               <p className="text-neutral-600 text-sm leading-relaxed max-w-xl">
-                Explore the complete technical breakdown including AST compilation schemas, local WebSocket bridge topology, and verified latency benchmarks.
+                See the proposed document model, local bridge, and example edit messages. The diagrams and traces show intended behavior, not measured benchmarks.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0">
@@ -708,7 +708,7 @@ export default function DizzyPage() {
             theme="light"
             accentColor="text-blue-600"
             title="Frequently Asked Questions"
-            eyebrow="SEO &amp; KNOWLEDGE BASE"
+            eyebrow="EARLY ACCESS &amp; PRODUCT QUESTIONS"
             projectName="Dizzy"
           />
 

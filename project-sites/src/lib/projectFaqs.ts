@@ -393,39 +393,39 @@ export const projectFaqs: Record<string, FaqItem[]> = {
 
   dizzy: [
     {
-      question: "What is Dizzy and how does it turn voice into UI designs?",
-      answer: "Dizzy is an interface design agent that translates natural speech into native, editable Figma Auto-Layout components. Instead of clicking through menus or drawing frames manually, you speak your layout requirements. The AST parser compiles your phrases into structured node trees and applies them directly to your active Figma canvas.",
+      question: "What is Dizzy?",
+      answer: "Dizzy is a voice-to-Figma concept in development. The goal is to let you describe edits in your own words and apply them as native, editable Figma changes.",
       category: "About the Project"
     },
     {
-      question: "How is Dizzy different from screenshot-to-code tools and static image generators?",
-      answer: "Screenshot-to-code tools generate flat code from images, while image generators produce non-editable bitmaps. Dizzy works bidirectionally inside Figma. It manipulates native Auto-Layout frames, binds published design system tokens, and preserves component variant hierarchies without detaching instances.",
+      question: "How is Dizzy different from image generators?",
+      answer: "We are exploring targeted edits to existing Figma frames, styles, and component instances instead of generating a flat image. Supported actions have not been announced.",
       category: "Benefits & Differentiation"
     },
     {
-      question: "What design systems and tokens does Dizzy support?",
-      answer: "Dizzy inspects your active document's Figma Variables, Styles, and published team libraries. When generating or editing UI elements, it binds colors, typography scales, border radii, and spacing tokens from your existing design system, preventing rogue hex codes.",
+      question: "Will Dizzy use my existing design tokens?",
+      answer: "Reusing Figma Variables, Styles, and components is part of the design. Compatibility with particular libraries, tokens, and variants still needs testing.",
       category: "Features & Use Cases"
     },
     {
-      question: "How does Dizzy connect to Figma with sub-180ms latency?",
-      answer: "Dizzy connects to Figma via a local WebSocket bridge using the Figma Plugin API. Voice activity detection processes the speech stream locally, the semantic command buffer generates numeric JSON diffs, and the WebSocket server pushes the mutation to the Figma canvas in real time.",
+      question: "How might Dizzy connect to Figma?",
+      answer: "The proposed architecture uses the Figma Plugin API, a command buffer, and a local WebSocket bridge. The architecture pages include examples of how those pieces could work together, not production performance results.",
       category: "How It Works"
     },
     {
-      question: "How does Dizzy maintain context memory across iterative voice prompts?",
-      answer: "Dizzy maintains an in-memory document state buffer that tracks previously edited frames, brand colors, component aliases, and active design decisions. You can say 'make the secondary button larger' or 'revert the navbar padding' and Dizzy correctly resolves the contextual reference.",
+      question: "Will Dizzy remember the context of an edit?",
+      answer: "We are exploring whether Dizzy can use the active selection and recent edits to resolve a follow-up command, such as ‘add a badge to that card.’ Cross-session behavior is not confirmed.",
       category: "How It Works"
     },
     {
-      question: "Does Dizzy send private Figma canvas data to external cloud servers?",
-      answer: "No. Dizzy runs its document synchronization bridge locally over localhost WebSockets. Your proprietary design files, layer trees, and brand tokens remain inside your local environment and active Figma session.",
+      question: "What information does the waitlist collect?",
+      answer: "The waitlist asks for an email address, consent to receive early-access updates, and an optional use case. You do not need to share Figma files or microphone access to join. Data handling for the eventual product is not finalized.",
       category: "Trust & Security"
     },
     {
-      question: "What are the technical requirements for running Dizzy with Figma?",
-      answer: "Dizzy requires the desktop version of Figma with the local Dizzy plugin manifest installed, alongside the lightweight local Python speech daemon running on macOS or Windows with microphone permissions enabled.",
-      category: "Trust & Security"
+      question: "What will I need to try Dizzy?",
+      answer: "The current design targets Figma Desktop and a plugin. Installation, operating-system support, and microphone requirements will be confirmed before early access.",
+      category: "Access & Showcase Status"
     },
     {
       question: "Can I use Dizzy now?",
@@ -433,13 +433,13 @@ export const projectFaqs: Record<string, FaqItem[]> = {
       category: "Access & Showcase Status"
     },
     {
-      question: "Can we hire Rounak Neema to build custom Figma plugins, voice interfaces, or MCP tools?",
-      answer: "Yes. Rounak Neema partners with engineering and design systems teams to build custom Figma plugins, generative design tooling, and Model Context Protocol (MCP) integrations. Reach out at rounakneema414@gmail.com for custom tooling inquiries, or join the waitlist for updates about Dizzy itself.",
+      question: "Can I ask about custom Figma tooling?",
+      answer: "For a different project or a custom build, contact Rounak through the portfolio contact page. Join the waitlist if you want news about Dizzy itself.",
       category: "Access & Showcase Status"
     },
     {
-      question: "Who benefits most from Dizzy?",
-      answer: "Product designers, design systems engineers, and frontend developers who want to eliminate repetitive Auto-Layout clicking and prototype complex interface layouts at the speed of speech.",
+      question: "Who is Dizzy designed for?",
+      answer: "We want to learn from product designers, design-system teams, and builders who make repetitive layout changes in Figma.",
       category: "Target Audience"
     }
   ]

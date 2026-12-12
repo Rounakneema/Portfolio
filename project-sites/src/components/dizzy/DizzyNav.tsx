@@ -47,20 +47,20 @@ export function DizzyNav() {
               Contact
             </Link>
             <Link
-              href="https://rounakneema.in/contact"
+              href="/#waitlist"
               className="bg-neutral-950 hover:bg-neutral-800 text-white font-medium px-4 py-2 rounded-lg text-sm transition-all shadow-sm active:scale-95"
             >
-              Inquire
+              Join waitlist
             </Link>
           </div>
 
           {/* Mobile menu button */}
           <div className="flex md:hidden items-center gap-3">
             <Link
-              href="https://rounakneema.in/contact"
+              href="/#waitlist"
               className="bg-neutral-950 text-white text-xs font-medium px-3 py-1.5 rounded-lg"
             >
-              Inquire
+              Join waitlist
             </Link>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -93,10 +93,10 @@ export function DizzyNav() {
             ))}
             <div className="pt-2 border-t border-neutral-100 flex items-center justify-between">
               <Link
-                href="https://rounakneema.in/contact"
+                href="/#waitlist"
                 className="text-sm font-medium text-neutral-900 hover:text-neutral-600"
               >
-                Inquire
+                Join waitlist
               </Link>
             </div>
           </div>

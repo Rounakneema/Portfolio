@@ -18,9 +18,9 @@ const features: FeatureItem[] = [
   {
     id: 'memory',
     title: 'Project context memory',
-    tagline: 'Maintains an in-memory document tree across prompts and sessions',
-    howItWorks: 'Dizzy keeps an abstract syntax tree (AST) of every frame, layer ID, and token mapping on the active canvas. When you issue a command, the engine diffs the requested change against the current AST rather than re-evaluating the whole canvas from scratch.',
-    useCase: 'You ask Dizzy to "make the pricing card taller," and then five minutes later say "now add a badge to it." Dizzy remembers the exact target node without requiring you to re-select the layer.',
+    tagline: "Planned: use the selected frame and recent edit context",
+    howItWorks: "The proposed document tree would map selected frames, layer IDs, and design tokens so a follow-up can target an existing change.",
+    useCase: "Example: after making a pricing card taller, say “now add a badge to it.”",
     spec: {
       label: 'AST Mutation Diff',
       code: `patch_node({
@@ -33,9 +33,9 @@ const features: FeatureItem[] = [
   {
     id: 'brand',
     title: 'Brand and design system awareness',
-    tagline: 'Consumes your exact Figma variables, color tokens, and typography styles',
-    howItWorks: 'During initialization, the Figma plugin reads your file-level PaintStyles, TextStyleSets, and VariableCollections. The prompt parser forces generated styles to bind strictly to these existing token IDs rather than inventing arbitrary hex codes.',
-    useCase: 'When you say "make the header feel warmer," Dizzy queries your defined brand palette, picks your designated warm accent token (e.g. amber-500), and applies it as a native Figma variable bind.',
+    tagline: "Planned: reuse styles and variables from the design file",
+    howItWorks: "The plugin design explores resolving descriptive requests against available variables instead of picking arbitrary colors.",
+    useCase: "For “make the header feel warmer,” the example resolves a matching accent variable from the project palette.",
     spec: {
       label: 'Token Resolution',
       code: `resolve_token("color.accent.warm")
@@ -46,9 +46,9 @@ const features: FeatureItem[] = [
   {
     id: 'reuse',
     title: 'Component reuse',
-    tagline: 'Instantiates library components instead of drawing raw shapes',
-    howItWorks: 'Instead of creating loose rectangles and raw text layers, Dizzy inspects your published component set. It instantiates ComponentInstance nodes with matching Variant properties, keeping your design system intact.',
-    useCase: 'You dictate "add a secondary button below the form." Dizzy clones your existing Button component with variant="secondary" and size="md", preserving all master component auto-layout rules.',
+    tagline: "Planned: use library components where possible",
+    howItWorks: "The concept would try to find a matching instance and variant in the library instead of drawing loose shapes.",
+    useCase: "An example command adds a secondary button using the project’s existing Button component.",
     spec: {
       label: 'Component Instantiation',
       code: `instantiate_component({
@@ -60,9 +60,9 @@ const features: FeatureItem[] = [
   {
     id: 'responsive',
     title: 'Multi-screen and responsive layouts',
-    tagline: 'Generates fluid Auto-Layout structures ready for multi-device viewports',
-    howItWorks: 'Every generated frame applies Figma Auto-Layout with strict horizontal and vertical resizing constraints (FILL_CONTAINER, HUG_CONTENTS). One spoken prompt can generate desktop (1440px), tablet (834px), and mobile (390px) responsive viewports side by side.',
-    useCase: 'You say "generate the checkout flow for mobile and desktop." Dizzy creates both frames simultaneously, refactoring the desktop 2-column grid into a single-column stacked mobile sheet.',
+    tagline: "Planned: draft Auto-Layout frames for different viewports",
+    howItWorks: "The concept uses horizontal and vertical resizing constraints to describe layouts for separate desktop and mobile frames.",
+    useCase: "An example voice prompt asks for the same checkout flow at desktop and mobile widths.",
     spec: {
       label: 'Auto-Layout Constraints',
       code: `layout_engine.apply_constraints({
@@ -74,14 +74,14 @@ const features: FeatureItem[] = [
   {
     id: 'figma-native',
     title: 'Figma native workflow',
-    tagline: 'Two-way local WebSocket bridge to the Figma Desktop Plugin API via MCP',
-    howItWorks: 'Dizzy runs a local WebSocket daemon that communicates directly with an active Figma desktop session. Spoken inputs convert to JSON patches that execute via the native Figma Plugin API in under 180ms without leaving your design canvas.',
-    useCase: 'You can work side by side with Dizzy: speak adjustments while manually nudging vectors or reordering layers. Changes sync bidirectionally without overwriting manual edits.',
+    tagline: "Proposed local bridge to the Figma Desktop plugin",
+    howItWorks: "The planned bridge would pass structured edit messages to a Figma plugin. The sample payload shows the intended protocol shape, not a measured result.",
+    useCase: "The goal is to let designers make a spoken change alongside normal Figma edits.",
     spec: {
-      label: 'WebSocket Protocol Payload',
+      label: 'Example WebSocket Payload',
       code: `WS localhost:4040/figma/mcp
 -> SEND: { op: "EXECUTE_TRANSACTION", batchSize: 4, txId: "tx_91a0f" }
-<- RECV: { status: "COMMITTED", elapsedMs: 142, nodesModified: 3 }`
+<- RECV: { status: "COMMITTED", nodesModified: 3 }`
     }
   }
 ];
@@ -161,7 +161,7 @@ export function ContextFeatureExplorer() {
             </span>
             <h4 className="text-base font-bold text-neutral-900">{activeFeature.title}</h4>
           </div>
-          <span className="text-[11px] font-mono text-neutral-500">Live Context Inspection</span>
+          <span className="text-[11px] font-mono text-neutral-500">Illustrative design details</span>
         </div>
 
         <p className="text-xs text-neutral-600 font-medium leading-relaxed">
