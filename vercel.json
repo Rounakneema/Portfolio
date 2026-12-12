@@ -24,6 +24,11 @@
             "permanent": true
         },
         {
+            "source": "/posts/kubernetes-rbac-audit-lessons",
+            "destination": "https://rounakneema.in/blog/posts/kubernetes-rbac-audit-lessons",
+            "permanent": true
+        },
+        {
             "destination": "https://rounakneema.in/$1",
             "permanent": true,
             "source": "/(.*)",

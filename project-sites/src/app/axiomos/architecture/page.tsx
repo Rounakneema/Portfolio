@@ -181,7 +181,7 @@ export default function ArchitecturePage() {
 
                 {/* Section 4: AI Interpretation */}
                 <ScrollReveal direction="up" delay={0.1}>
-                    <section className="rounded-2xl border border-[#e5ded2] bg-[#f4efe4] overflow-hidden shadow-xs">
+                    <section id="intelligence" className="rounded-2xl border border-[#e5ded2] bg-[#f4efe4] overflow-hidden shadow-xs">
                         <div className="bg-[#ede6d8] border-b border-[#e5ded2] px-6 py-3 flex items-center justify-between">
                             <div className="flex items-center gap-2">
                                 <span className="w-2.5 h-2.5 rounded-full bg-[#d6caba]"></span>
