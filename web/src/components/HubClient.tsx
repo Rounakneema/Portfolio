@@ -1,4 +1,6 @@
 "use client";
+import { Navbar } from "./portfolio/layout/Navbar";
+import { Footer } from "./portfolio/layout/Footer";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -8,11 +10,6 @@ import {
   Network,
   FileSearch,
   GitPullRequest,
-  Github,
-  Linkedin,
-  Menu,
-  X,
-  Terminal,
 } from "lucide-react";
 import { useState } from "react";
 import { track } from "@vercel/analytics";
@@ -22,21 +19,21 @@ const work = [
     title: "PipelineForge",
     slug: "pipelineforge",
     icon: Cloud,
-    color: "#a78bfa",
+    color: "#2563eb",
     copy: "Follow a code change from GitHub Actions to a Kubernetes deployment with GitOps.",
   },
   {
     title: "MetroMind",
     slug: "metromind",
     icon: FileSearch,
-    color: "#51d9fa",
+    color: "#0369a1",
     copy: "Explore how a hackathon team turned scattered metro documents into searchable answers.",
   },
   {
     title: "Revealr",
     slug: "revealr",
     icon: Network,
-    color: "#50e2ba",
+    color: "#047857",
     copy: "See how I used Go to build an inventory of devices and services on a network.",
   },
 ];
@@ -52,22 +49,22 @@ function Stack({ index }: { index: number }) {
     >
       <defs>
         <radialGradient id="halo">
-          <stop stopColor="currentColor" stopOpacity=".48" />
+          <stop stopColor="currentColor" stopOpacity=".16" />
           <stop offset="1" stopColor="currentColor" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="edge">
           <stop stopColor="currentColor" />
-          <stop offset=".04" stopColor="#262242" />
-          <stop offset=".46" stopColor="#554c91" />
+          <stop offset=".04" stopColor="#18181b" />
+          <stop offset=".46" stopColor="#52525b" />
           <stop offset=".5" stopColor="currentColor" />
-          <stop offset=".54" stopColor="#271e50" />
-          <stop offset=".96" stopColor="#13132f" />
+          <stop offset=".54" stopColor="#27272a" />
+          <stop offset=".96" stopColor="#09090b" />
           <stop offset="1" stopColor="currentColor" />
         </linearGradient>
         <linearGradient id="glass" x2=".75" y2="1">
           <stop stopColor="#fff" />
           <stop offset=".28" stopColor="currentColor" />
-          <stop offset=".75" stopColor="#312773" />
+          <stop offset=".75" stopColor="#1e293b" />
           <stop offset="1" stopColor="currentColor" />
         </linearGradient>
         <pattern id="mesh" width="64" height="32" patternUnits="userSpaceOnUse">
@@ -138,8 +135,8 @@ function Stack({ index }: { index: number }) {
           />
           <use
             href="#tile"
-            fill={i === 2 ? "url(#glass)" : "#191636"}
-            stroke="#e0dbff"
+            fill={i === 2 ? "url(#glass)" : "#f4f4f5"}
+            stroke="#ffffff"
             strokeWidth="1.5"
           />
           <use
@@ -154,7 +151,7 @@ function Stack({ index }: { index: number }) {
               cx={128 + n * 12}
               cy={17 + n * 6}
               r="3"
-              fill={n ? "white" : "#64ffce"}
+              fill={n ? "white" : "#4ade80"}
             />
           ))}
           <path
@@ -176,17 +173,10 @@ function Stack({ index }: { index: number }) {
   );
 }
 
-const nav = [
-  ["Portfolio", "/portfolio"],
-  ["Projects", "/projects"],
-  ["Writing", "/blog"],
-  ["Freelance", "/freelance"],
-];
 const action =
-  "inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 px-3 sm:px-5 py-3.5 font-semibold transition hover:border-violet-300 hover:-translate-y-0.5";
+  "inline-flex items-center justify-center gap-2 rounded-full border border-gray-300 px-3 sm:px-5 py-3.5 font-bold transition hover:border-black hover:-translate-y-0.5";
 type Question = { name: string; acceptedAnswer: { text: string } };
 export function HubClient({ questions }: { questions: Question[] }) {
-  const [menu, setMenu] = useState(false);
   const [index, setIndex] = useState(0);
   const [query, setQuery] = useState("");
   const project = work[index];
@@ -201,69 +191,28 @@ export function HubClient({ questions }: { questions: Question[] }) {
     track("Homepage preview", { project: work[next].slug });
   }
   return (
-    <div
-      className="min-h-screen bg-[#090910] text-zinc-50 selection:bg-violet-700"
-      style={{
-        backgroundImage:
-          "radial-gradient(ellipse at 76% 18%,#20193788,transparent 43%)",
-      }}
-    >
-      <div className="mx-auto max-w-[1280px] px-5 sm:px-10 lg:px-16">
-        <header className="relative flex items-center justify-between border-b border-white/10 py-6">
-          <Link
-            href="/"
-            className="flex items-center gap-2 text-xl font-bold tracking-tight"
-          >
-            <Terminal className="text-violet-400" strokeWidth={3} /> Rounak
-            Neema
-          </Link>
-          <nav
-            className={`${menu ? "flex" : "hidden"} absolute top-full left-0 z-10 w-full flex-col gap-6 rounded-xl bg-zinc-900 p-6 text-sm text-zinc-300 md:static md:flex md:w-auto md:flex-row md:bg-transparent md:p-0 lg:gap-9`}
-          >
-            {nav.map(([label, url]) => (
-              <a className="hover:text-white" key={url} href={url}>
-                {label}
-              </a>
-            ))}
-          </nav>
-          <div className="flex items-center gap-3">
-            <Link
-              href="/contact"
-              className="flex items-center gap-1 rounded-full bg-white px-4 py-2 text-sm font-semibold text-black hover:bg-violet-200"
-            >
-              Contact <ArrowUpRight size={16} />
-            </Link>
-            <button
-              aria-label="Navigation"
-              aria-expanded={menu}
-              className="md:hidden"
-              onClick={() => setMenu(!menu)}
-            >
-              {menu ? <X /> : <Menu />}
-            </button>
-          </div>
-        </header>
+    <div className="min-h-screen bg-white text-black font-sans selection:bg-black selection:text-white">
+      <Navbar />
+      <div className="mx-auto max-w-[1400px] px-6 md:px-12 pt-16">
         <main>
-          <section className="grid items-center gap-9 py-14 lg:grid-cols-[1.08fr_1fr] lg:py-20">
+          <section className="grid items-center gap-9 py-14 lg:grid-cols-[1.08fr_1fr] lg:py-12">
             <div>
               <Link
                 href="/hire"
-                className="inline-flex items-center gap-3 text-sm text-emerald-300 hover:underline"
+                className="inline-flex items-center gap-2 rounded-full bg-green-50 border border-green-200 px-3 py-1 text-xs font-mono uppercase tracking-wide text-green-700 hover:underline"
               >
-                <span className="size-2 rounded-full bg-emerald-300 shadow-[0_0_12px_#63ffbe]" />
+                <span className="size-2 rounded-full bg-green-500" />
                 Open to six-month internships
               </Link>
-              <h1 className="my-7 text-[clamp(4.4rem,8.4vw,7.3rem)] leading-[.94] font-bold tracking-[-.075em]">
-                Rounak
+              <h1 className="my-6 text-[clamp(3.6rem,8.2vw,7rem)] leading-[.94] font-black tracking-tighter">
+                ROUNAK
                 <br />
-                <span className="bg-gradient-to-r from-violet-300 via-violet-400 to-indigo-400 bg-clip-text text-transparent">
-                  Neema.
-                </span>
+                NEEMA
               </h1>
-              <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+              <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
                 DevOps &amp; Cloud Engineering
               </h2>
-              <p className="mt-4 max-w-md text-lg leading-relaxed text-zinc-400">
+              <p className="mt-4 max-w-md text-lg leading-relaxed text-gray-600">
                 I build secure deployment pipelines, cloud infrastructure and
                 backend tools in Go.
               </p>
@@ -273,7 +222,7 @@ export function HubClient({ questions }: { questions: Question[] }) {
                     track("Homepage CTA", { destination: "projects" })
                   }
                   href="/projects"
-                  className={action + " bg-violet-600 hover:bg-violet-500"}
+                  className={action + " bg-black text-white hover:bg-blue-600"}
                 >
                   Explore projects <ArrowRight size={18} />
                 </Link>
@@ -289,9 +238,9 @@ export function HubClient({ questions }: { questions: Question[] }) {
               </div>
               <Link
                 href="/open-source"
-                className="mt-7 inline-flex items-center gap-2 text-sm text-zinc-300 hover:underline"
+                className="mt-7 inline-flex items-center gap-2 text-sm text-gray-700 hover:underline"
               >
-                <GitPullRequest size={17} className="text-violet-300" /> Merged
+                <GitPullRequest size={17} className="text-blue-600" /> Merged
                 contribution · SPQR #1992 <ArrowUpRight size={15} />
               </Link>
             </div>
@@ -307,7 +256,7 @@ export function HubClient({ questions }: { questions: Question[] }) {
                   <Stack index={index} />
                 </div>
                 <div
-                  className="relative rounded-2xl border border-white/15 bg-[#161521] p-5 sm:p-6"
+                  className="relative rounded-2xl border border-gray-200 bg-gray-50 group-hover:border-blue-500 p-5 sm:p-6"
                   aria-live="polite"
                 >
                   <p
@@ -316,11 +265,11 @@ export function HubClient({ questions }: { questions: Question[] }) {
                   >
                     Featured project &nbsp; 0{index + 1} / 03
                   </p>
-                  <h3 className="mt-3 flex items-center gap-2 text-2xl font-semibold tracking-tight group-hover:underline">
+                  <h3 className="mt-3 flex items-center gap-2 text-2xl font-bold tracking-tight group-hover:underline">
                     {project.title}
                     <ArrowUpRight size={22} />
                   </h3>
-                  <p className="mt-2 min-h-12 text-base leading-6 text-zinc-400">
+                  <p className="mt-2 min-h-12 text-base leading-6 text-gray-600">
                     {project.copy}
                   </p>
                 </div>
@@ -331,7 +280,7 @@ export function HubClient({ questions }: { questions: Question[] }) {
                     key={step}
                     aria-label={step < 0 ? "Previous project" : "Next project"}
                     onClick={() => change(step)}
-                    className="cursor-pointer rounded-full border border-white/20 p-2 hover:bg-white/15"
+                    className="cursor-pointer rounded-full border border-gray-300 p-2 hover:bg-white"
                   >
                     {step < 0 ? (
                       <ArrowLeft size={18} />
@@ -343,12 +292,12 @@ export function HubClient({ questions }: { questions: Question[] }) {
               </div>
             </div>
           </section>
-          <section className="flex flex-wrap items-center justify-between gap-6 border-y border-white/10 py-10">
+          <section className="flex flex-wrap items-center justify-between gap-6 border-y border-gray-200 py-10">
             <div>
-              <h2 className="mb-2 text-2xl font-semibold">
+              <h2 className="mb-2 text-2xl font-black tracking-tighter uppercase">
                 Hiring for your team?
               </h2>
-              <p className="text-zinc-400">
+              <p className="text-gray-600">
                 B.Tech Computer Science, NMIMS · June 2027 · Open to relocation
                 across India
               </p>
@@ -356,13 +305,16 @@ export function HubClient({ questions }: { questions: Question[] }) {
             <Link className={action} href="/hire">
               Hiring profile <ArrowUpRight size={18} />
             </Link>
-            <div className="flex w-full flex-wrap gap-5 text-sm text-violet-300">
+            <div className="flex w-full flex-wrap gap-5 text-sm text-blue-600">
               <a download href="/resume-sre.pdf">
                 ↓ DevOps résumé
               </a>
               <a download href="/resume-cybersec.pdf">
                 ↓ Cybersecurity résumé
               </a>
+              <Link className="font-semibold hover:underline" href="/contact">
+                Discuss a project ↗
+              </Link>
             </div>
           </section>
           <section
@@ -370,21 +322,23 @@ export function HubClient({ questions }: { questions: Question[] }) {
             className="grid items-start gap-8 py-16 md:grid-cols-[1fr_2fr]"
           >
             <div>
-              <h2 className="text-3xl font-semibold">Common questions</h2>
+              <h2 className="text-3xl font-black tracking-tighter">
+                COMMON QUESTIONS
+              </h2>
               <input
                 type="search"
                 aria-label="Search questions"
                 placeholder="Search questions"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className="mt-5 w-full rounded-lg border border-white/20 p-3"
+                className="mt-5 w-full rounded-lg border border-gray-300 p-3"
               />
             </div>
             <div>
               {results.map((q) => (
-                <details className="border-b border-white/10 py-4" key={q.name}>
+                <details className="border-b border-gray-200 py-4" key={q.name}>
                   <summary className="cursor-pointer">{q.name}</summary>
-                  <p className="mt-3 leading-relaxed text-zinc-400">
+                  <p className="mt-3 leading-relaxed text-gray-600">
                     {q.acceptedAnswer.text}
                   </p>
                 </details>
@@ -395,17 +349,7 @@ export function HubClient({ questions }: { questions: Question[] }) {
             </div>
           </section>
         </main>
-        <footer className="flex flex-wrap gap-5 border-t border-white/10 py-9 text-sm text-zinc-300">
-          <Link href="/contact" className="mr-auto">
-            Interested in a project? Get in touch ↗
-          </Link>
-          <a href="https://github.com/rounakneema" aria-label="GitHub">
-            <Github size={20} />
-          </a>
-          <a href="https://www.linkedin.com/in/Rnks23" aria-label="LinkedIn">
-            <Linkedin size={20} />
-          </a>
-        </footer>
+        <Footer />
       </div>
     </div>
   );
