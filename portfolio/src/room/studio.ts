@@ -445,9 +445,9 @@ export function studio(
     near = -1,
     goal: T.Vector3 | null = null;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  function draw(now: number) {
-    frame = 0;
-    const dt = Math.min(0.32, Math.max(0, now - last) / 1000);
+  // Integrate at input transitions too, so missed frames do not lose key presses.
+  function advance(now: number) {
+    const dt = Math.min(2, Math.max(0, now - last) / 1000);
     last = now;
     const pos = player.position;
     const direction = goal
@@ -458,10 +458,10 @@ export function studio(
           Number(keys.has("s")) - Number(keys.has("w")),
         );
     if (direction.length() > 0.04) {
-      const amount = Math.min(direction.length(), dt * 3);
+      const amount = goal ? Math.min(direction.length(), dt * 3) : dt * 3;
       pos.addScaledVector(direction.normalize(), amount);
-      pos.x = T.MathUtils.clamp(pos.x, -2.14, pos.z > 1.8 ? 1.52 : 2.03);
       pos.z = T.MathUtils.clamp(pos.z, -2.05, 2.35);
+      pos.x = T.MathUtils.clamp(pos.x, -2.14, pos.z > 1.8 ? 1.52 : 2.03);
       player.rotation.y = Math.atan2(-direction.x, -direction.z);
       step += amount * 4;
       if (!reduced.matches)
@@ -482,6 +482,10 @@ export function studio(
       near = closest;
       nearest(near);
     }
+  }
+  function draw() {
+    frame = 0;
+    advance(performance.now());
     renderer.render(scene, camera);
   }
   function schedule() {
@@ -519,6 +523,7 @@ export function studio(
       point.z <= 2.35
     ) {
       keys.clear();
+      last = performance.now();
       goal = point;
       schedule();
     }
@@ -528,12 +533,15 @@ export function studio(
     goal = null;
   }
   window.addEventListener("blur", stop);
-  draw(0);
+  draw();
   return {
     move(key: string, down: boolean) {
       if (!["w", "a", "s", "d"].includes(key)) return;
       goal = null;
-      if (!keys.size) last = performance.now() - 16;
+      if (keys.has(key) === down) return;
+      const now = performance.now();
+      if (keys.size) advance(now);
+      else last = now;
       if (down) keys.add(key);
       else keys.delete(key);
       schedule();
