@@ -1,4 +1,5 @@
-﻿import { Navbar } from '@/components/portfolio/layout/Navbar';
+import Room from '@/room/Room';
+import { Navbar } from '@/components/portfolio/layout/Navbar';
 import { Hero } from '@/components/portfolio/sections/Hero';
 import { AboutSection } from '@/components/portfolio/sections/AboutSection';
 import { SkillsSection } from '@/components/portfolio/sections/SkillsSection';
@@ -19,7 +20,8 @@ export default function PortfolioPage() {
         <main className="min-h-screen bg-white text-black font-sans selection:bg-black selection:text-white">
             <Navbar />
             <div className="pt-20 px-6 md:px-12 max-w-[1400px] mx-auto">
-                <Hero />
+                <Room />
+                <div id="profile" className="scroll-mt-20"><Hero /></div>
                 <AboutSection />
                 <section aria-labelledby="engineering-proof" className="mb-20 border border-gray-200 rounded-xl p-6 md:p-10">
                     <h2 id="engineering-proof" className="text-2xl font-bold mb-4">Selected engineering work</h2>
@@ -34,7 +36,7 @@ export default function PortfolioPage() {
                         </li>
                     </ul>
                 </section>
-                <SkillsSection />
+                <div id="skills-list" className="scroll-mt-20"><SkillsSection /></div>
                 <ProjectsSection />
                 <LookingForSection />
             </div>

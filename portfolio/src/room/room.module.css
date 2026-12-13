@@ -1,0 +1,79 @@
+.viewport {
+  overflow-x: auto;
+  border-radius: 18px;
+  background: #eeeae3;
+}
+.stage {
+  position: relative;
+  width: 100%;
+  min-width: 820px;
+  aspect-ratio: 16/9;
+  outline-offset: -4px;
+}
+.stage canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 14px;
+  background: #ffffffed;
+  color: #111827;
+  border: 1px solid #ffffff;
+  border-radius: 10px;
+  font-size: clamp(12px, 1vw, 16px);
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 5px 18px #172b4638;
+}
+.pin svg {
+  color: #2563eb;
+}
+.pin:hover,
+.pin:focus-visible {
+  background: #145ad4;
+  color: white;
+}
+.pin:hover svg,
+.pin:focus-visible svg {
+  color: white;
+}
+.pin:before,
+.pin:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  background: white;
+  box-shadow: 0 1px 3px #1115;
+  pointer-events: none;
+}
+.pin:before {
+  width: 2px;
+  height: 24px;
+}
+.pin:after {
+  width: 8px;
+  height: 8px;
+  border-radius: 100%;
+  margin-left: -3px;
+  margin-top: 21px;
+}
+.dialog {
+  margin: auto;
+  width: min(440px, 94vw);
+  max-height: 90dvh;
+  background: white;
+  color: #111827;
+  border-radius: 18px;
+  overflow-wrap: anywhere;
+}
+.dialog::backdrop {
+  background: #10192366;
+  backdrop-filter: blur(5px);
+}

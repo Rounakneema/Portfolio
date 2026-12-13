@@ -1,0 +1,96 @@
+export const stations = [
+  {
+    name: "Projects",
+    title: "Project desk",
+    body: "Browse all eight engineering projects, or start with a walkthrough of how DevContext.AI explains a codebase.",
+    links: [
+      ["All projects", "/projects"],
+      ["DevContext.AI", "/projects/devcontext"],
+    ],
+    x: -3,
+    z: 0,
+  },
+  {
+    name: "Open source",
+    title: "SPQR · Pull request #1992",
+    body: "I added four request throughput metrics to the PostgreSQL router console. Follow the review from my first implementation to the merged change.",
+    links: [
+      ["Read the merged PR", "https://github.com/pg-sharding/spqr/pull/1992"],
+      ["Open source work", "/open-source"],
+    ],
+    x: -2.4,
+    z: -2,
+  },
+  {
+    name: "Showcase",
+    title: "Selected builds",
+    body: "Explore a Kubernetes delivery pipeline, an offline security auditor and a Go network inventory tool.",
+    links: [
+      ["PipelineForge", "/projects/pipelineforge"],
+      ["OSA", "/projects/osa"],
+      ["Revealr", "/projects/revealr"],
+    ],
+    x: 0,
+    z: -2,
+  },
+  {
+    name: "Skills",
+    title: "Engineering toolkit",
+    body: "I build backend tools in Go, automate tasks with Python and Bash, and deploy containers with Docker, Helm and Kubernetes.",
+    links: [
+      ["Full skills breakdown", "#skills-list"],
+      ["See the deployment pipeline", "/projects/pipelineforge"],
+    ],
+    x: 2.35,
+    z: -2,
+  },
+  {
+    name: "Systems",
+    title: "Systems lab",
+    body: "Explore how I approach infrastructure visibility, from taking inventory of network services to auditing machines that operate offline.",
+    links: [
+      ["Explore Revealr", "/projects/revealr"],
+      ["Explore OSA", "/projects/osa"],
+    ],
+    x: 3,
+    z: 0,
+  },
+  {
+    name: "Contact",
+    title: "Contact Rounak",
+    body: "I’m looking for a six-month internship in DevOps, cloud engineering or SRE. I’m open to relocating anywhere in India.",
+    links: [
+      ["rounakneema414@gmail.com", "mailto:rounakneema414@gmail.com"],
+      ["Contact form", "/contact"],
+      ["LinkedIn", "https://www.linkedin.com/in/Rnks23"],
+    ],
+    x: -2,
+    z: 1.85,
+  },
+  {
+    name: "Tools",
+    title: "Engineering tools",
+    body: "Open a browser utility to plan a subnet, review Kubernetes permissions or explore unusual spikes in log counts.",
+    links: [
+      ["CIDR calculator", "/tools/cidr-calculator"],
+      ["Kubernetes RBAC viewer", "/tools/kubernetes-rbac-viewer"],
+      ["Log anomaly visualizer", "/tools/log-anomaly-visualizer"],
+      ["All tools", "/tools"],
+    ],
+    x: 2.2,
+    z: 1.05,
+  },
+  {
+    name: "Freelance",
+    title: "Work with me",
+    body: "Explore custom engineering services or send me a brief with your objectives, current stack and timeline.",
+    links: [
+      ["Freelance services", "/freelance"],
+      ["Software development", "/freelance/software-development"],
+      ["DevSecOps", "/freelance/devsecops"],
+      ["Discuss a project", "/contact"],
+    ],
+    x: 2,
+    z: 2.3,
+  },
+];

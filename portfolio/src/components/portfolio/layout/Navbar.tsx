@@ -16,7 +16,7 @@ export function Navbar() {
                     <div className="w-8 h-8 bg-black text-white flex items-center justify-center font-bold font-mono rounded-sm select-none">
                         RN
                     </div>
-                    <div className="hidden md:block text-right">
+                    <div className="hidden xl:block text-right">
                         <div className="text-xs font-mono text-secondary leading-tight mb-1">STATUS</div>
                         <div className="text-sm font-bold tracking-widest text-green-600 flex items-center justify-end gap-3">
                             <span className="relative flex h-3 w-3">
@@ -29,7 +29,7 @@ export function Navbar() {
                 </div>
 
                 {/* Desktop Links */}
-                <div className="hidden md:flex items-center gap-8">
+                <div className="hidden xl:flex items-center gap-8">
                     <a href="/" className="text-sm font-bold hover:text-accent transition-colors flex items-center gap-2 tracking-wide">
                         <span className="text-accent">/</span> HOME
                     </a>
@@ -47,7 +47,7 @@ export function Navbar() {
 
                 {/* Mobile Menu Button */}
                 <button
-                    className="md:hidden p-2 hover:bg-gray-100 rounded"
+                    className="xl:hidden p-2 hover:bg-gray-100 rounded"
                     onClick={() => setIsMenuOpen(!isMenuOpen)}
                 >
                     {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -61,16 +61,16 @@ export function Navbar() {
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        className="md:hidden border-b border-border bg-white overflow-hidden"
+                        className="xl:hidden border-b border-border bg-white overflow-hidden"
                     >
                         <div className="px-6 py-4 flex flex-col gap-4">
                             <a href="/" className="text-sm font-bold flex items-center gap-3 py-2">
                                 <span className="text-accent">/</span> HOME
                             </a>
-                            <a href="#" className="text-sm font-bold flex items-center gap-3 py-2">
+                            <a href="https://github.com/rounakneema" className="text-sm font-bold flex items-center gap-3 py-2">
                                 <Github className="w-4 h-4" /> GITHUB
                             </a>
-                            <a href="#" className="text-sm font-bold flex items-center gap-3 py-2">
+                            <a href="https://www.linkedin.com/in/Rnks23" className="text-sm font-bold flex items-center gap-3 py-2">
                                 <Linkedin className="w-4 h-4" /> LINKEDIN
                             </a>
                             <a href="/resume-sre.pdf" className="text-sm font-bold flex items-center gap-3 py-2 text-accent">
