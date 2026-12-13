@@ -221,9 +221,9 @@ export function HubClient({ questions }: { questions: Question[] }) {
             className={`${menu ? "flex" : "hidden"} absolute top-full left-0 z-10 w-full flex-col gap-6 rounded-xl bg-zinc-900 p-6 text-sm text-zinc-300 md:static md:flex md:w-auto md:flex-row md:bg-transparent md:p-0 lg:gap-9`}
           >
             {nav.map(([label, url]) => (
-              <Link className="hover:text-white" key={url} href={url}>
+              <a className="hover:text-white" key={url} href={url}>
                 {label}
-              </Link>
+              </a>
             ))}
           </nav>
           <div className="flex items-center gap-3">
@@ -277,7 +277,7 @@ export function HubClient({ questions }: { questions: Question[] }) {
                 >
                   Explore projects <ArrowRight size={18} />
                 </Link>
-                <Link
+                <a
                   onClick={() =>
                     track("Homepage CTA", { destination: "portfolio" })
                   }
@@ -285,7 +285,7 @@ export function HubClient({ questions }: { questions: Question[] }) {
                   className={action}
                 >
                   View portfolio <ArrowUpRight size={18} />
-                </Link>
+                </a>
               </div>
               <Link
                 href="/open-source"
