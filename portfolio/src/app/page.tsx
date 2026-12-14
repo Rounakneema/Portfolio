@@ -20,6 +20,7 @@ export default function PortfolioPage() {
             <Navbar />
             <div className="pt-20 px-6 md:px-12 max-w-[1400px] mx-auto">
                 <Hero />
+                <LookingForSection />
                 <AboutSection />
                 <section aria-labelledby="engineering-proof" className="mb-20 border border-gray-200 rounded-xl p-6 md:p-10">
                     <h2 id="engineering-proof" className="text-2xl font-bold mb-4">Selected engineering work</h2>
@@ -34,9 +35,15 @@ export default function PortfolioPage() {
                         </li>
                     </ul>
                 </section>
+                <section aria-labelledby="portfolio-writing" className="mb-16 flex flex-wrap items-center justify-between gap-5 rounded-xl border border-gray-200 bg-gray-50 p-6 md:p-8">
+                    <div>
+                        <h2 id="portfolio-writing" className="text-2xl font-bold">Writing</h2>
+                        <p className="mt-2 max-w-prose text-gray-600">Engineering Notes covers Go, Kubernetes, and the trade-offs behind my projects.</p>
+                    </div>
+                    <a href="/blog" className="font-bold text-blue-700 underline underline-offset-4">Read Engineering Notes <span aria-hidden="true">↗</span></a>
+                </section>
                 <SkillsSection />
                 <ProjectsSection />
-                <LookingForSection />
             </div>
             <div className="px-6 md:px-12 max-w-[1400px] mx-auto">
                 <Footer />

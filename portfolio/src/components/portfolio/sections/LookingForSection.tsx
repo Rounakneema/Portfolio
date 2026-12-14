@@ -1,58 +1,26 @@
-'use client';
-
-import { motion } from 'framer-motion';
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowUpRight, FileText, Mail } from 'lucide-react';
 
 export function LookingForSection() {
     return (
-        <section className="mb-24">
-            <span className="section-label text-base md:text-lg mb-12">// WHAT I'M LOOKING FOR</span>
-
-            <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
-                className="glass-panel p-12 md:p-16 border-l-4 border-accent relative overflow-hidden"
-            >
-                <div className="absolute top-0 right-0 p-12 opacity-5 pointer-events-none">
-                    <ArrowRight className="w-64 h-64" />
+        <section id="hiring" aria-labelledby="hiring-title" className="mb-16 grid scroll-mt-24 gap-6 rounded-xl border border-blue-200 bg-blue-50 p-6 md:grid-cols-[1.3fr_1fr] md:items-center md:p-8">
+            <div>
+                <p className="mb-2 text-sm font-bold text-blue-800">Internship and campus placement</p>
+                <h2 id="hiring-title" className="text-3xl font-bold tracking-tight">Hiring for your team?</h2>
+                <p className="mt-3 max-w-prose text-gray-700">I’m looking for a six-month internship in DevOps, cloud engineering, or site reliability. I graduate from NMIMS in June 2027 and am open to relocating across India.</p>
+            </div>
+            <div className="flex flex-col items-start gap-3 md:items-end">
+                <a href="/hire" className="inline-flex items-center gap-2 rounded-full bg-black px-4 py-2.5 font-semibold text-white hover:bg-blue-800">
+                    View hiring profile <ArrowUpRight size={17} aria-hidden="true" />
+                </a>
+                <div className="flex flex-wrap gap-x-4 gap-y-3 text-sm font-semibold text-blue-800">
+                    <a href="/portfolio/resume-sre.pdf" download className="inline-flex items-center gap-1.5 hover:underline">
+                        <FileText size={16} aria-hidden="true" /> DevOps résumé
+                    </a>
+                    <a href="mailto:rounakneema414@gmail.com" className="inline-flex items-center gap-1.5 hover:underline">
+                        <Mail size={16} aria-hidden="true" /> Email me
+                    </a>
                 </div>
-
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 relative z-10">
-                    <div>
-                        <h3 className="text-3xl font-bold mb-8">OPEN TO ROLES</h3>
-                        <ul className="space-y-4">
-                            {[
-                                'DevOps, Cloud & Site Reliability',
-                                'Cybersecurity',
-                                'Applied AI Engineering',
-                                'Backend Engineering (Go, Python, Java)'
-                            ].map(role => (
-                                <li key={role} className="flex items-center gap-4 text-xl font-medium text-secondary">
-                                    <CheckCircle2 className="w-6 h-6 text-green-500 shrink-0" />
-                                    {role}
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h3 className="text-3xl font-bold mb-8">WHAT I BRING</h3>
-                        <div className="space-y-6">
-                            <p className="text-lg text-secondary leading-relaxed">
-                                <strong className="text-black">Strong Fundamentals:</strong> I don't just use tools; I understand the underlying protocols and systems they interact with.
-                            </p>
-                            <p className="text-lg text-secondary leading-relaxed">
-                                <strong className="text-black">Hands-on Mindset:</strong> I learn by doing. My labs and projects are proof of my ability to build, break, and fix.
-                            </p>
-                            <p className="text-lg text-secondary leading-relaxed">
-                                <strong className="text-black">Communication:</strong> I believe security is about enabling teams, not blocking them. I explain technical risks clearly.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </motion.div>
+            </div>
         </section>
     );
 }
