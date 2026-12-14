@@ -3,6 +3,7 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
+  ChevronDown,
   GitPullRequest,
   Mail,
   Network,
