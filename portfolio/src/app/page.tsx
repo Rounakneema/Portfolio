@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { ProjectEvidence, SkillsEvidence } from "../../../shared/CareerEvidence";
 import {
   ArrowDown,
@@ -58,54 +57,17 @@ export default function PortfolioPage() {
   return (
     <div className={styles.page}>
       <main id="main" tabIndex={-1} className={styles.shell}>
-        <section className={styles.hero} aria-labelledby="portfolio-title">
-          <div>
-            <p className={styles.kicker}>
-              DevOps &amp; cloud engineering
-            </p>
-            <h1 id="portfolio-title">
-              Rounak Neema<em>.</em>
-            </h1>
-            <p className={styles.lede}>
-              I build CI/CD pipelines, cloud projects and Go tools that make
-              systems easier to ship and understand.
-            </p>
-            <div className={styles.heroActions}>
-              <a href="#work" className={styles.primary}>
-                See my work <ArrowDown size={17} aria-hidden="true" />
-              </a>
-              <a href="/blog" className={styles.secondary}>
-                Read my writing <ArrowUpRight size={17} aria-hidden="true" />
-              </a>
-              <a href="#hiring" className={styles.secondary}>Hiring and placement</a>
-              <a href="#skills" className={styles.secondary}>Technical skills</a>
-            </div>
-          </div>
-          <aside className={styles.profile} aria-label="Hiring information">
-            <div className={styles.portrait}>
-              <Image
-                src="/portfolio/me.jpg"
-                alt="Rounak Neema"
-                width={3106}
-                height={3728}
-                priority
-              />
-              <span>
-                <i aria-hidden="true" /> Open to internships
-              </span>
-            </div>
-            <div className={styles.profileBody}>
-              <p>
-                <strong>Final-year B.Tech, Computer Science</strong>
-              </p>
-              <p>NMIMS · June 2027</p>
-              <p>
-                Open to a six-month internship · Willing to relocate across
-                India
-              </p>
-            </div>
-          </aside>
-        </section>
+        <header className="rn-editorial-masthead">
+          <p className="rn-review-label mb-3">Rounak Neema · Engineering portfolio</p>
+          <h1>Work, skills, and evidence<span>.</span></h1>
+          <p>Review the systems I’ve built, the decisions behind them, and the work that demonstrates each skill. My focus is on software delivery, Go systems, and infrastructure reliability.</p>
+          <nav aria-label="Portfolio sections" className="rn-review-jump">
+            <a href="#work" className="rn-review-link">Selected projects</a>
+            <a href="#skills" className="rn-review-link">Technical skills</a>
+            <a href="#hiring" className="rn-review-link">Hiring and placement</a>
+            <a href="/blog" className="rn-review-link">Read my writing <ArrowUpRight size={14} aria-hidden="true" /></a>
+          </nav>
+        </header>
 
         <ul
           className={styles.proof}
@@ -133,19 +95,6 @@ export default function PortfolioPage() {
             </div>
           </li>
         </ul>
-
-        <section id="hiring" className={styles.freelance} aria-labelledby="hiring-title">
-          <div>
-            <p className={styles.kicker}>Internship and campus placement</p>
-            <h2 id="hiring-title">Hiring for your team?</h2>
-            <p>Open to a six-month internship in DevOps, cloud engineering, or site reliability. NMIMS, June 2027. Willing to relocate across India.</p>
-          </div>
-          <div className={styles.serviceLinks}>
-            <a href="/hire">View hiring profile <ArrowUpRight size={17} aria-hidden="true" /></a>
-            <a href="/portfolio/resume-sre.pdf" download>DevOps / SRE résumé <ArrowDown size={17} aria-hidden="true" /></a>
-            <a href="/portfolio/resume-cybersec.pdf" download>Cybersecurity résumé <ArrowDown size={17} aria-hidden="true" /></a>
-          </div>
-        </section>
 
         <section
           id="work"
@@ -218,6 +167,19 @@ export default function PortfolioPage() {
           <h2 id="skills-title">Skills with receipts.</h2>
           <p className="mb-5 max-w-prose text-slate-600">What I work with and where you can see those skills in practice.</p>
           <SkillsEvidence />
+        </section>
+
+        <section id="hiring" className={styles.freelance} aria-labelledby="hiring-title">
+          <div>
+            <p className={styles.kicker}>Internship and campus placement</p>
+            <h2 id="hiring-title">Hiring for your team?</h2>
+            <p>Open to a six-month internship in DevOps, cloud engineering, or site reliability. NMIMS, June 2027. Willing to relocate across India.</p>
+          </div>
+          <div className={styles.serviceLinks}>
+            <a href="/hire">View hiring profile <ArrowUpRight size={17} aria-hidden="true" /></a>
+            <a href="/portfolio/resume-sre.pdf" download>DevOps / SRE résumé <ArrowDown size={17} aria-hidden="true" /></a>
+            <a href="/portfolio/resume-cybersec.pdf" download>Cybersecurity résumé <ArrowDown size={17} aria-hidden="true" /></a>
+          </div>
         </section>
 
         <section

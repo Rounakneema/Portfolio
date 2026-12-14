@@ -33,10 +33,11 @@ const sectionConfig = {
 // ── Hero card (active featured) ──────────────────────────────────────
 function HeroCard({ project }: { project: Project }) {
     return (
-        <Link href={`/projects/${project.slug}`} className="group block col-span-2">
+        <div className="group relative block col-span-2">
+            <Link href={`/projects/${project.slug}`} className="absolute inset-0 z-20 rounded-xl focus-visible:outline-2 focus-visible:outline-blue-600" aria-label={`Read the ${project.title} case study`} />
             <div className="h-full border-2 border-black rounded-xl p-8 bg-black text-white hover:bg-zinc-900 transition-all duration-300 relative overflow-hidden">
                 <div className="absolute -top-24 -right-24 w-72 h-72 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
-                <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center h-full">
+                <div className="relative grid grid-cols-1 md:grid-cols-2 gap-8 items-center h-full">
                     <div>
                         <div className="flex items-center gap-2 mb-4">
                             <span className="flex h-2 w-2"><span className="animate-ping absolute inline-flex h-2 w-2 rounded-full bg-green-400 opacity-75" /><span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" /></span>
@@ -61,8 +62,7 @@ function HeroCard({ project }: { project: Project }) {
                                     href={`https://${project.subdomain}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-4 py-2 flex items-center gap-1.5 transition-all shadow-[4px_4px_0px_0px_rgba(255,255,255,0.2)] hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_rgba(255,255,255,0.2)] active:translate-y-[2px] active:shadow-none"
-                                    onClick={e => e.stopPropagation()}
+                                    className="relative z-30 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-4 py-2 flex items-center gap-1.5 transition-all shadow-[4px_4px_0px_0px_rgba(255,255,255,0.2)] hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_rgba(255,255,255,0.2)] active:translate-y-[2px] active:shadow-none"
                                 >
                                     LAUNCH SITE <ExternalLink className="w-3.5 h-3.5" />
                                 </a>
@@ -88,7 +88,7 @@ function HeroCard({ project }: { project: Project }) {
                     )}
                 </div>
             </div>
-        </Link>
+        </div>
     );
 }
 
@@ -103,7 +103,8 @@ function ProjectCard({ project, index, size = 'md' }: { project: Project; index:
             transition={{ duration: 0.35, delay: index * 0.06 }}
             className="h-full"
         >
-            <Link href={`/projects/${project.slug}`} className="group block h-full">
+            <div className="group relative block h-full">
+            <Link href={`/projects/${project.slug}`} className="absolute inset-0 z-20 rounded-xl focus-visible:outline-2 focus-visible:outline-blue-600" aria-label={`Read the ${project.title} case study`} />
                 <div className={`h-full border border-gray-200 rounded-xl bg-white hover:border-black hover:shadow-lg transition-all duration-300 flex flex-col ${size === 'lg' ? 'p-7' : 'p-6'}`}>
                     {/* Title row */}
                     <div className="flex items-start justify-between mb-4">
@@ -137,8 +138,7 @@ function ProjectCard({ project, index, size = 'md' }: { project: Project; index:
                                 href={`https://${project.subdomain}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 bg-black hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg text-xs tracking-widest uppercase transition-all shadow-[3px_3px_0px_0px_rgba(0,0,0,0.2)] hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,0.2)] active:translate-y-[1px] active:shadow-none"
-                                onClick={e => e.stopPropagation()}
+                                className="relative z-30 inline-flex items-center gap-2 bg-black hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg text-xs tracking-widest uppercase transition-all shadow-[3px_3px_0px_0px_rgba(0,0,0,0.2)] hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,0.2)] active:translate-y-[1px] active:shadow-none"
                             >
                                 LAUNCH SITE <ExternalLink className="w-3.5 h-3.5" />
                             </a>
@@ -163,7 +163,7 @@ function ProjectCard({ project, index, size = 'md' }: { project: Project; index:
                         {project.subdomain}
                     </div>
                 </div>
-            </Link>
+            </div>
         </motion.div>
     );
 }
@@ -190,7 +190,8 @@ function ConceptCard({ project, index }: { project: Project; index: number }) {
             viewport={{ once: true }}
             transition={{ duration: 0.35, delay: index * 0.07 }}
         >
-            <Link href={`/projects/${project.slug}`} className="group block h-full">
+            <div className="group relative block h-full">
+            <Link href={`/projects/${project.slug}`} className="absolute inset-0 z-20 rounded-xl focus-visible:outline-2 focus-visible:outline-blue-600" aria-label={`Read the ${project.title} case study`} />
                 <div className="h-full border border-dashed border-purple-200 rounded-xl p-6 bg-purple-50/30 hover:bg-purple-50 hover:border-purple-400 transition-all duration-300 flex flex-col">
                     <div className="flex items-start justify-between mb-4">
                         <div>
@@ -215,15 +216,14 @@ function ConceptCard({ project, index }: { project: Project; index: number }) {
                                 href={`https://${project.subdomain}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded-lg text-xs tracking-widest uppercase transition-all shadow-[3px_3px_0px_0px_rgba(0,0,0,0.1)] hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,0.15)] active:translate-y-[1px] active:shadow-none"
-                                onClick={e => e.stopPropagation()}
+                                className="relative z-30 inline-flex items-center gap-2 bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded-lg text-xs tracking-widest uppercase transition-all shadow-[3px_3px_0px_0px_rgba(0,0,0,0.1)] hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,0.15)] active:translate-y-[1px] active:shadow-none"
                             >
                                 LAUNCH SITE <ExternalLink className="w-3.5 h-3.5" />
                             </a>
                         </div>
                     )}
                 </div>
-            </Link>
+            </div>
         </motion.div>
     );
 }
