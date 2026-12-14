@@ -1,5 +1,6 @@
+import { ProjectReferenceHeader } from '@/components/ProjectReferenceHeader';
 import Link from 'next/link';
-import { Database, Workflow, ShieldCheck, ArrowLeft, ArrowRight, Layers, FileText, Cpu } from 'lucide-react';
+import { Database, Workflow, ShieldCheck, ArrowLeft } from 'lucide-react';
 import type { Metadata } from 'next';
 import MermaidDiagram from '@/components/Mermaid';
 import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/shared/ScrollReveal';
@@ -13,52 +14,17 @@ export const metadata: Metadata = {
 
 export default function MetroMindArchitecture() {
     return (
-        <div className="min-h-screen bg-[#faf8f5] text-slate-800 font-sans selection:bg-teal-500/20 selection:text-teal-900 pb-24">
+        <div className="project-reference-surface min-h-screen bg-[#faf8f5] text-slate-800 font-sans selection:bg-teal-500/20 selection:text-teal-900 pb-24">
             <ProjectJsonLd slug="metromind" pageType="Architecture" />
             
             {/* Top Subpage Navigation Bar */}
-            <nav className="border-b border-slate-200/90 bg-[#faf8f5]/90 backdrop-blur-md sticky top-0 z-40">
-                <div className="max-w-6xl mx-auto flex h-14 items-center justify-between px-6 md:px-10">
-                    <div className="flex items-center gap-3">
-                        <Link
-                            href="/metromind"
-                            className="text-slate-600 hover:text-teal-800 font-medium text-xs flex items-center gap-2 transition-colors"
-                        >
-                            <ArrowLeft className="w-3.5 h-3.5" />
-                            <span>Return to MetroMind</span>
-                        </Link>
-                        <span className="text-slate-300">/</span>
-                        <span className="text-teal-800 font-mono font-bold tracking-widest uppercase text-[11px]">
-                            Architecture Spec
-                        </span>
-                    </div>
 
-                    <div className="hidden sm:flex items-center gap-4 text-xs font-medium text-slate-500">
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-50 border border-teal-200/60 text-teal-800 font-mono text-[10px] font-semibold">
-                            <span className="w-1.5 h-1.5 rounded-full bg-teal-600"></span>
-                            Production Spec
-                        </span>
-                    </div>
-                </div>
-            </nav>
-
-            <main className="max-w-6xl mx-auto px-6 md:px-10 pt-12 md:pt-16 space-y-16">
+            <main className="max-w-6xl mx-auto px-6 md:px-10 pt-10 space-y-16">
                 
                 {/* Header */}
-                <ScrollReveal direction="up" delay={0.05}>
-                    <header className="space-y-4 max-w-3xl">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-[11px] font-mono font-semibold uppercase tracking-wider">
-                            <Layers className="w-3.5 h-3.5" />
-                            Distributed System Topology
-                        </div>
-                        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-950 font-serif leading-[1.1]">
-                            System Topology &amp; Service Boundaries
-                        </h1>
-                        <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
-                            MetroMind separates concerns aggressively. HTTP requests, background processing, semantic embedding, and vector storage exist in isolated domains to prevent long-running tasks from degrading the user experience.
-                        </p>
-                    </header>
-                </ScrollReveal>
+                <ProjectReferenceHeader slug="metromind" section="architecture" title={"System Topology & Service Boundaries"}>
+                  MetroMind separates concerns aggressively. HTTP requests, background processing, semantic embedding, and vector storage exist in isolated domains to prevent long-running tasks from degrading the user experience.
+                </ProjectReferenceHeader>
 
                 {/* Topology Mermaid Diagram */}
                 <ScrollReveal direction="up" delay={0.1}>

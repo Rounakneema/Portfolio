@@ -1,5 +1,5 @@
+import { ProjectReferenceHeader } from '@/components/ProjectReferenceHeader';
 import { Metadata } from 'next';
-import Link from 'next/link';
 import MermaidDiagram from '@/components/Mermaid';
 import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/shared/ScrollReveal';
 import { ProjectJsonLd } from '@/components/ProjectJsonLd';
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function OSAArchitecturePage() {
     return (
-        <main className="min-h-screen bg-[#0a0a0a] text-[#e0e0e0] font-mono selection:bg-[#ffb800] selection:text-[#000] overflow-x-hidden pb-32">
+        <main className="project-reference-surface min-h-screen bg-[#0a0a0a] text-[#e0e0e0] font-mono selection:bg-[#ffb800] selection:text-[#000] overflow-x-hidden pb-32">
         <ProjectJsonLd slug="osa" pageType="Architecture" />
             <style dangerouslySetInnerHTML={{ __html: `
                 .text-glitch { position: relative; }
@@ -33,18 +33,9 @@ export default function OSAArchitecturePage() {
                 }
             `}} />
 
-            <ScrollReveal direction="up" delay={0.1}>
-                <header className="px-6 py-12 md:py-16 border-b-4 border-[#ffb800] grid-bg">
-                    <div className="max-w-7xl mx-auto">
-                        <h1 className="text-3xl md:text-5xl font-black uppercase tracking-tighter mb-4 text-white">
-                            System Topology
-                        </h1>
-                        <p className="text-xl md:text-2xl text-gray-400 max-w-3xl leading-relaxed">
-                            A deep dive into the Kubernetes-native data plane and multi-layered detection pipeline of the Offline Security Auditor (LogShield).
-                        </p>
-                    </div>
-                </header>
-            </ScrollReveal>
+            <ProjectReferenceHeader slug="osa" section="architecture" title={"System Topology"} wide>
+              A deep dive into the Kubernetes-native data plane and multi-layered detection pipeline of the Offline Security Auditor (LogShield).
+            </ProjectReferenceHeader>
 
             <div className="max-w-7xl mx-auto px-6 py-16 space-y-24">
                 

@@ -1,3 +1,4 @@
+import { ProjectReferenceHeader } from '@/components/ProjectReferenceHeader';
 import { Metadata } from 'next';
 import { ProjectJsonLd } from '@/components/ProjectJsonLd';
 
@@ -11,23 +12,15 @@ export const metadata: Metadata = {
 
 export default function PipelineForgeDocsPage() {
   return (
-    <div className="w-full bg-white text-neutral-900 selection:bg-neutral-900 selection:text-white font-sans min-h-screen">
+    <div className="project-reference-surface w-full bg-white text-neutral-900 selection:bg-neutral-900 selection:text-white font-sans min-h-screen">
       <ProjectJsonLd slug="pipelineforge" pageType="Docs" />
 
-      <main className="max-w-[1400px] mx-auto px-6 md:px-10 pt-16 lg:pt-24 pb-32">
+      <main className="max-w-[1400px] mx-auto px-6 md:px-10 pt-10 pb-32">
         
         {/* Header */}
-        <header className="mb-20">
-          <div className="text-[11px] font-semibold tracking-[0.2em] uppercase text-neutral-500 font-mono mb-4">
-            TECHNICAL DOCUMENTATION
-          </div>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-neutral-900 leading-[1.05] mb-6">
-            Configuration &amp; Manifests
-          </h1>
-          <p className="text-lg lg:text-xl font-normal text-neutral-600 max-w-3xl leading-relaxed">
-            Production Dockerfile specifications, GitHub Actions workflow definitions, and Kubernetes Helm values.
-          </p>
-        </header>
+        <ProjectReferenceHeader slug="pipelineforge" section="docs" title={"Configuration & Manifests"}>
+          Production Dockerfile specifications, GitHub Actions workflow definitions, and Kubernetes Helm values.
+        </ProjectReferenceHeader>
 
         {/* Section 01: Dockerfile */}
         <section id="dockerfile" className="mb-24">

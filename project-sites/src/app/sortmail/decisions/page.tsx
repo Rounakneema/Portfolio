@@ -1,3 +1,4 @@
+import { ProjectReferenceHeader } from '@/components/ProjectReferenceHeader';
 import { Metadata } from 'next';
 import { FadeIn } from '@/components/shared/FadeIn';
 import { ProjectJsonLd } from '@/components/ProjectJsonLd';
@@ -12,22 +13,13 @@ export const metadata: Metadata = {
 
 export default function DecisionsPage() {
   return (
-    <main className="min-h-screen bg-[#faf9f6] text-neutral-900 font-sans selection:bg-blue-600 selection:text-white pb-32">
+    <main className="project-reference-surface min-h-screen bg-[#faf9f6] text-neutral-900 font-sans selection:bg-blue-600 selection:text-white pb-32">
       <ProjectJsonLd slug="sortmail" pageType="Decisions" />
 
-      <div className="max-w-[1400px] mx-auto px-6 md:px-12 pt-16 lg:pt-20">
-        <FadeIn>
-          <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-neutral-500 mb-6 font-mono block">
-            ENGINEERING RATIONALE
-          </span>
-          <h1 className="text-4xl sm:text-5xl lg:text-[64px] font-bold tracking-tight text-neutral-900 leading-[1.05] mb-8">
-            Engineering<br />
-            Tradeoffs.
-          </h1>
-          <p className="text-neutral-600 text-base sm:text-lg max-w-2xl leading-relaxed mb-16">
-            Every architectural choice in SortMail balances latency, operational cost, and schema integrity. Here are the core technical decisions and their alternatives.
-          </p>
-        </FadeIn>
+      <div className="max-w-[1400px] mx-auto px-6 md:px-12 pt-10">
+        <ProjectReferenceHeader slug="sortmail" section="decisions" title={"Engineering Tradeoffs."}>
+          Every architectural choice in SortMail balances latency, operational cost, and schema integrity. Here are the core technical decisions and their alternatives.
+        </ProjectReferenceHeader>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
           <FadeIn delay={0.1} className="p-8 rounded-2xl bg-white border border-neutral-200/80 shadow-sm space-y-4">
