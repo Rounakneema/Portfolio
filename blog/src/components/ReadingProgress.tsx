@@ -7,19 +7,23 @@ export function ReadingProgress() {
 
     useEffect(() => {
         const updateProgress = () => {
-            const currentProgress = window.scrollY;
-            const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
-
-            if (scrollHeight) {
-                setProgress(Number((currentProgress / scrollHeight).toFixed(2)) * 100);
-            }
+            const article = document.getElementById('article-body');
+            if (!article) return;
+            const rect = article.getBoundingClientRect();
+            const fraction = (window.innerHeight - rect.top) / rect.height;
+            setProgress(Math.max(0, Math.min(fraction, 1)) * 100);
         };
 
+        updateProgress();
+        window.addEventListener('resize', updateProgress);
         window.addEventListener('scroll', updateProgress);
-        return () => window.removeEventListener('scroll', updateProgress);
+        return () => {
+            window.removeEventListener('scroll', updateProgress);
+            window.removeEventListener('resize', updateProgress);
+        };
     }, []);
 
     return (
-        <div className="fixed bottom-0 left-0 h-1 bg-cyan-500 shadow-[0_0_10px_#00F0FF] z-50 transition-all duration-100" style={{ width: `${progress}%` }} />
+        <div aria-hidden="true" className="pointer-events-none fixed top-0 left-0 h-1 bg-blue-600 z-50" style={{ width: `${progress}%` }} />
     );
 }

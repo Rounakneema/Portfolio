@@ -1,53 +1,69 @@
-﻿import { getAllPosts } from '@/lib/posts';
+import { ArticleArtwork } from '@/components/ArticleArtwork';
+import Link from 'next/link';
+import { ArrowDown, ArrowRight } from 'lucide-react';
+import { getAllPosts } from '@/lib/posts';
 import { PostList } from '@/components/PostList';
-import { ScrambleText } from '@/components/ScrambleText';
 import JsonLd from '@/components/JsonLd';
 
 export const metadata = {
-  alternates: { canonical: 'https://rounakneema.in/blog' }
+  alternates: { canonical: 'https://rounakneema.in/blog' },
 };
 
 export default function Home() {
   const posts = getAllPosts();
-
-  // Extract unique tags from all posts
-  const allTags = Array.from(new Set(posts.flatMap(post => post.tags || [])));
+  const featured = posts.find(post => post.slug === 'ast-code-indexing-vs-naive-rag') ?? posts[0];
+  const revealr = ['go-raw-packet-scanner', 'go-packet-scanner-vs-nmap-benchmarks']
+    .map(slug => posts.find(post => post.slug === slug))
+    .filter(post => post !== undefined);
+  const summaries = posts.map(({ slug, title, excerpt, tags, readingTime }) => ({ slug, title, excerpt, tags, readingTime }));
 
   return (
-    <>
+    <main id="blog-main" tabIndex={-1} className="journal-shell pb-20">
       <JsonLd type="blog" />
-    <div className="max-w-6xl mx-auto px-6 py-24 relative">
-      <a href="/" className="fixed top-6 left-6 z-50 flex items-center gap-2 px-4 py-2 rounded-full glass-panel hover:bg-white/50 transition-all group border border-gray-200 text-xs font-bold font-mono text-gray-500 hover:text-black">
-        â† HUB
-      </a>
-
-      <header className="mb-24 text-center">
-        <div className="inline-flex items-center gap-3 px-6 py-2 rounded-full mb-8 bg-gray-100 border border-gray-200">
-          <span className="relative flex h-2 w-2">
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
-          </span>
-          <span className="font-mono text-xs tracking-[0.1em] text-gray-500 uppercase">Engineering & Research</span>
+      <header className="journal-intro">
+        <h1>Engineering Notes<span>.</span></h1>
+        <div className="journal-masthead">
+          <p>I write about the systems I build, the decisions behind them, and what I learn when I test them.</p>
+          <a className="journal-signature" href="/portfolio"><span>Written by</span>Rounak Neema <span aria-hidden="true">↗</span></a>
         </div>
-
-        <ScrambleText
-          text="ARCHIVE"
-          className="text-6xl md:text-8xl font-black tracking-tighter text-black mb-6"
-        />
-        <p className="text-gray-500 font-medium text-lg max-w-xl mx-auto leading-relaxed">
-          Detailed breakdowns of systems I've built, security research, and engineering challenges.
-        </p>
       </header>
-
-
-
-      <div className="relative">
-        <div className="absolute -left-4 top-0 bottom-0 w-px bg-gradient-to-b from-cyan-500/20 via-transparent to-transparent hidden xl:block"></div>
-        <PostList initialPosts={posts} allTags={allTags} />
-      </div>
-    </div>
-    </>
+      {featured && (
+        <section className="journal-feature" aria-labelledby="featured-title">
+          <div className="journal-feature-copy">
+            <p className="journal-label">Featured research <span aria-hidden="true">·</span> {featured.readingTime}</p>
+            <h2 id="featured-title">{featured.title}</h2>
+            <p>{featured.excerpt}</p>
+            <div className="journal-actions">
+              <Link className="journal-button" data-blog-action="featured_article_click" href={`/posts/${featured.slug}`}>Read the article <ArrowRight size={17} aria-hidden="true" /></Link>
+              <a className="journal-link" href="#articles">Browse articles <ArrowDown size={16} aria-hidden="true" /></a>
+            </div>
+          </div>
+          <ArticleArtwork slug={featured.slug} />
+        </section>
+      )}
+      <section id="articles" className="mt-14" aria-labelledby="articles-title">
+        <h2 id="articles-title" className="archive-title">Latest writing</h2>
+        <PostList posts={summaries} />
+      </section>
+      {revealr.length === 2 && (
+        <section className="journal-series" aria-labelledby="series-title">
+          <div>
+            <p className="journal-label">From the project notebook</p>
+            <h2 id="series-title">Building Revealr</h2>
+            <p>Follow the project from the original Go scanner design to the benchmark write-up.</p>
+          </div>
+          <ol>
+            {revealr.map(post => (
+              <li key={post.slug}>
+                <Link href={`/posts/${post.slug}`}>
+                  <span>{post.title}<small>{post.readingTime}</small></span>
+                  <ArrowRight size={18} aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+    </main>
   );
 }
-
-
-

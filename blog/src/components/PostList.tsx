@@ -1,74 +1,70 @@
 'use client';
 
-import { useState, useMemo } from 'react';
-import { PostCard } from '@/components/PostCard';
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
+import { ArticleArtwork } from '@/components/ArticleArtwork';
+import { editorial, topics } from '@/lib/editorial';
 import type { Post } from '@/lib/posts';
-import { useSound } from '@/hooks/useSound';
 
-interface PostListProps {
-    initialPosts: Post[];
-    allTags: string[];
-}
+type PostSummary = Pick<Post, 'slug' | 'title' | 'excerpt' | 'tags' | 'readingTime'>;
 
-export function PostList({ initialPosts, allTags }: PostListProps) {
-    const [activeTag, setActiveTag] = useState<string | null>(null);
-    const { playHover, playClick } = useSound();
+export function PostList({ posts }: { posts: PostSummary[] }) {
+  const [query, setQuery] = useState('');
+  const [topic, setTopic] = useState('');
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    function syncTopic() {
+      const value = new URLSearchParams(location.search).get('topic');
+      setTopic(topics.find(item => item.toLowerCase() === value) ?? '');
+    }
+    syncTopic();
+    window.addEventListener('popstate', syncTopic);
+    return () => window.removeEventListener('popstate', syncTopic);
+  }, []);
 
-    const filteredPosts = useMemo(() => {
-        if (!activeTag) return initialPosts;
-        return initialPosts.filter(post => post.tags?.includes(activeTag));
-    }, [initialPosts, activeTag]);
+  function chooseTopic(value: string) {
+    setTopic(value);
+    const url = new URL(location.href);
+    if (value) url.searchParams.set('topic', value.toLowerCase());
+    else url.searchParams.delete('topic');
+    window.history.pushState(null, '', url);
+  }
 
-    return (
-        <div>
-            {/* Filter Buttons */}
-            {/* Filter Buttons Container */}
-            <div className="glass-panel p-2 rounded-xl mb-12 relative group transition-all duration-300 hover:border-cyan-500/30 hover:shadow-[0_0_30px_rgba(0,240,255,0.1)]">
-                <div className="absolute -top-3 left-4 px-2 bg-white text-[10px] text-gray-500 font-mono tracking-widest uppercase border border-gray-200 rounded">
-                    FILTERS
-                </div>
-                <div className="flex overflow-x-auto p-2 gap-4 scrollbar-hide mask-fade-sides">
-                    <button
-                        onClick={() => { setActiveTag(null); playClick(); }}
-                        onMouseEnter={playHover}
-                        className={`shrink-0 px-6 py-2 rounded-lg text-sm font-mono transition-all duration-300 ${activeTag === null
-                            ? 'bg-black text-white font-bold shadow-lg'
-                            : 'text-gray-500 hover:text-black hover:bg-gray-100'
-                            }`}
-                    >
-                        ALL POSTS
-                    </button>
+  const terms = query.trim().toLowerCase().split(/\s+/);
+  const matches = posts.filter(post => {
+    const categories: readonly string[] = editorial(post.slug).topics;
+    const searchable = [post.title, post.excerpt, ...(post.tags ?? []), ...categories].join(' ').toLowerCase();
+    return (!topic || categories.includes(topic)) && terms.every(term => searchable.includes(term));
+  });
 
-                    {allTags.map(tag => (
-                        <button
-                            key={tag}
-                            onClick={() => { setActiveTag(tag); playClick(); }}
-                            onMouseEnter={playHover}
-                            className={`shrink-0 px-6 py-2 rounded-lg text-sm font-mono transition-all duration-300 uppercase ${activeTag === tag
-                                ? 'bg-black text-white font-bold shadow-lg'
-                                : 'text-gray-500 hover:text-black hover:bg-gray-100'
-                                }`}
-                        >
-                            #{tag}
-                        </button>
-                    ))}
-                </div>
-            </div>
-
-            {/* Post Stream */}
-            <div className="space-y-6">
-                {filteredPosts.length > 0 ? (
-                    filteredPosts.map((post, index) => (
-                        <div key={post.slug}>
-                            <PostCard post={post} />
-                        </div>
-                    ))
-                ) : (
-                    <div className="text-center py-20 text-gray-500 font-mono">
-            // NO_RECORDS_FOUND
-                    </div>
-                )}
-            </div>
+  return (
+    <div>
+      <div className="journal-filters">
+        <label htmlFor="article-search">Search articles
+          <input id="article-search" type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Try Go or Kubernetes" />
+        </label>
+      </div>
+      <div className="editorial-tools">
+        <div role="group" aria-label="Topics" className="editorial-topics">
+          {['', ...topics].map(item => <button key={item} type="button" aria-pressed={topic === item} onClick={() => chooseTopic(item)}>{item || 'All writing'}</button>)}
         </div>
-    );
+        <button className="journal-link" type="button" aria-pressed={compact} onClick={() => setCompact(!compact)}>Compact view</button>
+      </div>
+      <p role="status" className="text-sm text-slate-600 my-4">{matches.length} {matches.length === 1 ? 'article' : 'articles'}</p>
+      {matches.length ? (
+        <ul className={`editorial-grid${compact ? ' editorial-compact' : ''}`}>
+          {matches.map(post => <li key={post.slug}>
+            <Link href={`/posts/${post.slug}`} className="editorial-card">
+              {!compact && <ArticleArtwork slug={post.slug} />}
+              <p className="journal-label">{[editorial(post.slug).topics[0], post.readingTime].filter(Boolean).join(' · ')}</p>
+              <h3>{post.title}</h3>
+              <p>{post.excerpt}</p>
+              <span className="journal-link" aria-hidden="true">Read article <ArrowUpRight size={16} /></span>
+            </Link>
+          </li>)}
+        </ul>
+      ) : <p>No matching articles. <button className="journal-link underline cursor-pointer" type="button" onClick={() => { setQuery(''); chooseTopic(''); }}>Clear filters</button></p>}
+    </div>
+  );
 }
