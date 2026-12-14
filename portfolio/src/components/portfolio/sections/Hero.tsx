@@ -49,6 +49,10 @@ export function Hero() {
                             <p className="text-base text-gray-500 max-w-xl leading-relaxed">
                                 My project work includes automating Kubernetes deployments, building with AWS, and adding request metrics to an open-source PostgreSQL router.
                             </p>
+                            <div className="mt-5 flex flex-wrap gap-3 text-sm font-semibold">
+                                <a href="#hiring" className="rounded-full bg-black px-4 py-2.5 text-white hover:bg-blue-800">Hiring and placement</a>
+                                <a href="/blog" className="rounded-full border border-gray-300 px-4 py-2.5 text-blue-800 hover:border-blue-700">Read my writing</a>
+                            </div>
                         </div>
                     </div>
                 </div>

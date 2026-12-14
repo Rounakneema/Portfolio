@@ -198,7 +198,7 @@ export function HubClient({ questions }: { questions: Question[] }) {
           <section className="grid items-center gap-9 py-14 lg:grid-cols-[1.08fr_1fr] lg:py-12">
             <div>
               <Link
-                href="/hire"
+                href="#hiring"
                 className="inline-flex items-center gap-2 rounded-full bg-green-50 border border-green-200 px-3 py-1 text-xs font-mono uppercase tracking-wide text-green-700 hover:underline"
               >
                 <span className="size-2 rounded-full bg-green-500" />
@@ -292,18 +292,18 @@ export function HubClient({ questions }: { questions: Question[] }) {
               </div>
             </div>
           </section>
-          <section className="flex flex-wrap items-center justify-between gap-6 border-y border-gray-200 py-10">
+          <section id="hiring" aria-labelledby="homepage-hiring" className="mb-4 flex flex-wrap items-center justify-between gap-6 rounded-2xl border border-blue-200 bg-blue-50 px-6 py-8 scroll-mt-24 sm:px-9">
             <div>
-              <h2 className="mb-2 text-2xl font-black tracking-tighter uppercase">
+              <p className="mb-2 text-sm font-bold text-blue-800">Internship and campus placement</p>
+              <h2 id="homepage-hiring" className="mb-2 text-3xl font-black tracking-tight">
                 Hiring for your team?
               </h2>
               <p className="text-gray-600">
-                B.Tech Computer Science, NMIMS · June 2027 · Open to relocation
-                across India
+                Six-month DevOps, cloud, or SRE internship · NMIMS, June 2027 · Open to relocation across India
               </p>
             </div>
-            <Link className={action} href="/hire">
-              Hiring profile <ArrowUpRight size={18} />
+            <Link className={action + " bg-black text-white hover:bg-blue-600"} href="/hire">
+              View hiring profile <ArrowUpRight size={18} />
             </Link>
             <div className="flex w-full flex-wrap gap-5 text-sm text-blue-600">
               <a download href="/resume-sre.pdf">
@@ -313,7 +313,10 @@ export function HubClient({ questions }: { questions: Question[] }) {
                 ↓ Cybersecurity résumé
               </a>
               <Link className="font-semibold hover:underline" href="/contact">
-                Discuss a project ↗
+                Contact about hiring ↗
+              </Link>
+              <Link className="font-semibold hover:underline" href="/freelance">
+                Freelance services ↗
               </Link>
             </div>
           </section>
