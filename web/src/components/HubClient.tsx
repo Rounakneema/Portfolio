@@ -1,281 +1,356 @@
-'use client';
+"use client";
+import { Navbar } from "./portfolio/layout/Navbar";
+import { Footer } from "./portfolio/layout/Footer";
+import Link from "next/link";
+import {
+  ArrowUpRight,
+  ArrowRight,
+  ArrowLeft,
+  Cloud,
+  Network,
+  FileSearch,
+  GitPullRequest,
+} from "lucide-react";
+import { useState } from "react";
+import { track } from "@vercel/analytics";
 
-import Link from 'next/link';
-import { ArrowUpRight, Shield, Terminal, Cpu, ChevronDown, FileText } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { useState, useRef, useEffect } from 'react';
+const work = [
+  {
+    title: "PipelineForge",
+    slug: "pipelineforge",
+    icon: Cloud,
+    color: "#2563eb",
+    copy: "Follow a code change from GitHub Actions to a Kubernetes deployment with GitOps.",
+  },
+  {
+    title: "MetroMind",
+    slug: "metromind",
+    icon: FileSearch,
+    color: "#0369a1",
+    copy: "Explore how a hackathon team turned scattered metro documents into searchable answers.",
+  },
+  {
+    title: "Revealr",
+    slug: "revealr",
+    icon: Network,
+    color: "#047857",
+    copy: "See how I used Go to build an inventory of devices and services on a network.",
+  },
+];
 
-export function HubClient() {
-    const [isResumeOpen, setIsResumeOpen] = useState(false);
-    const resumeDropdownRef = useRef<HTMLDivElement>(null);
-
-    useEffect(() => {
-        const handleClickOutside = (event: MouseEvent) => {
-            if (resumeDropdownRef.current && !resumeDropdownRef.current.contains(event.target as Node)) {
-                setIsResumeOpen(false);
-            }
-        };
-        document.addEventListener('mousedown', handleClickOutside);
-        return () => document.removeEventListener('mousedown', handleClickOutside);
-    }, []);
-    return (
-        <div className="min-h-screen flex flex-col items-center justify-center text-zinc-900 font-mono p-6 relative bg-transparent">
-
-            {/* Sticky CTA */}
-            <motion.div
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1 }}
-                className="fixed top-6 right-6 z-50"
-            >
-                <Link href="/portfolio" className="bg-black text-white px-5 py-2.5 rounded-full text-xs font-bold tracking-widest hover:bg-zinc-800 transition-all shadow-lg flex items-center gap-2 group">
-                    VIEW PORTFOLIO <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                </Link>
-            </motion.div>
-            {/* Hero Section */}
-            <header className="mb-16 text-center max-w-4xl mx-auto mt-20">
-
-                <h1 className="text-4xl md:text-6xl lg:text-7xl font-black mb-6 tracking-tighter leading-none"
-                >
-                    ROUNAK NEEMA
-                </h1>
-
-                <h2 className="text-xl md:text-2xl text-zinc-800 font-bold mb-6 tracking-tight"
-                >
-                    DevOps, Cloud &amp; Secure Software Delivery
-                </h2>
-
-                <p className="text-lg text-zinc-600 max-w-2xl mx-auto leading-relaxed mb-10"
-                >
-                    Final-year B.Tech Computer Science student at NMIMS, graduating in June 2027. I build deployment pipelines, Go systems, and cloud projects. Open to a six-month internship and willing to relocate anywhere in India.
-                </p>
-
-                {/* Proof Strip */}
-                <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.5 }}
-                    className="flex flex-wrap justify-center gap-4 md:gap-8 text-xs md:text-sm font-bold text-zinc-500 uppercase tracking-wider mb-8"
-                >
-                    <Link href="/projects/pipelineforge" className="flex items-center gap-2 hover:text-emerald-700 transition-colors">
-                        <Shield className="w-4 h-4 text-emerald-600" /> View PipelineForge
-                    </Link>
-                    <div className="w-1.5 h-1.5 bg-zinc-300 rounded-full my-auto hidden md:block"></div>
-                    <a href="/open-source" className="flex items-center gap-2 hover:text-blue-700 transition-colors">
-                        <Terminal className="w-4 h-4 text-blue-600" /> Open source: merged SPQR PR #1992
-                    </a>
-                    <div className="w-1.5 h-1.5 bg-zinc-300 rounded-full my-auto hidden md:block"></div>
-                    <div className="flex items-center gap-2 hover:text-purple-700 transition-colors cursor-default">
-                        <Cpu className="w-4 h-4 text-purple-600" /> Kubernetes · GitHub Actions
-                    </div>
-                </motion.div>
-
-                {/* Main Actions / Socials */}
-                <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.55 }}
-                    className="flex flex-wrap justify-center items-center gap-4 mb-16"
-                >
-                    <div className="relative" ref={resumeDropdownRef}>
-                        <button
-                            onClick={() => setIsResumeOpen(!isResumeOpen)}
-                            className="bg-black text-white px-8 py-4 rounded-full font-bold tracking-wide hover:scale-105 transition-transform shadow-xl flex items-center gap-3 text-sm md:text-base border border-transparent hover:border-emerald-500/50 focus:outline-none"
-                        >
-                            <span className="relative flex h-3 w-3">
-                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                                <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
-                            </span>
-                            DOWNLOAD RESUME <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isResumeOpen ? 'rotate-180' : ''}`} />
-                        </button>
-                        <AnimatePresence>
-                            {isResumeOpen && (
-                                <motion.div
-                                    initial={{ opacity: 0, y: 10 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    exit={{ opacity: 0, y: 10 }}
-                                    transition={{ duration: 0.15 }}
-                                    className="absolute left-0 mt-2 w-full bg-white border border-zinc-200 shadow-xl z-50 rounded-xl overflow-hidden"
-                                >
-                                    <div className="flex flex-col text-left">
-                                        <a
-                                            href="/resume-sre.pdf"
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="px-6 py-4 text-sm font-bold hover:bg-zinc-100 transition-colors border-b border-zinc-100 text-black flex items-center gap-3"
-                                            onClick={() => setIsResumeOpen(false)}
-                                        >
-                                            <FileText className="w-4 h-4 text-emerald-600" /> SRE / DevOps
-                                        </a>
-                                        <a
-                                            href="/resume-cybersec.pdf"
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="px-6 py-4 text-sm font-bold hover:bg-zinc-100 transition-colors text-black flex items-center gap-3"
-                                            onClick={() => setIsResumeOpen(false)}
-                                        >
-                                            <FileText className="w-4 h-4 text-emerald-600" /> Cybersecurity
-                                        </a>
-                                    </div>
-                                </motion.div>
-                            )}
-                        </AnimatePresence>
-                    </div>
-
-                    <div className="h-8 w-px bg-zinc-300 mx-2 hidden sm:block"></div>
-
-                    <Link
-                        href="/freelance"
-                        className="px-6 py-4 rounded-full bg-emerald-500 text-black hover:bg-emerald-400 font-bold tracking-wide transition-all shadow-md hover:scale-105 flex items-center gap-2 text-sm md:text-base"
-                    >
-                        DISCUSS A FREELANCE PROJECT <ArrowUpRight className="w-4 h-4" />
-                    </Link>
-
-                    <Link
-                        href="/hire"
-                        className="px-6 py-3 rounded-full bg-white border border-zinc-200 hover:border-black font-bold text-zinc-600 hover:text-black transition-all hover:shadow-md flex items-center gap-2 text-sm"
-                    >
-                        VIEW HIRING PROFILE
-                    </Link>
-
-                    <div className="flex gap-2">
-                        <a href="https://github.com/rounakneema" target="_blank" rel="noopener noreferrer" className="p-3 rounded-full bg-white border border-zinc-200 hover:border-black hover:bg-black hover:text-white transition-all hover:shadow-md group">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                        </a>
-                        <a href="https://www.linkedin.com/in/Rnks23" target="_blank" rel="noopener noreferrer" className="p-3 rounded-full bg-white border border-zinc-200 hover:border-[#0077b5] hover:bg-[#0077b5] hover:text-white transition-all hover:shadow-md">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-                        </a>
-                    </div>
-                </motion.div>
-            </header>
-
-            {/* Main Navigation - The "Funnel" */}
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 w-full max-w-5xl mb-24">
-
-                {/* Primary Action: Portfolio (Dominant) */}
-                <motion.div
-                    className="md:col-span-8"
-                    initial={{ opacity: 0, x: -30 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.6, type: "spring" }}
-                >
-                    <Link href="/portfolio" className="group h-full relative overflow-hidden bg-zinc-900 text-white p-10 md:p-14 rounded-xl flex flex-col justify-between hover:shadow-2xl transition-all hover:-translate-y-1 border-2 border-transparent hover:border-black block">
-                        <div className="absolute top-0 right-0 p-32 bg-white/5 rounded-full blur-3xl -mr-16 -mt-16 transition-all group-hover:bg-white/10 duration-700"></div>
-
-                        <div className="relative z-10">
-                            <span className="inline-block px-3 py-1 rounded-full border border-white/30 text-[10px] font-bold tracking-widest mb-6 bg-white/10 backdrop-blur-sm uppercase group-hover:bg-emerald-500/20 group-hover:border-emerald-500/50 group-hover:text-emerald-300 transition-all duration-500">
-                                <span className="animate-pulse inline-block w-2 h-2 bg-emerald-400 rounded-full mr-2"></span>
-                                Primary Destination
-                            </span>
-                            <h3 className="text-4xl md:text-5xl font-bold mb-4 group-hover:text-white transition-colors">PORTFOLIO</h3>
-                            <p className="text-zinc-400 max-w-md text-sm md:text-base leading-relaxed group-hover:text-zinc-300 transition-colors">
-                                Resume, technical skills, detailed experience & hiring context.
-                                <br />Everything you need to evaluate me as a candidate.
-                            </p>
-                        </div>
-
-                        <div className="relative z-10 mt-12 flex items-center gap-3 font-bold group-hover:gap-5 transition-all text-emerald-400">
-                            VIEW PORTFOLIO <ArrowUpRight className="w-6 h-6" />
-                        </div>
-                    </Link>
-                </motion.div>
-
-                <div className="md:col-span-4 flex flex-col gap-6">
-                    {/* Secondary Action: Archive (Prioritized) */}
-                    <motion.div
-                        className="flex-1"
-                        initial={{ opacity: 0, x: 30 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 0.7, type: "spring" }}
-                    >
-                        <Link href="/blog" className="h-full group p-8 bg-white/80 backdrop-blur-sm border-2 border-zinc-100 hover:border-blue-600 hover:shadow-lg rounded-xl flex flex-col justify-center transition-all hover:-translate-y-0.5 relative overflow-hidden block">
-                            <div className="relative z-10">
-                                <h3 className="text-lg font-bold mb-2 group-hover:text-blue-600 transition-colors flex items-center gap-2">
-                                    ARCHIVE <ArrowUpRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
-                                </h3>
-                                <p className="text-xs text-zinc-500 font-sans">Engineering logs & research.</p>
-                            </div>
-                        </Link>
-                    </motion.div>
-
-                    {/* Secondary Action: Projects (Empty/De-prioritized) */}
-                    <motion.div
-                        className="flex-1"
-                        initial={{ opacity: 0, x: 30 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 0.8, type: "spring" }}
-                    >
-                        <Link href="/projects" className="h-full group p-8 bg-white/80 backdrop-blur-sm border-2 border-zinc-100 hover:border-emerald-600 hover:shadow-lg rounded-xl flex flex-col justify-center transition-all hover:-translate-y-0.5 relative overflow-hidden block">
-                            <div className="relative z-10">
-                                <h3 className="text-lg font-bold mb-2 group-hover:text-emerald-600 transition-colors flex items-center gap-2">
-                                    PROJECTS HUB <ArrowUpRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
-                                </h3>
-                                <p className="text-xs text-zinc-500 font-sans">Case studies & deep dives.</p>
-                            </div>
-                        </Link>
-                    </motion.div>
-                </div>
-
-            </div>
-
-            {/* AEO / GEO Content Section - Semantic Footer */}
-            <motion.section
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 1 }}
-                className="max-w-3xl mx-auto border-t border-zinc-200/50 pt-16 pb-12 text-left"
-            >
-                <div className="sr-only">
-                    <h2>Frequently Asked Questions</h2>
-                    <dl>
-                        <dt>Who is Rounak Neema?</dt>
-                        <dd>Rounak Neema is a Computer Science engineering student and software engineer focused on cybersecurity, cloud infrastructure, DevOps, AI systems, and backend engineering.</dd>
-                        
-                        <dt>What projects has Rounak Neema built?</dt>
-                        <dd>
-                            <ul>
-                                <li>Revealr • Go network inventory project</li>
-                                <li>OSA • Offline Security Auditor for Air-Gapped Environments</li>
-                                <li>MetroMind • Hackathon document intelligence project</li>
-                                <li>PipelineForge • GitOps DevSecOps CI/CD Pipeline Automation</li>
-                                <li>SortMail • AI Operating Layer for Professional Email</li>
-                                <li>DevContext.AI • Repository walkthroughs for students and developers</li>
-                                <li>AXIOM OS • Local-First Personal AI Operating System</li>
-                                <li>Dizzy • Voice-to-Figma AI Interface Builder</li>
-                            </ul>
-                        </dd>
-                    </dl>
-                </div>
-
-                <div className="text-center">
-                    <h4 className="text-xs font-bold text-zinc-400 uppercase tracking-widest mb-6">About This Hub</h4>
-                    <p className="text-zinc-500 text-sm leading-relaxed mb-8 max-w-xl mx-auto">
-                        This website serves as a central hub for my portfolio, projects, and engineering write-ups. <br/>
-                        Building security tooling, cloud-native infrastructure, AI systems, and distributed backend systems.
-                    </p>
-
-                    {/* Semantic Text Navigation for Crawlers */}
-                    <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-zinc-600 mb-4">
-                        <Link href="/freelance" className="hover:text-black hover:underline decoration-zinc-400 underline-offset-4 font-bold text-black">Freelance Services</Link>
-                        <Link href="/freelance/software-development" className="hover:text-black hover:underline decoration-zinc-400 underline-offset-4">Backend Development</Link>
-                        <Link href="/freelance/cybersecurity" className="hover:text-black hover:underline decoration-zinc-400 underline-offset-4">Cybersecurity Audits</Link>
-                        <Link href="/freelance/devsecops" className="hover:text-black hover:underline decoration-zinc-400 underline-offset-4">DevSecOps &amp; CI/CD</Link>
-                        <Link href="/freelance/ai-development" className="hover:text-black hover:underline decoration-zinc-400 underline-offset-4">AI Systems</Link>
-                    </nav>
-                    <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-zinc-400">
-                        <Link href="/portfolio" className="hover:text-black hover:underline">Portfolio</Link>
-                        <Link href="/projects" className="hover:text-black hover:underline">Projects Hub</Link>
-                        <Link href="/blog" className="hover:text-black hover:underline">Engineering Archive</Link>
-                        <Link href="/contact" className="hover:text-black hover:underline">Contact &amp; Hire</Link>
-                    </nav>
-                </div>
-            </motion.section>
-
-            <footer className="text-xs text-zinc-300 py-6">
-                &copy; {new Date().getFullYear()} Rounak Neema
-            </footer>
-        </div >
-    );
+function Stack({ index }: { index: number }) {
+  const { icon: Icon, color } = work[index];
+  return (
+    <svg
+      viewBox="0 0 540 396"
+      aria-hidden="true"
+      className="w-full"
+      style={{ color }}
+    >
+      <defs>
+        <radialGradient id="halo">
+          <stop stopColor="currentColor" stopOpacity=".16" />
+          <stop offset="1" stopColor="currentColor" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id="edge">
+          <stop stopColor="currentColor" />
+          <stop offset=".04" stopColor="#18181b" />
+          <stop offset=".46" stopColor="#52525b" />
+          <stop offset=".5" stopColor="currentColor" />
+          <stop offset=".54" stopColor="#27272a" />
+          <stop offset=".96" stopColor="#09090b" />
+          <stop offset="1" stopColor="currentColor" />
+        </linearGradient>
+        <linearGradient id="glass" x2=".75" y2="1">
+          <stop stopColor="#fff" />
+          <stop offset=".28" stopColor="currentColor" />
+          <stop offset=".75" stopColor="#1e293b" />
+          <stop offset="1" stopColor="currentColor" />
+        </linearGradient>
+        <pattern id="mesh" width="64" height="32" patternUnits="userSpaceOnUse">
+          <path
+            d="M0 16 32 0 64 16 32 32Z"
+            fill="none"
+            stroke="currentColor"
+            opacity=".17"
+          />
+        </pattern>
+        <path
+          id="tile"
+          d="M114 0Q98 -8 114 -16L254 -86Q270 -94 286 -86L426 -16Q442 -8 426 0L286 70Q270 78 254 70Z"
+        />
+      </defs>
+      <ellipse cx="270" cy="210" rx="269" ry="202" fill="url(#halo)" />
+      <rect
+        y="105"
+        width="540"
+        height="290"
+        fill="url(#mesh)"
+        style={{
+          maskImage: "radial-gradient(ellipse, black 34%,transparent 72%)",
+        }}
+      />
+      {[1, -1].map((d) => (
+        <g
+          key={d}
+          transform={d === 1 ? "" : "translate(540 0) scale(-1 1)"}
+          fill="currentColor"
+        >
+          {["M153 213 57 165V99", "M196 270 88 324H30", "M128 220 28 270"].map(
+            (p, i) => (
+              <path
+                key={p}
+                d={p}
+                stroke="currentColor"
+                opacity=".7"
+                strokeDasharray={i === 2 ? "4 5" : undefined}
+                fill="none"
+              />
+            ),
+          )}
+          {[
+            [57, 99],
+            [30, 324],
+            [28, 270],
+          ].map(([x, y]) => (
+            <g key={x}>
+              <circle cx={x} cy={y} r="14" fill="url(#halo)" />
+              <circle cx={x} cy={y} r="4" stroke="white" />
+            </g>
+          ))}
+        </g>
+      ))}
+      {[282, 210, 138].map((y, i) => (
+        <g key={y} transform={`translate(0 ${y})`}>
+          <use
+            href="#tile"
+            y="26"
+            fill="currentColor"
+            style={{ filter: "blur(12px)" }}
+          />
+          <path
+            d="M106 -8V16Q106 21 114 25L254 95Q270 103 286 95L426 25Q434 21 434 16V-8Z"
+            fill="url(#edge)"
+            stroke="currentColor"
+          />
+          <use
+            href="#tile"
+            fill={i === 2 ? "url(#glass)" : "#f4f4f5"}
+            stroke="#ffffff"
+            strokeWidth="1.5"
+          />
+          <use
+            href="#tile"
+            transform="translate(27 0) scale(.9)"
+            fill="url(#halo)"
+            stroke="currentColor"
+          />
+          {[0, 1, 2].map((n) => (
+            <circle
+              key={n}
+              cx={128 + n * 12}
+              cy={17 + n * 6}
+              r="3"
+              fill={n ? "white" : "#4ade80"}
+            />
+          ))}
+          <path
+            d="M315 61 412 13"
+            stroke="currentColor"
+            strokeWidth="4"
+            strokeDasharray="2 4"
+          />
+        </g>
+      ))}
+      <g
+        key={index}
+        transform="translate(270 128) scale(1 .66) rotate(-27)"
+        className="motion-safe:animate-[pulse_4s_ease-in-out_infinite]"
+      >
+        <Icon x="-63" y="-63" size={126} strokeWidth="1.65" color="white" />
+      </g>
+    </svg>
+  );
 }
 
-
+const action =
+  "inline-flex items-center justify-center gap-2 rounded-full border border-gray-300 px-3 sm:px-5 py-3.5 font-bold transition hover:border-black hover:-translate-y-0.5";
+type Question = { name: string; acceptedAnswer: { text: string } };
+export function HubClient({ questions }: { questions: Question[] }) {
+  const [index, setIndex] = useState(0);
+  const [query, setQuery] = useState("");
+  const project = work[index];
+  const results = questions.filter((q) =>
+    (q.name + " " + q.acceptedAnswer.text)
+      .toLowerCase()
+      .includes(query.trim().toLowerCase()),
+  );
+  function change(step: number) {
+    const next = (index + step + work.length) % work.length;
+    setIndex(next);
+    track("Homepage preview", { project: work[next].slug });
+  }
+  return (
+    <div className="min-h-screen bg-white text-black font-sans selection:bg-black selection:text-white">
+      <Navbar />
+      <div className="mx-auto max-w-[1400px] px-6 md:px-12 pt-16">
+        <main>
+          <section className="grid items-center gap-9 py-14 lg:grid-cols-[1.08fr_1fr] lg:py-12">
+            <div>
+              <Link
+                href="/hire"
+                className="inline-flex items-center gap-2 rounded-full bg-green-50 border border-green-200 px-3 py-1 text-xs font-mono uppercase tracking-wide text-green-700 hover:underline"
+              >
+                <span className="size-2 rounded-full bg-green-500" />
+                Open to six-month internships
+              </Link>
+              <h1 className="my-6 text-[clamp(3.6rem,8.2vw,7rem)] leading-[.94] font-black tracking-tighter">
+                ROUNAK
+                <br />
+                NEEMA
+              </h1>
+              <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
+                DevOps &amp; Cloud Engineering
+              </h2>
+              <p className="mt-4 max-w-md text-lg leading-relaxed text-gray-600">
+                I build secure deployment pipelines, cloud infrastructure and
+                backend tools in Go.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3 text-sm sm:text-base">
+                <Link
+                  onClick={() =>
+                    track("Homepage CTA", { destination: "projects" })
+                  }
+                  href="/projects"
+                  className={action + " bg-black text-white hover:bg-blue-600"}
+                >
+                  Explore projects <ArrowRight size={18} />
+                </Link>
+                <a
+                  onClick={() =>
+                    track("Homepage CTA", { destination: "portfolio" })
+                  }
+                  href="/portfolio"
+                  className={action}
+                >
+                  View portfolio <ArrowUpRight size={18} />
+                </a>
+              </div>
+              <Link
+                href="/open-source"
+                className="mt-7 inline-flex items-center gap-2 text-sm text-gray-700 hover:underline"
+              >
+                <GitPullRequest size={17} className="text-blue-600" /> Merged
+                contribution · SPQR #1992 <ArrowUpRight size={15} />
+              </Link>
+            </div>
+            <div className="relative mx-auto w-full max-w-xl @container">
+              <Link
+                href={"/projects/" + project.slug}
+                onClick={() =>
+                  track("Homepage case study", { project: project.slug })
+                }
+                className="group block"
+              >
+                <div className="transition-transform duration-500 motion-safe:group-hover:-translate-y-2">
+                  <Stack index={index} />
+                </div>
+                <div
+                  className="relative rounded-2xl border border-gray-200 bg-gray-50 group-hover:border-blue-500 p-5 sm:p-6"
+                  aria-live="polite"
+                >
+                  <p
+                    className="font-mono text-[10px] uppercase tracking-widest sm:text-xs"
+                    style={{ color: project.color }}
+                  >
+                    Featured project &nbsp; 0{index + 1} / 03
+                  </p>
+                  <h3 className="mt-3 flex items-center gap-2 text-2xl font-bold tracking-tight group-hover:underline">
+                    {project.title}
+                    <ArrowUpRight size={22} />
+                  </h3>
+                  <p className="mt-2 min-h-12 text-base leading-6 text-gray-600">
+                    {project.copy}
+                  </p>
+                </div>
+              </Link>
+              <div className="absolute right-4 top-[calc(73.333cqw+14px)] flex gap-2">
+                {[-1, 1].map((step) => (
+                  <button
+                    key={step}
+                    aria-label={step < 0 ? "Previous project" : "Next project"}
+                    onClick={() => change(step)}
+                    className="cursor-pointer rounded-full border border-gray-300 p-2 hover:bg-white"
+                  >
+                    {step < 0 ? (
+                      <ArrowLeft size={18} />
+                    ) : (
+                      <ArrowRight size={18} />
+                    )}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </section>
+          <section className="flex flex-wrap items-center justify-between gap-6 border-y border-gray-200 py-10">
+            <div>
+              <h2 className="mb-2 text-2xl font-black tracking-tighter uppercase">
+                Hiring for your team?
+              </h2>
+              <p className="text-gray-600">
+                B.Tech Computer Science, NMIMS · June 2027 · Open to relocation
+                across India
+              </p>
+            </div>
+            <Link className={action} href="/hire">
+              Hiring profile <ArrowUpRight size={18} />
+            </Link>
+            <div className="flex w-full flex-wrap gap-5 text-sm text-blue-600">
+              <a download href="/resume-sre.pdf">
+                ↓ DevOps résumé
+              </a>
+              <a download href="/resume-cybersec.pdf">
+                ↓ Cybersecurity résumé
+              </a>
+              <Link className="font-semibold hover:underline" href="/contact">
+                Discuss a project ↗
+              </Link>
+            </div>
+          </section>
+          <section
+            id="faq"
+            className="grid items-start gap-8 py-16 md:grid-cols-[1fr_2fr]"
+          >
+            <div>
+              <h2 className="text-3xl font-black tracking-tighter">
+                COMMON QUESTIONS
+              </h2>
+              <input
+                type="search"
+                aria-label="Search questions"
+                placeholder="Search questions"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                className="mt-5 w-full rounded-lg border border-gray-300 p-3"
+              />
+            </div>
+            <div>
+              {results.map((q) => (
+                <details className="border-b border-gray-200 py-4" key={q.name}>
+                  <summary className="cursor-pointer">{q.name}</summary>
+                  <p className="mt-3 leading-relaxed text-gray-600">
+                    {q.acceptedAnswer.text}
+                  </p>
+                </details>
+              ))}
+              {!results.length && (
+                <p>No matches. Try “cloud” or “internship”.</p>
+              )}
+            </div>
+          </section>
+        </main>
+        <Footer />
+      </div>
+    </div>
+  );
+}

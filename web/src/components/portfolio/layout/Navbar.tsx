@@ -16,7 +16,7 @@ export function Navbar() {
                     <a href="/" className="w-8 h-8 bg-black text-white flex items-center justify-center font-bold font-mono rounded-sm select-none hover:bg-zinc-800 transition-colors">
                         RN
                     </a>
-                    <div className="hidden md:block text-right">
+                    <div className="hidden xl:block text-right">
                         <div className="text-xs font-mono text-secondary leading-tight mb-1">STATUS</div>
                         <div className="text-sm font-bold tracking-widest text-green-600 flex items-center justify-end gap-3">
                             <span className="relative flex h-3 w-3">
@@ -29,7 +29,7 @@ export function Navbar() {
                 </div>
 
                 {/* Desktop Links */}
-                <div className="hidden md:flex items-center gap-6">
+                <div className="hidden xl:flex items-center gap-6">
                     <a href="/freelance" className="text-sm font-bold hover:text-accent transition-colors tracking-wide">
                         SERVICES
                     </a>
@@ -54,7 +54,7 @@ export function Navbar() {
 
                 {/* Mobile Menu Button */}
                 <button
-                    className="md:hidden p-2 hover:bg-gray-100 rounded"
+                    className="xl:hidden p-2 hover:bg-gray-100 rounded"
                     aria-label="Toggle navigation"
                     aria-expanded={isMenuOpen}
                     onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -70,7 +70,7 @@ export function Navbar() {
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        className="md:hidden border-b border-border bg-white overflow-hidden"
+                        className="xl:hidden border-b border-border bg-white overflow-hidden"
                     >
                         <div className="px-6 py-4 flex flex-col gap-3">
                             <a href="/freelance" className="text-sm font-bold py-2 border-b border-gray-100">

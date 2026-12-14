@@ -111,7 +111,7 @@ const baseNodes = {
         "name": "What projects has Rounak Neema built?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Projects include Revealr, an adaptive Go network scanner and vulnerability mapping tool; OSA, an offline security auditor; MetroMind, an AI document intelligence platform; PipelineForge, a DevSecOps CI/CD automation platform; SortMail, an AI email operating layer; Klarity, an AI repository intelligence platform; AXIOM OS, a local-first personal AI operating system; and Dizzy, a voice-to-Figma AI interface builder."
+          "text": "Projects include Revealr, an adaptive Go network scanner and vulnerability mapping tool; OSA, an offline security auditor; MetroMind, an AI document intelligence platform; PipelineForge, a DevSecOps CI/CD automation platform; SortMail, an AI email operating layer; DevContext.AI, a repository walkthrough tool; AXIOM OS, a local-first personal AI operating system; and Dizzy, a voice-to-Figma AI interface builder."
         }
       },
       {
@@ -593,6 +593,8 @@ const baseNodes = {
     }
   ]
 };
+
+export const homeQuestions = baseNodes.faq.mainEntity;
 
 export default function JsonLd({ type = 'home' }: { type?: PageType }) {
     const graph: any[] = [baseNodes.website, baseNodes.person];
