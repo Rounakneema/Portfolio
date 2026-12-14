@@ -1,6 +1,5 @@
+import { ProjectReferenceHeader } from '@/components/ProjectReferenceHeader';
 import React from 'react';
-import Link from 'next/link';
-import { ArrowLeft, BookOpen, Terminal, Code2, Server } from 'lucide-react';
 import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/shared/ScrollReveal';
 import { ProjectJsonLd } from '@/components/ProjectJsonLd';
 
@@ -14,61 +13,17 @@ export const metadata = {
 
 export default function DevContextDocsPage() {
   return (
-    <main className="min-h-screen bg-[#f7f5ee] text-[#18181b] font-sans selection:bg-[#1d4ed8] selection:text-white pb-32">
+    <main className="project-reference-surface min-h-screen bg-[#f7f5ee] text-[#18181b] font-sans selection:bg-[#1d4ed8] selection:text-white pb-32">
       <ProjectJsonLd slug="devcontext" pageType="Docs" />
 
       {/* Sticky Top Navigation */}
-      <nav className="border-b border-[#e5ded2] bg-[#f7f5ee]/95 backdrop-blur-md sticky top-0 z-40">
-        <div className="max-w-6xl mx-auto flex h-14 items-center justify-between px-6 md:px-10">
-          <div className="flex items-center gap-3">
-            <Link
-              href="/devcontext"
-              className="text-[#52525b] hover:text-[#1d4ed8] font-medium text-xs flex items-center gap-1.5 transition-colors"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Return to DevContext</span>
-            </Link>
-            <span className="text-[#d4cebf]">/</span>
-            <span className="text-[#1d4ed8] font-mono font-bold tracking-widest uppercase text-[11px]">
-              Docs &amp; Schemas
-            </span>
-          </div>
 
-          <div className="flex items-center gap-4 text-xs font-mono">
-            <Link
-              href="/devcontext/architecture"
-              className="text-[#52525b] hover:text-[#1d4ed8] transition-colors hidden sm:block"
-            >
-              Architecture &rarr;
-            </Link>
-            <Link
-              href="/devcontext/decisions"
-              className="text-[#52525b] hover:text-[#1d4ed8] transition-colors hidden sm:block"
-            >
-              Decisions &rarr;
-            </Link>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#dce6fa] border border-[#bfdbfe] text-[#1d4ed8] text-[10px] font-semibold">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#1d4ed8]" />
-              API Specs
-            </span>
-          </div>
-        </div>
-      </nav>
-
-      <div className="max-w-6xl mx-auto px-6 md:px-10 pt-12 md:pt-16 space-y-12">
+      <div className="max-w-6xl mx-auto px-6 md:px-10 pt-10 space-y-12">
         
         {/* Header */}
-        <div>
-          <div className="inline-block px-3 py-1 rounded-sm bg-[#dce6fa] border border-[#bfdbfe] text-[#1d4ed8] font-mono text-[10px] font-bold uppercase tracking-wider mb-3">
-            ENGINEERING SCHEMAS &amp; INTERFACES
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#18181b] tracking-tight font-sans">
-            API &amp; WebSocket Specifications
-          </h1>
-          <p className="mt-4 text-base sm:text-lg text-[#52525b] leading-relaxed max-w-3xl">
-            Internal contract references, event payload schemas, and AWS SAM deployment blueprints for the DevContext intelligence engine.
-          </p>
-        </div>
+        <ProjectReferenceHeader slug="devcontext" section="docs" title={"API & WebSocket Specifications"}>
+          Internal contract references, event payload schemas, and AWS SAM deployment blueprints for the DevContext intelligence engine.
+        </ProjectReferenceHeader>
 
         {/* Content Layout with Sidebar */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">

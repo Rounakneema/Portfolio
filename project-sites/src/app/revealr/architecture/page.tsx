@@ -1,5 +1,6 @@
+import { ProjectReferenceHeader } from '@/components/ProjectReferenceHeader';
 import Link from 'next/link';
-import { ArrowRight, Braces, Database, Layers3, Network, PlugZap, Radar, ScanSearch, Terminal, Workflow } from 'lucide-react';
+import { ArrowRight, Braces, Database, Network, PlugZap, Radar, ScanSearch, Terminal, Workflow } from 'lucide-react';
 import type { Metadata } from 'next';
 import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/shared/ScrollReveal';
 import { ProjectJsonLd } from '@/components/ProjectJsonLd';
@@ -19,7 +20,7 @@ const layers = [
 
 export default function RevealrArchitecture() {
   return (
-    <div className="relative isolate overflow-hidden bg-[#080b0a] text-zinc-400">
+    <main className="project-reference-surface relative isolate overflow-hidden bg-[#080b0a] text-zinc-400">
         <ProjectJsonLd slug="revealr" pageType="Architecture" />
       <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[700px] overflow-hidden">
         <div className="absolute left-1/2 top-[-370px] h-[760px] w-[760px] -translate-x-1/2 rounded-full border border-lime-300/10 bg-lime-400/[0.035] shadow-[0_0_160px_40px_rgba(132,204,22,0.07)]" />
@@ -28,11 +29,9 @@ export default function RevealrArchitecture() {
 
       <ScrollReveal direction="up" delay={0.1}>
         <section className="mx-auto max-w-7xl px-6 pb-24 pt-16 md:px-10 md:pb-32 md:pt-24">
-          <div className="max-w-3xl">
-            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-lime-300">System architecture</p>
-            <h1 className="mt-5 text-balance text-2xl font-black leading-[0.93] tracking-tight text-white sm:text-2xl">Fast discovery, built on a durable signal path.</h1>
-            <p className="mt-7 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">Revealr separates probing, state, enrichment, and output so an authorized scan stays fast while its findings remain useful after the terminal closes.</p>
-          </div>
+          <ProjectReferenceHeader slug="revealr" section="architecture" title={"Fast discovery, built on a durable signal path."}>
+            Revealr separates probing, state, enrichment, and output so an authorized scan stays fast while its findings remain useful after the terminal closes.
+          </ProjectReferenceHeader>
 
           <div className="relative mt-14 overflow-hidden rounded-2xl border border-white/[0.09] bg-[#0b100d]/90 p-5 shadow-2xl shadow-black/30 sm:p-8 md:mt-20 md:p-10">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_45%_0%,rgba(190,242,100,0.08),transparent_42%)]" />
@@ -184,6 +183,6 @@ export default function RevealrArchitecture() {
           </div>
         </section>
       </ScrollReveal>
-    </div>
+    </main>
   );
 }

@@ -1,3 +1,4 @@
+import { ProjectReferenceHeader } from '@/components/ProjectReferenceHeader';
 import Link from 'next/link';
 import { Activity, ArrowRight, Gauge, MonitorCog, Network, ShieldCheck } from 'lucide-react';
 import type { Metadata } from 'next';
@@ -19,7 +20,7 @@ const benchmarkData = [
 
 export default function RevealrBenchmarks() {
   return (
-    <div className="relative isolate overflow-hidden bg-[#080b0a] text-zinc-400">
+    <main className="project-reference-surface relative isolate overflow-hidden bg-[#080b0a] text-zinc-400">
         <ProjectJsonLd slug="revealr" pageType="Benchmarks" />
       <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[700px] overflow-hidden">
         <div className="absolute left-[53%] top-[-330px] h-[720px] w-[720px] rounded-full border border-lime-300/10 bg-lime-400/[0.035] shadow-[0_0_170px_45px_rgba(132,204,22,0.08)]" />
@@ -28,11 +29,9 @@ export default function RevealrBenchmarks() {
 
       <ScrollReveal direction="up" delay={0.1}>
         <section className="mx-auto max-w-7xl px-6 pb-24 pt-16 md:px-10 md:pb-32 md:pt-24">
-          <div className="max-w-3xl">
-            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-lime-300">Performance profile</p>
-            <h1 className="mt-5 text-balance text-2xl font-black leading-[0.93] tracking-tight text-white sm:text-2xl">Tune the signal, not just the speed.</h1>
-            <p className="mt-7 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">Revealr exposes rate and profile controls so authorized assessments can match the constraints of the environment, operating quietly, deliberately, and without losing context.</p>
-          </div>
+          <ProjectReferenceHeader slug="revealr" section="benchmarks" title={"Tune the signal, not just the speed."}>
+            The performance notes document the test setup and results for Revealr.
+          </ProjectReferenceHeader>
 
           <StaggerContainer>
             <div className="mt-14 grid gap-4 lg:grid-cols-[1.3fr_0.7fr] md:mt-20">
@@ -136,6 +135,6 @@ export default function RevealrBenchmarks() {
           </div>
         </section>
       </ScrollReveal>
-    </div>
+    </main>
   );
 }

@@ -1,3 +1,4 @@
+import { ProjectReferenceHeader } from '@/components/ProjectReferenceHeader';
 import { Metadata } from 'next';
 import MermaidDiagram from '@/components/Mermaid';
 import { FadeIn } from '@/components/shared/FadeIn';
@@ -13,22 +14,13 @@ export const metadata: Metadata = {
 
 export default function ArchitecturePage() {
   return (
-    <main className="min-h-screen bg-[#faf9f6] text-neutral-900 font-sans selection:bg-blue-600 selection:text-white pb-32">
+    <main className="project-reference-surface min-h-screen bg-[#faf9f6] text-neutral-900 font-sans selection:bg-blue-600 selection:text-white pb-32">
       <ProjectJsonLd slug="sortmail" pageType="Architecture" />
 
-      <div className="max-w-[1400px] mx-auto px-6 md:px-12 pt-16 lg:pt-20">
-        <FadeIn>
-          <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-neutral-500 mb-6 font-mono block">
-            SYSTEM DESIGN
-          </span>
-          <h1 className="text-4xl sm:text-5xl lg:text-[64px] font-bold tracking-tight text-neutral-900 leading-[1.05] mb-8">
-            Topology &amp;<br />
-            Data Flow.
-          </h1>
-          <p className="text-neutral-600 text-base sm:text-lg max-w-2xl leading-relaxed mb-16">
-            SortMail separates data ingestion from AI inference. By serving directly from local storage and pushing events over Server-Sent Events, the interface maintains sub-50ms reads regardless of upstream mail provider load.
-          </p>
-        </FadeIn>
+      <div className="max-w-[1400px] mx-auto px-6 md:px-12 pt-10">
+        <ProjectReferenceHeader slug="sortmail" section="architecture" title={"Topology & Data Flow."}>
+          How SortMail synchronizes messages, handles background processing, and updates the inbox after analysis.
+        </ProjectReferenceHeader>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-12 mt-12">
           {/* Diagram Container */}

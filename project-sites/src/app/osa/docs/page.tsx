@@ -1,5 +1,5 @@
+import { ProjectReferenceHeader } from '@/components/ProjectReferenceHeader';
 import { Metadata } from 'next';
-import Link from 'next/link';
 import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/shared/ScrollReveal';
 import { ProjectJsonLd } from '@/components/ProjectJsonLd';
 
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function OSADocsPage() {
     return (
-        <main className="min-h-screen bg-[#0a0a0a] text-[#e0e0e0] font-mono selection:bg-[#fff] selection:text-[#000] overflow-x-hidden pb-32">
+        <main className="project-reference-surface min-h-screen bg-[#0a0a0a] text-[#e0e0e0] font-mono selection:bg-[#fff] selection:text-[#000] overflow-x-hidden pb-32">
         <ProjectJsonLd slug="osa" pageType="Docs" />
             <style dangerouslySetInnerHTML={{ __html: `
                 .crt-flicker { animation: flicker 0.15s infinite; }
@@ -75,18 +75,9 @@ export default function OSADocsPage() {
                 .comment { color: #666; }
             `}} />
 
-            <ScrollReveal direction="up" delay={0.1}>
-                <header className="px-6 py-12 border-b-4 border-[#333] grid-bg">
-                    <div className="max-w-7xl mx-auto">
-                        <h1 className="text-2xl font-black uppercase tracking-tighter text-glitch text-[#fff] mb-6" data-text="ENGINEERING_DOCS">
-                            ENGINEERING_DOCS
-                        </h1>
-                        <p className="text-xl text-gray-500 max-w-2xl leading-relaxed">
-                            Raw technical specifications, Kubernetes manifests, and operational playbooks for the Offline Security Auditor (OSA).
-                        </p>
-                    </div>
-                </header>
-            </ScrollReveal>
+            <ProjectReferenceHeader slug="osa" section="docs" title={"Engineering documentation"} wide>
+              Raw technical specifications, Kubernetes manifests, and operational playbooks for the Offline Security Auditor (OSA).
+            </ProjectReferenceHeader>
 
             <ScrollReveal direction="up" delay={0.1}>
                 <div className="max-w-7xl mx-auto px-6 py-16 space-y-24">

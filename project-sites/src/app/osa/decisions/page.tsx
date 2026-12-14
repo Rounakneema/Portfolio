@@ -1,5 +1,5 @@
+import { ProjectReferenceHeader } from '@/components/ProjectReferenceHeader';
 import { Metadata } from 'next';
-import Link from 'next/link';
 import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/shared/ScrollReveal';
 import { ProjectJsonLd } from '@/components/ProjectJsonLd';
 
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function OSADecisionsPage() {
     return (
-        <main className="min-h-screen bg-[#0a0a0a] text-[#e0e0e0] font-mono selection:bg-[#fff] selection:text-[#000] overflow-x-hidden pb-32">
+        <main className="project-reference-surface min-h-screen bg-[#0a0a0a] text-[#e0e0e0] font-mono selection:bg-[#fff] selection:text-[#000] overflow-x-hidden pb-32">
         <ProjectJsonLd slug="osa" pageType="Decisions" />
             <style dangerouslySetInnerHTML={{ __html: `
                 .brutalist-border { border: 2px solid #333; }
@@ -41,18 +41,9 @@ export default function OSADecisionsPage() {
                 }
             `}} />
 
-            <ScrollReveal direction="up" delay={0.1}>
-                <header className="px-6 py-12 md:py-16 border-b-4 border-[#333] grid-bg">
-                    <div className="max-w-7xl mx-auto">
-                        <h1 className="text-2xl font-black uppercase tracking-tighter mb-4 text-[#fff]">
-                            Engineering Decisions
-                        </h1>
-                        <p className="text-xl md:text-2xl text-gray-400 max-w-3xl leading-relaxed">
-                            Strict constraints breed creative architectures. Here are the core trade-offs and offline-first design choices that shape the system.
-                        </p>
-                    </div>
-                </header>
-            </ScrollReveal>
+            <ProjectReferenceHeader slug="osa" section="decisions" title={"Engineering Decisions"} wide>
+              Strict constraints breed creative architectures. Here are the core trade-offs and offline-first design choices that shape the system.
+            </ProjectReferenceHeader>
 
             <div className="max-w-7xl mx-auto px-6 py-16 space-y-24">
                 

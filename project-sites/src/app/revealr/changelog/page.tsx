@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { ProjectReferenceHeader } from '@/components/ProjectReferenceHeader';
 import { ArrowUpRight } from 'lucide-react';
 import type { Metadata } from 'next';
 import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/shared/ScrollReveal';
@@ -35,20 +35,17 @@ const typeColors: Record<string, string> = {
 
 export default function RevealrChangelog() {
     return (
-        <div className="relative isolate min-h-screen overflow-hidden bg-[#080b0a] text-zinc-400 font-sans">
+        <main className="project-reference-surface relative isolate min-h-screen overflow-hidden bg-[#080b0a] text-zinc-400 font-sans">
         <ProjectJsonLd slug="revealr" pageType="Changelog" />
             <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[760px] overflow-hidden">
                 <div className="absolute left-[20%] top-[-10%] h-[300px] w-[600px] rounded-full bg-amber-500/5 blur-[120px]" />
                 <div className="absolute left-1/2 top-0 h-[800px] w-full -translate-x-1/2 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PGRlZnM+PHBhdHRlcm4gaWQ9ImEiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcGF0dGVyb1VuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTTAgNDBoNDBWMEgwem0zOSAxdjM4SDFWMWhMOHoiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgyNTUsIDI1NSwgMjU1LCAwLjAyKSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNhKSIvPjwvc3ZnPg==')] [mask-image:linear-gradient(to_bottom,white,transparent)]" />
             </div>
 
-            <div className="max-w-4xl mx-auto px-6 py-20 md:px-10">
-                <ScrollReveal direction="up" delay={0.1}>
-                    <div className="mb-16">
-                        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-400 mb-4 leading-relaxed">// Version History</p>
-                        <h1 className="text-2xl font-black tracking-tight text-white mb-6">Changelog</h1>
-                    </div>
-                </ScrollReveal>
+            <div className="max-w-4xl mx-auto px-6 pt-10 pb-20 md:px-10">
+                <ProjectReferenceHeader slug="revealr" section="changelog" title={"Changelog"}>
+                  Version history and published changes to Revealr.
+                </ProjectReferenceHeader>
 
                 <ScrollReveal direction="up" delay={0.2}>
                     <div className="relative border-l border-white/[0.07] ml-4 md:ml-6 pl-8 md:pl-12 space-y-16">
@@ -97,6 +94,6 @@ export default function RevealrChangelog() {
                     </div>
                 </ScrollReveal>
             </div>
-        </div>
+        </main>
     );
 }
