@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { Post } from '@/lib/posts';
-import { format } from 'date-fns';
 
 interface RelatedPostsProps {
     currentSlug: string;
@@ -33,28 +32,19 @@ export function RelatedPosts({ currentSlug, currentTags = [], posts }: RelatedPo
     if (relatedPosts.length === 0) return null;
 
     return (
-        <div className="mt-24 pt-12 border-t border-white/10">
-            <h3 className="text-2xl font-mono font-bold text-white mb-8 flex items-center gap-3">
-                <span className="text-cyan-500">//</span> RELATED_INTELLIGENCE
-            </h3>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <section aria-labelledby="related-title">
+            <h2 id="related-title" className="text-2xl font-bold tracking-tight mb-4">Read next</h2>
+            <ul className="journal-grid">
                 {relatedPosts.map(post => (
-                    <Link href={`/posts/${post.slug}`} key={post.slug} className="group block">
-                        <div className="glass-panel p-6 rounded-xl h-full hover:bg-white/5 transition-colors border border-white/5 hover:border-cyan/30">
-                            <div className="text-xs font-mono text-cyan-500 mb-3">
-                                {post.tags?.[0] || 'Unclassified'}
-                            </div>
-                            <h4 className="text-lg font-bold text-white mb-2 group-hover:text-cyan transition-colors line-clamp-2">
-                                {post.title}
-                            </h4>
-                            <div className="text-xs font-mono text-gray-500">
-                                {format(new Date(post.date), 'MMM d, yyyy')}
-                            </div>
-                        </div>
-                    </Link>
+                    <li key={post.slug}>
+                        <Link href={`/posts/${post.slug}`} className="journal-card" data-blog-action="related_article_click">
+                            <p className="journal-label">{post.readingTime}</p>
+                            <h3>{post.title}</h3>
+                            <p>{post.excerpt}</p>
+                        </Link>
+                    </li>
                 ))}
-            </div>
-        </div>
+            </ul>
+        </section>
     );
 }

@@ -1,13 +1,21 @@
 'use client';
 
+import { useState } from 'react';
+
 interface ShareButtonsProps {
     title: string;
     url: string;
 }
 
 export function ShareButtons({ title, url }: ShareButtonsProps) {
-    const copyToClipboard = () => {
-        navigator.clipboard.writeText(url);
+    const [message, setMessage] = useState('');
+    const copyToClipboard = async () => {
+        try {
+            await navigator.clipboard.writeText(url);
+            setMessage('Link copied.');
+        } catch {
+            setMessage('Copy the link from your browser’s address bar.');
+        }
     };
 
     return (
@@ -16,7 +24,7 @@ export function ShareButtons({ title, url }: ShareButtonsProps) {
                 SHARE
             </h3>
 
-            <div className="flex gap-3">
+            <div className="flex flex-wrap justify-center gap-3">
                 <a
                     href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}`}
                     target="_blank"
@@ -40,6 +48,7 @@ export function ShareButtons({ title, url }: ShareButtonsProps) {
                     COPY LINK
                 </button>
             </div>
+            <p role="status" className="text-sm text-slate-700">{message}</p>
         </div>
     );
 }

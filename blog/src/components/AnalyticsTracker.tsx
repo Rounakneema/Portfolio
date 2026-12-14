@@ -102,6 +102,11 @@ export function AnalyticsTracker() {
       if (clickable.closest('form')) return;
       if (url?.protocol === 'https:' || url?.protocol === 'http:') {
         const firstParty = host === 'rounakneema.in' || host.endsWith('.rounakneema.in');
+        const journey = clickable.getAttribute('data-blog-action');
+        if (firstParty && (journey === 'featured_article_click' || journey === 'related_article_click' || journey === 'blog_projects_click')) {
+          sendEvent(journey, params);
+          return;
+        }
         const eventName = firstParty && /\/resume(?:-[a-z-]+)?\.pdf$/i.test(url.pathname) ? 'resume_download'
           : host === 'github.com' ? (/^\/pg-sharding\/spqr\/pull\/1992\/?$/.test(url.pathname) ? 'open_source_pr_click' : 'github_click')
           : ['linkedin.com', 'www.linkedin.com'].includes(host) ? 'linkedin_click'

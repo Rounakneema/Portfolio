@@ -1,53 +1,47 @@
-﻿import { getAllPosts } from '@/lib/posts';
+import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowDown, ArrowRight } from 'lucide-react';
+import { getAllPosts } from '@/lib/posts';
 import { PostList } from '@/components/PostList';
-import { ScrambleText } from '@/components/ScrambleText';
 import JsonLd from '@/components/JsonLd';
 
 export const metadata = {
-  alternates: { canonical: 'https://rounakneema.in/blog' }
+  alternates: { canonical: 'https://rounakneema.in/blog' },
 };
 
 export default function Home() {
   const posts = getAllPosts();
-
-  // Extract unique tags from all posts
-  const allTags = Array.from(new Set(posts.flatMap(post => post.tags || [])));
+  const featured = posts.find(post => post.slug === 'distroless-docker-go-apps') ?? posts[0];
+  const summaries = posts.map(({ slug, title, excerpt, tags, readingTime }) => ({ slug, title, excerpt, tags, readingTime }));
 
   return (
-    <>
+    <main id="blog-main" tabIndex={-1} className="journal-shell pb-20">
       <JsonLd type="blog" />
-    <div className="max-w-6xl mx-auto px-6 py-24 relative">
-      <a href="/" className="fixed top-6 left-6 z-50 flex items-center gap-2 px-4 py-2 rounded-full glass-panel hover:bg-white/50 transition-all group border border-gray-200 text-xs font-bold font-mono text-gray-500 hover:text-black">
-        â† HUB
-      </a>
-
-      <header className="mb-24 text-center">
-        <div className="inline-flex items-center gap-3 px-6 py-2 rounded-full mb-8 bg-gray-100 border border-gray-200">
-          <span className="relative flex h-2 w-2">
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
-          </span>
-          <span className="font-mono text-xs tracking-[0.1em] text-gray-500 uppercase">Engineering & Research</span>
-        </div>
-
-        <ScrambleText
-          text="ARCHIVE"
-          className="text-6xl md:text-8xl font-black tracking-tighter text-black mb-6"
-        />
-        <p className="text-gray-500 font-medium text-lg max-w-xl mx-auto leading-relaxed">
-          Detailed breakdowns of systems I've built, security research, and engineering challenges.
-        </p>
+      <header className="journal-intro">
+        <h1>Engineering notes</h1>
+        <p>Practical write-ups on shipping Go services, running cloud infrastructure, and building software tools.</p>
       </header>
-
-
-
-      <div className="relative">
-        <div className="absolute -left-4 top-0 bottom-0 w-px bg-gradient-to-b from-cyan-500/20 via-transparent to-transparent hidden xl:block"></div>
-        <PostList initialPosts={posts} allTags={allTags} />
-      </div>
-    </div>
-    </>
+      {featured && (
+        <section className="journal-feature" aria-labelledby="featured-title">
+          <div className="journal-feature-copy">
+            <p className="journal-label">Start here <span aria-hidden="true">·</span> {featured.readingTime}</p>
+            <h2 id="featured-title">{featured.title}</h2>
+            <p>{featured.excerpt}</p>
+            <div className="journal-actions">
+              <Link className="journal-button" data-blog-action="featured_article_click" href={`/posts/${featured.slug}`}>Read the guide <ArrowRight size={17} aria-hidden="true" /></Link>
+              <a className="journal-link" href="#articles">Browse articles <ArrowDown size={16} aria-hidden="true" /></a>
+            </div>
+          </div>
+          {featured.cover && (
+            <Image className="journal-cover" src={featured.cover.path} alt={featured.cover.alt}
+              width={featured.cover.width} height={featured.cover.height} priority />
+          )}
+        </section>
+      )}
+      <section id="articles" className="mt-14" aria-labelledby="articles-title">
+        <h2 id="articles-title" className="text-3xl font-bold tracking-tight">Browse articles</h2>
+        <PostList posts={summaries} />
+      </section>
+    </main>
   );
 }
-
-
-

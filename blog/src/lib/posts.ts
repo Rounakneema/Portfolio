@@ -1,3 +1,4 @@
+import type { Root, ElementContent } from 'hast';
 import { authorName, authorProfile, personId } from '../../../shared/seo-identity';
 import fs from 'fs';
 import path from 'path';
@@ -87,16 +88,32 @@ export function getPostBySlug(slug: string): Post | null {
 }
 
 export async function markdownToHtml(markdown: string) {
+    const headings: { id: string; title: string }[] = [];
     const result = await unified()
         .use(remarkParse)
         .use(remarkRehype, { allowDangerousHtml: true })
         .use(rehypeSlug)
+        .use(function collectHeadings() {
+            return (tree: Root) => {
+                for (const node of tree.children) {
+                    if (node.type !== 'element' || node.tagName !== 'h2') continue;
+                    const id = node.properties.id;
+                    if (typeof id !== 'string') continue;
+                    const title = node.children.map(function textOf(child: ElementContent): string {
+                        if ('value' in child && child.type === 'text') return child.value;
+                        if ('children' in child) return child.children.map(textOf).join('');
+                        return '';
+                    }).join('').trim();
+                    if (title) headings.push({ id, title });
+                }
+            };
+        })
         .use(rehypeAutolinkHeadings, { behavior: 'wrap' })
         .use(rehypeHighlight)
         .use(rehypeStringify, { allowDangerousHtml: true })
         .process(markdown);
 
-    return result.toString();
+    return { html: result.toString(), headings };
 }
 
 export function getAllTags(): string[] {
