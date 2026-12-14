@@ -709,16 +709,8 @@ export default function DizzyPage() {
           </div>
 
           {/* Searchable product FAQ */}
-          <div id="faq" className="scroll-mt-24">
-          <SearchableFaq
-            items={projectFaqs.dizzy}
-            theme="light"
-            accentColor="text-blue-600"
-            title="Dizzy FAQ: voice and text edits, Figma, and early access"
-            eyebrow="EARLY ACCESS &amp; PRODUCT QUESTIONS"
-            projectName="Dizzy"
-            keepAnswersMounted
-          />
+          <div className="scroll-mt-24">
+          <SearchableFaq items={projectFaqs.dizzy} projectName="Dizzy" />
           </div>
 
 

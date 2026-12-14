@@ -570,14 +570,7 @@ export default function SortMailPage() {
           </div>
 
           {/* Searchable FAQ Component for SEO */}
-          <SearchableFaq
-            items={projectFaqs.sortmail}
-            theme="light"
-            accentColor="#d97706"
-            title="Frequently Asked Questions"
-            eyebrow="AI EMAIL INTELLIGENCE KNOWLEDGE BASE"
-            projectName="SortMail"
-          />
+          <SearchableFaq items={projectFaqs.sortmail} projectName="SortMail" />
 
           {/* Direct Email Intake Section */}
           <div className="mt-16">

@@ -752,16 +752,9 @@ export default function AxiomPage() {
                 {/* ========================================================= */}
                 {/* SECTION 11: SEARCHABLE SEO FAQ                            */}
                 {/* ========================================================= */}
-                <section className="max-w-4xl mx-auto px-6 md:px-12 py-16 sm:py-24" id="faq">
+                <section className="max-w-4xl mx-auto px-6 md:px-12 py-16 sm:py-24">
                     <ScrollReveal direction="up" delay={0.1}>
-                        <SearchableFaq
-                            items={projectFaqs.axiomos}
-                            theme="light"
-                            accentColor="#2d5a3f"
-                            title="Frequently Asked Questions"
-                            eyebrow="SYSTEM KNOWLEDGE BASE &amp; FAQ"
-                            projectName="AXIOM OS"
-                        />
+                        <SearchableFaq items={projectFaqs.axiomos} projectName="AXIOM OS" />
                     </ScrollReveal>
 
                     {/* Email Intake for Project Inquiries */}

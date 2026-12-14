@@ -629,16 +629,9 @@ export default function MetroMindHome() {
         {/* ========================================================= */}
         {/* SECTION 09: SEARCHABLE SEO FAQS                           */}
         {/* ========================================================= */}
-        <section id="faq" className="py-20 lg:py-24 border-b border-slate-200/80 bg-[#fcfbf9]">
+        <section className="py-20 lg:py-24 border-b border-slate-200/80 bg-[#fcfbf9]">
           <div className="max-w-5xl mx-auto px-6 md:px-10 text-left">
-            <SearchableFaq
-              items={projectFaqs.metromind}
-              theme="light"
-              accentColor="#0d9488"
-              title="Frequently Asked Questions"
-              eyebrow="TRANSIT INTELLIGENCE KNOWLEDGE BASE"
-              projectName="MetroMind"
-            />
+            <SearchableFaq items={projectFaqs.metromind} projectName="MetroMind" />
 
             {/* Email Intake & Custom Tooling Inquiry */}
             <div className="mt-16">
