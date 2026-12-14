@@ -2,7 +2,6 @@ import { FlagshipCaseStudy } from '@/components/FlagshipCaseStudy';
 import { pageMetadata } from '@/lib/seo';
 import { notFound } from 'next/navigation';
 import styles from '../projects.module.css';
-import { Footer } from '@/components/portfolio/layout/Footer';
 import { ProjectDetailClient } from '@/components/ProjectDetailClient';
 import { projects, getProjectBySlug } from '@/lib/projects';
 
@@ -39,9 +38,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 </section>
             </div>
 
-            <div className="px-6 md:px-12 max-w-[1400px] mx-auto mt-12">
-                <Footer />
-            </div>
         </main>
     );
 }

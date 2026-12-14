@@ -1,7 +1,6 @@
 import { pageMetadata } from '@/lib/seo';
 import Link from 'next/link';
 import { ArrowRight, Code2, Cpu, Server, Shield } from 'lucide-react';
-import { Footer } from '@/components/portfolio/layout/Footer';
 import JsonLd from '@/components/JsonLd';
 
 export const metadata = pageMetadata("/freelance", "Freelance Web, App, AI & Cloud Development | Rounak Neema", "Need a business website, an app prototype, an AI workflow or help deploying software? Discuss a freelance project with Rounak Neema.");
@@ -93,9 +92,6 @@ export default function FreelancePage() {
                     </p>
                     <Link className="font-bold underline" href="/contact?service=other#freelance">Tell me about your project</Link>
                 </section>
-            </div>
-            <div className="px-6 md:px-12 max-w-[1400px] mx-auto">
-                <Footer />
             </div>
         </main>
     );

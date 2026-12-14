@@ -14,6 +14,11 @@
     "outputDirectory": "api/static",
     "redirects": [
         {
+            "source": "/hiring",
+            "destination": "/hire",
+            "permanent": true
+        },
+        {
             "source": "/blog/blog",
             "destination": "/blog",
             "permanent": true

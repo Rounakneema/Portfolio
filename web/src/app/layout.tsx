@@ -7,6 +7,9 @@ import { TitleHandler } from '@/components/TitleHandler';
 import { AnalyticsTracker } from '@/components/AnalyticsTracker';
 import './globals.css';
 import '../../../shared/site-header.css';
+import '../../../shared/site-footer.css';
+import '../../../shared/career-review.css';
+import { SiteFooter } from '../../../shared/SiteFooter';
 import { SiteHeader } from '../../../shared/SiteHeader';
 
 export const metadata: Metadata = {
@@ -36,6 +39,7 @@ export default function RootLayout({
           {children}
         </div>
 
+        <SiteFooter />
         <SpeedInsights />
         <Analytics />
         <AnalyticsTracker />

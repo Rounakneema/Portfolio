@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ProjectEvidence, SkillsEvidence } from "../../../shared/CareerEvidence";
 import {
   ArrowDown,
   ArrowRight,
@@ -16,7 +17,6 @@ import {
   PipelineWalkthrough,
   ProjectArchive,
 } from "@/components/portfolio/guide/Explore";
-import { skills } from "@/components/portfolio/guide/data";
 import styles from "@/components/portfolio/guide/guide.module.css";
 
 export const metadata = {
@@ -78,6 +78,7 @@ export default function PortfolioPage() {
                 Read my writing <ArrowUpRight size={17} aria-hidden="true" />
               </a>
               <a href="#hiring" className={styles.secondary}>Hiring and placement</a>
+              <a href="#skills" className={styles.secondary}>Technical skills</a>
             </div>
           </div>
           <aside className={styles.profile} aria-label="Hiring information">
@@ -196,7 +197,15 @@ export default function PortfolioPage() {
                 <ArrowUpRight size={17} aria-hidden="true" />
               </a>
             </div>
-            <ProjectArchive />
+            <section className="rn-review-section" aria-labelledby="review-projects-title">
+            <h2 id="review-projects-title">What I built and what you can review</h2>
+            <ProjectEvidence />
+          </section>
+          <div className={styles.sectionHeading}>
+            <h3>Browse all projects</h3>
+            <a href="/projects" className={styles.textLink}>Project index <ArrowUpRight size={16} aria-hidden="true" /></a>
+          </div>
+          <ProjectArchive />
           </div>
         </section>
 
@@ -207,18 +216,8 @@ export default function PortfolioPage() {
         >
           <p className={styles.kicker}>Skills</p>
           <h2 id="skills-title">Skills with receipts.</h2>
-          <div className={styles.skillGrid}>
-            {skills.map((skill) => (
-              <article key={skill.title}>
-                <h3>{skill.title}</h3>
-                <p className={styles.skillTech}>{skill.tech}</p>
-                <p>{skill.text}</p>
-                <a href={skill.href} className={styles.textLink}>
-                  {skill.proof} <ArrowUpRight size={16} aria-hidden="true" />
-                </a>
-              </article>
-            ))}
-          </div>
+          <p className="mb-5 max-w-prose text-slate-600">What I work with and where you can see those skills in practice.</p>
+          <SkillsEvidence />
         </section>
 
         <section
@@ -312,16 +311,6 @@ export default function PortfolioPage() {
           </div>
         </section>
       </main>
-      <footer className={`${styles.shell} ${styles.footer}`}>
-        <span>Rounak Neema</span>
-        <nav aria-label="More from Rounak">
-          <a href="https://github.com/rounakneema">GitHub</a>
-          <a href="https://www.linkedin.com/in/Rnks23">LinkedIn</a>
-          <a href="/blog">Writing</a>
-          <a href="/blog/feed.xml">RSS</a>
-          <a href="#main">Back to top ↑</a>
-        </nav>
-      </footer>
     </div>
   );
 }

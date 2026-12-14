@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, GitMerge } from 'lucide-react';
-import { Footer } from '@/components/portfolio/layout/Footer';
 import spqr from './verified-pr.json';
 
 const title = 'Open-Source Contributions | Rounak Neema';
@@ -72,7 +71,6 @@ export default function OpenSourcePage() {
                     <Link className="font-bold underline underline-offset-4" href="/hire">Internship availability &amp; résumés</Link>
                 </div>
             </div>
-            <div className="px-6 md:px-12 max-w-[1400px] mx-auto"><Footer /></div>
         </main>
     );
 }

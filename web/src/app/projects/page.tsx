@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { pageMetadata } from '@/lib/seo';
-import { Footer } from '@/components/portfolio/layout/Footer';
 import { projects } from '@/lib/projects';
 import { projectStatus } from '@/lib/project-editorial';
 import JsonLd from '@/components/JsonLd';
@@ -59,7 +58,6 @@ export default function ProjectsPage() {
                     </ul>
                 </section>
             </div>
-            <div className="mx-auto max-w-[1400px] px-6 md:px-12"><Footer /></div>
         </main>
     );
 }

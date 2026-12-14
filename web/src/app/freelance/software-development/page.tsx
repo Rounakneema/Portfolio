@@ -1,4 +1,3 @@
-import { Footer } from '@/components/portfolio/layout/Footer';
 import Link from 'next/link';
 import { ArrowLeft, Terminal, CheckCircle2, ArrowRight, ArrowUpRight, Cpu, Database, Server } from 'lucide-react';
 import JsonLd from '@/components/JsonLd';
@@ -209,9 +208,6 @@ export default function SoftwareDevelopmentServicesPage() {
                 </section>
             </div>
 
-            <div className="px-6 md:px-12 max-w-[1400px] mx-auto mt-20">
-                <Footer />
-            </div>
         </main>
     );
 }

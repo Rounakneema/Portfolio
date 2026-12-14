@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Footer } from '@/components/portfolio/layout/Footer';
 import type { ReactNode } from 'react';
 
 export const toolsMetadata = (name: string, description: string, path: string): Metadata => ({
@@ -33,7 +32,6 @@ export function ToolLayout({ name, description, index = false, children }: {
                 </header>
                 {children}
             </main>
-            <Footer />
         </div>
     );
 }
