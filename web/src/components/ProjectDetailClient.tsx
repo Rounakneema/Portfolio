@@ -355,7 +355,7 @@ export function ProjectDetailClient({ project }: { project: Project }) {
                                 {project.metrics.map(m => (
                                     <div key={m.label} className="bg-gray-50 rounded-lg p-4 border border-gray-100">
                                         <div className="text-[10px] font-mono text-gray-500 uppercase tracking-wider mb-1">{m.label}</div>
-                                        <div className="text-base md:text-lg font-black text-black font-mono">{m.value}</div>
+                                        <div className="text-base md:text-lg font-black text-black font-mono [overflow-wrap:anywhere]">{m.value}</div>
                                     </div>
                                 ))}
                             </div>
