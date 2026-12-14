@@ -143,3 +143,33 @@
   .journal-signature span:first-child { display: inline; margin-right: 6px; }
   .journal-series { grid-template-columns: 1fr; }
 }
+
+/* Keep wide Markdown tables readable without widening the article. */
+.article-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  margin-block: 1.7rem;
+  border: 1px solid #deded9;
+  border-radius: 8px;
+}
+.article-table-scroll:focus-visible { outline: 3px solid #3455db; outline-offset: 3px; }
+.article-table-scroll table {
+  width: 100%;
+  min-width: 34rem;
+  border-collapse: collapse;
+  font: .94rem/1.55 Geist, Inter, system-ui, sans-serif;
+  color: #24262a;
+}
+.article-table-scroll th,
+.article-table-scroll td {
+  padding: .7rem .8rem;
+  border-bottom: 1px solid #deded9;
+  border-inline-end: 1px solid #e7e7e4;
+  vertical-align: top;
+  text-align: start;
+}
+.article-table-scroll th { background: #f0f2fa; font-weight: 750; }
+.article-table-scroll tbody tr:nth-child(even) { background: #f6f6f4; }
+.article-table-scroll tr > :last-child { border-inline-end: 0; }
+.article-table-scroll tbody tr:last-child td { border-bottom: 0; }
+.article-end-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-top: 1.25rem; }

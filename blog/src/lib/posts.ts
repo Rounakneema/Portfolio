@@ -5,6 +5,7 @@ import path from 'path';
 import matter from 'gray-matter';
 import { unified } from 'unified';
 import remarkParse from 'remark-parse';
+import remarkGfm from 'remark-gfm';
 import remarkRehype from 'remark-rehype';
 import rehypeSlug from 'rehype-slug';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
@@ -87,10 +88,52 @@ export function getPostBySlug(slug: string): Post | null {
     };
 }
 
+function formatTables() {
+    return (tree: Root) => {
+        let tableNumber = 0;
+
+        function wrapTables(parent: Root | import('hast').Element) {
+            for (let index = 0; index < parent.children.length; index++) {
+                const node = parent.children[index];
+                if (node.type !== 'element') continue;
+                if (node.tagName !== 'table') {
+                    wrapTables(node);
+                    continue;
+                }
+
+                tableNumber++;
+                for (const group of node.children) {
+                    if (group.type !== 'element' || group.tagName !== 'thead') continue;
+                    for (const row of group.children) {
+                        if (row.type !== 'element') continue;
+                        for (const cell of row.children) {
+                            if (cell.type === 'element' && cell.tagName === 'th') cell.properties.scope = 'col';
+                        }
+                    }
+                }
+                parent.children[index] = {
+                    type: 'element',
+                    tagName: 'div',
+                    properties: {
+                        className: ['article-table-scroll'],
+                        tabIndex: 0,
+                        role: 'region',
+                        ariaLabel: `Article table ${tableNumber}`,
+                    },
+                    children: [node],
+                };
+            }
+        }
+
+        wrapTables(tree);
+    };
+}
+
 export async function markdownToHtml(markdown: string) {
     const headings: { id: string; title: string }[] = [];
     const result = await unified()
         .use(remarkParse)
+        .use(remarkGfm)
         .use(remarkRehype, { allowDangerousHtml: true })
         .use(rehypeSlug)
         .use(function collectHeadings() {
@@ -109,6 +152,7 @@ export async function markdownToHtml(markdown: string) {
             };
         })
         .use(rehypeAutolinkHeadings, { behavior: 'wrap' })
+        .use(formatTables)
         .use(rehypeHighlight)
         .use(rehypeStringify, { allowDangerousHtml: true })
         .process(markdown);

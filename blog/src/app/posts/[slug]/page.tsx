@@ -80,6 +80,11 @@ export default async function PostPage({ params }: PostPageProps) {
 
     const entry = editorial(slug);
     const isContainerGuide = slug === 'distroless-docker-go-apps';
+    const takeaway = isContainerGuide
+        ? 'Choose the runtime by what your service needs at startup and in production. Image size is one trade-off alongside certificates, native libraries, and debugging.'
+        : slug === 'ast-code-indexing-vs-naive-rag'
+          ? 'Embeddings can help find code by intent. A syntax tree and dependency graph help recover full definitions and follow the references between files.'
+          : null;
     const { html, headings } = await markdownToHtml(post.content);
     const postUrl = `https://rounakneema.in/blog/posts/${slug}`;
 
@@ -113,10 +118,10 @@ export default async function PostPage({ params }: PostPageProps) {
                 <div className="reader-layout">
                     <TableOfContents headings={headings} />
                     <div id="article-body" className="reader-story">
-                        {isContainerGuide && (
+                        {takeaway && (
                             <aside className="reader-takeaway">
                                 <strong>Key takeaway</strong>
-                                <p>Choose the runtime by what your service needs at startup and in production. Image size is one trade-off alongside certificates, native libraries, and debugging.</p>
+                                <p>{takeaway}</p>
                             </aside>
                         )}
                         {isContainerGuide && <RuntimeExplorer />}
@@ -144,6 +149,10 @@ export default async function PostPage({ params }: PostPageProps) {
                     </div>
                 </div>
                 <ShareButtons title={post.title} url={postUrl} />
+                <nav className="article-end-nav" aria-label="Browse writing">
+                    <Link href="/" className="journal-link">All writing</Link>
+                    <a href="#blog-main" className="journal-link">Back to top ↑</a>
+                </nav>
             </div>
         </main>
     );
