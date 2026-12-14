@@ -3,11 +3,11 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import Script from 'next/script';
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from 'next';
-import { getAllPosts } from '@/lib/posts';
-import { GlobalSearchWrapper } from '@/components/GlobalSearchWrapper';
 import { TitleHandler } from '@/components/TitleHandler';
 import { AnalyticsTracker } from '@/components/AnalyticsTracker';
 import './globals.css';
+import '../../../shared/site-header.css';
+import { SiteHeader } from '../../../shared/SiteHeader';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
@@ -22,28 +22,17 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const posts = getAllPosts();
 
   return (
     <html lang="en">
       <head>
+        <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&amp;display=swap" rel="stylesheet" />
         <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
       </head>
-      <body className="min-h-screen flex flex-col selection:bg-blue-100 selection:text-blue-900 bg-gray-50 text-black">
+      <body className="min-h-screen flex flex-col selection:bg-blue-100 selection:text-blue-900 bg-white text-black">
         <TitleHandler />
-        {/* Engineering Grid Background */}
-        <div className="fixed inset-0 z-[-1] opacity-[0.4]" style={{
-          backgroundImage: `linear-gradient(#e5e7eb 1px, transparent 1px), linear-gradient(90deg, #e5e7eb 1px, transparent 1px)`,
-          backgroundSize: '40px 40px'
-        }}></div>
-
-        {/* Soft Background Aurora */}
-        <div className="fixed top-0 left-0 right-0 h-[500px] bg-gradient-to-b from-blue-50/80 via-white/20 to-transparent pointer-events-none z-[-1]"></div>
-        <div className="fixed top-[-10%] right-[-5%] w-[500px] h-[500px] bg-blue-100/40 rounded-full blur-3xl pointer-events-none z-[-1]"></div>
-        <div className="fixed top-[20%] left-[-10%] w-[600px] h-[600px] bg-indigo-50/40 rounded-full blur-3xl pointer-events-none z-[-1]"></div>
-
-
-        <div className="relative z-10 flex-1 w-full text-black">
+        <SiteHeader />
+        <div id="site-content" tabIndex={-1} className="flex-1 w-full text-black">
           {children}
         </div>
 

@@ -1,5 +1,4 @@
 "use client";
-import { Navbar } from "./portfolio/layout/Navbar";
 import { Footer } from "./portfolio/layout/Footer";
 import Link from "next/link";
 import {
@@ -192,8 +191,7 @@ export function HubClient({ questions }: { questions: Question[] }) {
   }
   return (
     <div className="min-h-screen bg-white text-black font-sans selection:bg-black selection:text-white">
-      <Navbar />
-      <div className="mx-auto max-w-[1400px] px-6 md:px-12 pt-16">
+      <div className="mx-auto max-w-[1400px] px-6 md:px-12">
         <main>
           <section className="grid items-center gap-9 py-14 lg:grid-cols-[1.08fr_1fr] lg:py-12">
             <div>

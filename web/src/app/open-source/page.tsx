@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, GitMerge } from 'lucide-react';
-import { Navbar } from '@/components/portfolio/layout/Navbar';
 import { Footer } from '@/components/portfolio/layout/Footer';
 import spqr from './verified-pr.json';
 
@@ -28,8 +27,7 @@ const mergeDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone
 export default function OpenSourcePage() {
     return (
         <main className="min-h-screen bg-white text-black font-sans selection:bg-black selection:text-white">
-            <Navbar />
-            <div className="px-6 md:px-12 max-w-[1200px] mx-auto pt-28">
+            <div className="px-6 md:px-12 max-w-[1200px] mx-auto pt-12">
                 <header className="mb-12 pb-8 border-b border-gray-200">
                     <span className="font-mono text-xs font-bold tracking-widest uppercase text-emerald-800">Open source</span>
                     <h1 className="mt-4 text-4xl md:text-6xl leading-tight font-black tracking-tighter">Rounak Neema’s open-source contributions</h1>

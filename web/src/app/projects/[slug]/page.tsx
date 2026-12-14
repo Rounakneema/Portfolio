@@ -1,7 +1,7 @@
 import { FlagshipCaseStudy } from '@/components/FlagshipCaseStudy';
 import { pageMetadata } from '@/lib/seo';
 import { notFound } from 'next/navigation';
-import { Navbar } from '@/components/portfolio/layout/Navbar';
+import styles from '../projects.module.css';
 import { Footer } from '@/components/portfolio/layout/Footer';
 import { ProjectDetailClient } from '@/components/ProjectDetailClient';
 import { projects, getProjectBySlug } from '@/lib/projects';
@@ -29,11 +29,14 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
     return (
         <main className="min-h-screen bg-white text-black font-sans selection:bg-black selection:text-white">
-            <Navbar />
 
-            <div className="px-6 md:px-12 max-w-[1400px] mx-auto pt-24">
+            <div className="rn-editorial-shell pt-10">
                 <ProjectDetailClient project={project} />
-            <FlagshipCaseStudy slug={project.slug} />
+                <FlagshipCaseStudy slug={project.slug} />
+                <section className={styles.contact}>
+                    <div><h2>Interested in this project?</h2><p>Get in touch about commissioning similar engineering work.</p></div>
+                    <a className={styles.primary} href="/contact">Discuss a project</a>
+                </section>
             </div>
 
             <div className="px-6 md:px-12 max-w-[1400px] mx-auto mt-12">
