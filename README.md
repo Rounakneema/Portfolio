@@ -1,172 +1,83 @@
-# Rounak Neema
+# Rounak Neema · Portfolio
 
-<!-- Replace the source URL below with your actual profile image or banner URL -->
-<img src="https://rounakneema.in/portfolio/me.jpg" alt="Rounak Neema Profile Image" width="150" style="border-radius: 50%;"/>
+The source for my engineering portfolio, writing, browser tools, and eight project showcases. Start with a case study to see the problem, my role, and how the work was checked. Follow its project site for architecture and reference material.
 
-**Security-Oriented Software Engineer | DevSecOps | Systems & Infrastructure**
+[Visit the site](https://rounakneema.in/) · [Review my work](https://rounakneema.in/hire) · [Read the journal](https://rounakneema.in/blog) · [GitHub profile](https://github.com/Rounakneema)
 
-[rounakneema414@gmail.com](mailto:rounakneema414@gmail.com) | [Portfolio](https://rounakneema.in) | [LinkedIn](https://linkedin.com/in/rnks23) | [GitHub](https://github.com/Rounakneema)
+## Explore the site
 
----
+<details open>
+<summary><strong>Review the portfolio or hiring material</strong></summary>
 
-## About Me
+- [Portfolio](https://rounakneema.in/portfolio) covers my skills, experience, and selected work.
+- [Hiring overview](https://rounakneema.in/hire) gathers work samples and internship information for hiring teams.
+- [Open source](https://rounakneema.in/open-source) links to upstream work, including my [merged SPQR contribution](https://github.com/pg-sharding/spqr/pull/1992).
 
-I build **security-first systems**—not just features.
+</details>
 
-I'm a backend & systems-focused engineer working at the intersection of:
+<details>
+<summary><strong>Explore the eight projects</strong></summary>
 
-* **Cybersecurity**
-* **Cloud Infrastructure**
-* **DevSecOps**
-* **High-performance backend systems**
+| Project | What it explores | Case study | Project site |
+| --- | --- | --- | --- |
+| PipelineForge | Repeatable builds and local Kubernetes delivery | [Read](https://rounakneema.in/projects/pipelineforge) | [Explore](https://pipelineforge.rounakneema.in/) |
+| Revealr | Inventory for networks you own or manage | [Read](https://rounakneema.in/projects/revealr) | [Explore](https://revealr.rounakneema.in/) |
+| MetroMind | Document discovery for a metro operations team | [Read](https://rounakneema.in/projects/metromind) | [Explore](https://metromind.rounakneema.in/) |
+| OSA | Offline log review and anomaly triage | [Read](https://rounakneema.in/projects/osa) | [Explore](https://osa.rounakneema.in/) |
+| SortMail | Inbox triage, summaries, and follow-up | [Read](https://rounakneema.in/projects/sortmail) | [Explore](https://sortmail.rounakneema.in/) |
+| DevContext | Evidence-backed context for code and engineering review | [Read](https://rounakneema.in/projects/devcontext) | [Explore](https://devcontext.rounakneema.in/) |
+| AXIOM OS | A local-first desktop assistant concept | [Read](https://rounakneema.in/projects/axiomos) | [Explore](https://axiomos.rounakneema.in/) |
+| Dizzy | A desktop workflow assistant concept | [Read](https://rounakneema.in/projects/dizzy) | [Explore](https://dizzy.rounakneema.in/) |
 
-My focus is simple:
-Build tools and systems that are **fast, resilient, and security-aware by design**
+</details>
 
----
+<details>
+<summary><strong>Read, experiment, or start a conversation</strong></summary>
 
-## What I Actually Do
+- [Engineering Notes](https://rounakneema.in/blog) covers infrastructure, systems, and research. Start with the [Go container runtime comparison](https://rounakneema.in/blog/posts/distroless-docker-go-apps).
+- [Browser tools](https://rounakneema.in/tools) include a CIDR calculator, a Kubernetes RBAC viewer, and a log anomaly visualizer.
+- [Freelance engineering](https://rounakneema.in/freelance) and [contact](https://rounakneema.in/contact) are the starting points for custom work.
 
-* Design and build **network scanners & security tools**
-* Engineer **microservices systems with strong access control & observability**
-* Work with **cloud infrastructure (AWS) + containerized deployments**
-* Build **DevSecOps pipelines** that integrate security into development workflows
-* Explore **offensive + defensive security (CTFs, red teaming, anomaly detection)**
+</details>
 
----
+## Repository map
 
-## Tech Stack
+| Directory | Public surface |
+| --- | --- |
+| [`web/`](web/) | Main domain, project case studies, hiring, open source, freelance, tools, and contact |
+| [`portfolio/`](portfolio/) | Portfolio at `/portfolio` |
+| [`blog/`](blog/) | Journal at `/blog`, with Markdown articles in [`blog/content/posts/`](blog/content/posts/) |
+| [`project-sites/`](project-sites/) | The eight project subdomains, including their overviews and reference pages |
+| [`shared/`](shared/) | Shared site components and SEO identity |
+| [`scripts/`](scripts/) | Main-domain build assembly and SEO checks |
 
-### Languages
-`Go` `Python` `Java` `Bash` `SQL`
+The [main Vercel configuration](vercel.json) builds three Next.js static exports and assembles them in `api/static`. The project subdomains use a separate Vercel deployment rooted at `project-sites/`. Its [host routing](project-sites/src/proxy.ts) maps requests to the correct project. Local and preview URLs use a project prefix such as `/pipelineforge/architecture`. The public equivalent is [`pipelineforge.rounakneema.in/architecture`](https://pipelineforge.rounakneema.in/architecture).
 
-### Systems & Networking
-`Linux` `TCP/IP` `UDP` `DNS` `HTTP/S` `Sockets` `Multithreading` `Log Processing`
+## Run locally
 
-### Cloud & DevOps
-`AWS (EC2, IAM, VPC, S3, CloudWatch)` `Docker` `Kubernetes` `Terraform` `Jenkins` `CI/CD`
+Use Node.js 22 or later and npm. Run the app you’re editing from the repository root.
 
-### Security
-`Vulnerability Assessment` `Penetration Testing` `Threat Modeling` `Anomaly Detection` `Red Teaming` `CTFs`
+```sh
+npm --prefix web ci
+npm --prefix web run dev
+```
 
-### Architecture
-`Microservices` `REST APIs` `RBAC` `Audit Logging` `Containerized Systems`
+Use the same two commands with `blog`, `portfolio`, or `project-sites` in place of `web`. On the local server, open `/` for `web`, `/blog` for `blog`, `/portfolio` for `portfolio`, or `/pipelineforge` for a project-site example. To run several at once, pass a different port to each app with `npm --prefix <app> run dev -- --port <port>`.
 
----
+### Check a release
 
-## Featured Projects
+Build the main-domain exports and validate the routes covered by the SEO check.
 
-### Revealr — Adaptive Network Scanner
-**Go + Python**
+```sh
+node scripts/build-all.js
+node scripts/verify-seo.mjs
+```
 
-* High-performance scanner (~50,000 ports/min)
-* Hybrid architecture (Go engine + Python plugins)
-* Stateful scanning with **SQLite-based history tracking**
-* IDS/IPS evasion modes: *Paranoid, Stealthy, Polite*
-* Context-aware vulnerability fingerprinting
+Build the project-site deployment separately. Its build runs the canonical-host tests.
 
-[View Repository](https://github.com/rounakneema/Revealr)
+```sh
+npm --prefix project-sites ci
+npm --prefix project-sites run build
+```
 
----
-
-### OSA — Offline Security Auditor *(In Progress)*
-**Go**
-
-* Fully **air-gapped security analytics engine**
-* Single binary → zero runtime dependencies
-* Detection using:
-  * Z-score analysis
-  * Probability matrices
-  * Markov chains
-* Real-time + historical log ingestion pipeline
-
-> Goal: Security auditing for **restricted / high-compliance environments**
-
----
-
-### MetroMind — AI Document Intelligence Platform
-**Microservices | Docker | RBAC**
-
-* Built for **Smart India Hackathon**
-* 12+ containerized services:
-  * API Gateway
-  * OCR
-  * Vector Search
-  * Data Pipeline
-* Implemented:
-  * **RBAC (Role-Based Access Control)**
-  * **Audit logging**
-  * Secure multi-tenant system
-
-[View Repository](https://github.com/Rounakneema/METRO-MIND)
-
----
-
-## Open Source Contributions
-
-### SPQR — PostgreSQL Sharding Router
-* Contributed to distributed DB routing system
-* Implemented **RPS tracking for observability**
-* Worked on production-level debugging and PRs
-
----
-
-## Experience
-
-### Cybersecurity Lead — Coding Club
-*Jul 2025 – Present*
-
-* Led hands-on security workshops (100+ students)
-* Designed & hosted **5+ CTF competitions**
-* Covered:
-  * OSINT
-  * Web exploitation
-  * Cryptography
-  * Network security
-
----
-
-## Achievements
-
-* 1st Place — College CTF (Techfest)
-* AWS AI for Bharat Hackathon — Round 2
-* 8+ Hackathons (including SIH)
-* Google CTF Participant
-
----
-
-## Currently Exploring
-
-* Advanced **DevSecOps automation**
-* **Cloud-native security attacks & defenses**
-* High-performance tools in **Go + Rust**
-* **Detection engineering + anomaly systems**
-
----
-
-## What I’m Building Toward
-
-I’m not chasing random tech stacks.
-
-I’m building toward:
-
-* **Security Engineering roles**
-* **Platform / Infra Engineering**
-* Systems that combine:
-  * Performance
-  * Security
-  * Scalability
-
----
-
-## Let’s Connect
-
-If you're working on:
-
-* Security tools
-* Infra / DevOps systems
-* Backend platforms
-
-or just want to discuss ideas —
-
-Reach out: **[rounakneema414@gmail.com](mailto:rounakneema414@gmail.com)**
+When changing a public route, verify its navigation, canonical URL, sitemap entry, and redirects on the corresponding deployment. For project reference routes, check both the preview path and the public subdomain.
