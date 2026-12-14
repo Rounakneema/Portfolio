@@ -1,6 +1,5 @@
 import React from 'react';
 import { ProjectJsonLd } from '@/components/ProjectJsonLd';
-import { DevContextNav } from '@/components/devcontext/DevContextNav';
 import { DevContextHero } from '@/components/devcontext/DevContextHero';
 import { DevContextWorkflow } from '@/components/devcontext/DevContextWorkflow';
 import { DevContextFeatures } from '@/components/devcontext/DevContextFeatures';
@@ -26,9 +25,6 @@ export default function DevContextPage() {
       {/* Screen Reader Semantic Title */}
       <h1 className="sr-only">DevContext - Grounded Codebase Intelligence &amp; Technical Interview Confidence</h1>
 
-      {/* Navigation */}
-      <DevContextNav />
-
       {/* Hero Workspace with Layered Desk */}
       <DevContextHero />
 
@@ -42,15 +38,8 @@ export default function DevContextPage() {
       <DevContextArchitectureBanner />
 
       {/* Searchable SEO FAQs & Email Intake Section */}
-      <section id="faq" className="w-full py-16 px-6 md:px-10 max-w-[1400px] mx-auto border-t border-[#e5ded2]">
-        <SearchableFaq
-          items={projectFaqs.devcontext}
-          theme="light"
-          accentColor="#1d4ed8"
-          title="Frequently Asked Questions"
-          eyebrow="EVIDENCE GROUNDING &amp; ARCHITECTURE FAQ"
-          projectName="DevContext"
-        />
+      <section className="w-full py-16 px-6 md:px-10 max-w-[1400px] mx-auto border-t border-[#e5ded2]">
+        <SearchableFaq items={projectFaqs.devcontext} projectName="DevContext" />
 
         <div className="mt-16">
           <ProjectEmailIntake

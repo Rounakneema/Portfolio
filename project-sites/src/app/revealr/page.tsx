@@ -280,14 +280,7 @@ export default function RevealrHome() {
           </div>
 
           {/* Searchable FAQ Component for SEO */}
-          <SearchableFaq
-            items={projectFaqs.revealr}
-            theme="dark"
-            accentColor="#a3e635"
-            title="Frequently Asked Questions"
-            eyebrow="ENGINEERING KNOWLEDGE BASE &amp; FAQ"
-            projectName="Revealr"
-          />
+          <SearchableFaq items={projectFaqs.revealr} projectName="Revealr" />
 
           {/* Email Intake & Custom Tooling Inquiry */}
           <div className="mt-16">

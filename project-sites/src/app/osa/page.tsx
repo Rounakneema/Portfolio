@@ -520,14 +520,7 @@ export default function OSAPage() {
       {/* ========================================================= */}
       <section className="py-20 lg:py-24 bg-[#07090d]">
         <div className="max-w-5xl mx-auto px-6 md:px-10 space-y-16">
-          <SearchableFaq
-            items={projectFaqs.osa}
-            theme="dark"
-            accentColor="#ffb800"
-            title="Frequently Asked Questions"
-            eyebrow="SECURITY KNOWLEDGE BASE · SEARCHABLE FAQ"
-            projectName="OSA"
-          />
+          <SearchableFaq items={projectFaqs.osa} projectName="OSA" />
 
           <ProjectEmailIntake slug="osa" projectName="OSA" isLight={false} />
         </div>

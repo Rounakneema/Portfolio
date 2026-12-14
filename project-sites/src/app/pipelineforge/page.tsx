@@ -637,14 +637,7 @@ export default function PipelineForgePage() {
           </div>
 
           {/* Searchable FAQ Component for SEO */}
-          <SearchableFaq
-            items={projectFaqs.pipelineforge}
-            theme="light"
-            accentColor="text-[#f97316]"
-            title="Frequently Asked Questions"
-            eyebrow="SEO &amp; KNOWLEDGE BASE"
-            projectName="PipelineForge"
-          />
+          <SearchableFaq items={projectFaqs.pipelineforge} projectName="PipelineForge" />
 
           {/* Email Intake & Custom Pipeline Engineering */}
           <div className="mt-16">
