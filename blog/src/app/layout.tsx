@@ -4,12 +4,13 @@ import type { Metadata } from 'next';
 import { UnifiedFooter } from '@/components/UnifiedFooter';
 import { AnalyticsTracker } from '@/components/AnalyticsTracker';
 import './globals.css';
+import './editorial.css';
 
 export const metadata: Metadata = {
   title: 'Engineering Notes | Rounak Neema',
   description: 'A personal archive of engineering logs, security research, and CTF writeups.',
   metadataBase: new URL('https://rounakneema.in'),
-  alternates: {},
+  alternates: { types: { 'application/rss+xml': '/blog/feed.xml' } },
   keywords: ['Cybersecurity', 'DevOps', 'Engineering', 'Go', 'Security Research', 'CTF'],
   authors: [{ name: 'Rounak Neema', url: 'https://rounakneema.in' }],
   openGraph: {
@@ -37,15 +38,15 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&amp;family=JetBrains+Mono:wght@400;700&amp;family=Newsreader:opsz,wght@6..72,400..700&display=swap" rel="stylesheet" />
       </head>
-      <body className="min-h-screen flex flex-col selection:bg-blue-100 selection:text-blue-900 bg-gray-50 text-black">
+      <body className="min-h-screen flex flex-col selection:bg-blue-100 selection:text-blue-900 bg-white text-black">
         <a className="journal-skip" href="#blog-main">Skip to content</a>
         <header className="journal-header">
           <nav className="journal-shell" aria-label="Site">
             <a href="/blog" className="journal-wordmark"><span>RN.</span> Engineering Notes</a>
             <div>
-              <a href="/">Home</a>
+              <a href="/blog/feed.xml">RSS</a>
               <a href="/portfolio">Portfolio</a>
             </div>
           </nav>

@@ -9,6 +9,9 @@ import { CodeBlockEnhancer } from '@/components/CodeBlockEnhancer';
 import { RelatedPosts } from '@/components/RelatedPosts';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { editorial } from '@/lib/editorial';
+import { ReaderControls } from '@/components/ReaderControls';
+import { RuntimeExplorer } from '@/components/RuntimeExplorer';
 import BlogPostSchema from '@/components/BlogPostSchema';
 import type { Metadata } from 'next';
 
@@ -75,6 +78,8 @@ export default async function PostPage({ params }: PostPageProps) {
         notFound();
     }
 
+    const entry = editorial(slug);
+    const isContainerGuide = slug === 'distroless-docker-go-apps';
     const { html, headings } = await markdownToHtml(post.content);
     const postUrl = `https://rounakneema.in/blog/posts/${slug}`;
 
@@ -83,10 +88,13 @@ export default async function PostPage({ params }: PostPageProps) {
             <BlogPostSchema post={post} url={postUrl} />
             <ReadingProgress />
             <CodeBlockEnhancer />
-            <Link href="/" className="journal-link">← All articles</Link>
+            <div className="reader-navigation">
+                <Link href="/" className="journal-link">← All articles</Link>
+                <ReaderControls />
+            </div>
             <article className="journal-article">
-                <header>
-                    <p className="journal-label">{[post.tags?.[0], post.readingTime].filter(Boolean).join(' · ')}</p>
+                <header className="reader-title">
+                    <p className="journal-label">{[entry.topics[0] ?? post.tags?.[0], post.readingTime].filter(Boolean).join(' · ')}</p>
                     <h1>{post.title}</h1>
                     <p className="journal-deck">{post.excerpt}</p>
                     <div className="journal-byline">
@@ -99,22 +107,38 @@ export default async function PostPage({ params }: PostPageProps) {
                         )}
                     </div>
                 </header>
-                <TableOfContents headings={headings} />
-                <div id="article-body" className="prose-custom journal-prose" dangerouslySetInnerHTML={{ __html: html }} />
-                {post.cover && (
+                <div className="reader-layout">
+                    <TableOfContents headings={headings} />
+                    <div id="article-body" className="reader-story">
+                        {isContainerGuide && (
+                            <aside className="reader-takeaway">
+                                <strong>Key takeaway</strong>
+                                <p>Choose the runtime by what your service needs at startup and in production. Image size is one trade-off alongside certificates, native libraries, and debugging.</p>
+                            </aside>
+                        )}
+                        {isContainerGuide && <RuntimeExplorer />}
+                        <div className="prose-custom journal-prose" dangerouslySetInnerHTML={{ __html: html }} />
+                        {post.cover && (
                     <figure className="journal-figure">
                         <Image src={post.cover.path} alt={post.cover.alt} width={post.cover.width} height={post.cover.height} />
                     </figure>
-                )}
+                        )}
+                    </div>
+                </div>
             </article>
             <div className="journal-after">
                 <RelatedPosts currentSlug={post.slug} currentTags={post.tags} posts={getAllPosts()} />
                 <div className="journal-next">
                     <div>
-                        <h2>See what I’ve built</h2>
-                        <p>Explore the engineering projects behind these notes.</p>
+                        <h2>{entry.project ? `Explore ${entry.project[0]}` : 'Explore my engineering work'}</h2>
+                        <p>Continue from the article to the project or view my engineering profile.</p>
                     </div>
-                    <a href="/projects" className="journal-button" data-blog-action="blog_projects_click">Explore projects <ArrowRight size={17} aria-hidden="true" /></a>
+                    <div className="journal-actions">
+                        <a href={entry.project ? `/projects/${entry.project[1]}` : '/projects'} className="journal-button" data-blog-action="blog_projects_click">
+                            {entry.project ? 'Read the case study' : 'Explore projects'} <ArrowRight size={17} aria-hidden="true" />
+                        </a>
+                        <a href="/portfolio" className="journal-link">Engineering profile</a>
+                    </div>
                 </div>
                 <ShareButtons title={post.title} url={postUrl} />
             </div>
