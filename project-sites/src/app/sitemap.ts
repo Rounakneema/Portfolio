@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { headers } from 'next/headers';
 import { projects } from '@/lib/projects';
+import { canonicalProjectHost } from '@/lib/canonical-host';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const headersList = await headers();
@@ -11,8 +12,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     subdomain = subdomain.replace('www.', '');
   }
 
+  const canonical = canonicalProjectHost(host);
+  if (canonical) subdomain = canonical.slug;
   const project = projects.find(p => p.slug === subdomain);
-  const baseUrl = `https://${host}`;
+  const baseUrl = canonical?.origin ?? `https://${host}`;
 
   if (!project) {
     return [
@@ -29,7 +32,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     'revealr': ['architecture', 'benchmarks', 'changelog', 'docs', 'security'],
     'metromind': ['architecture'],
     'axiomos': ['architecture', 'decisions', 'docs'],
-    'axiom-os': ['architecture', 'decisions', 'docs'],
     'devcontext': ['architecture', 'decisions', 'docs'],
     'dizzy': ['architecture', 'decisions', 'docs'],
     'osa': ['architecture', 'decisions', 'docs'],
