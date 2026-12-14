@@ -6,6 +6,9 @@ import Script from 'next/script';
 import JsonLd from '@/components/JsonLd';
 import './styles.css';
 import '../../../shared/site-header.css';
+import '../../../shared/site-footer.css';
+import '../../../shared/career-review.css';
+import { SiteFooter } from '../../../shared/SiteFooter';
 import { SiteHeader } from '../../../shared/SiteHeader';
 
 export const metadata: Metadata = {
@@ -23,11 +26,12 @@ export default function RootLayout({
     return (
         <html lang="en">
             <head><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&amp;display=swap" rel="stylesheet" /></head>
-            <body className="bg-white text-black font-sans antialiased">
+            <body className="min-h-screen flex flex-col bg-white text-black font-sans antialiased">
                 <TitleHandler />
                 <JsonLd type="portfolio" />
                 <SiteHeader current="portfolio" />
-                <div id="site-content" tabIndex={-1}>{children}</div>
+                <div id="site-content" tabIndex={-1} className="flex-1">{children}</div>
+                <SiteFooter />
                 <Analytics />
                 <AnalyticsTracker />
             

@@ -1,10 +1,11 @@
 import Script from 'next/script';
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from 'next';
-import { UnifiedFooter } from '@/components/UnifiedFooter';
 import { AnalyticsTracker } from '@/components/AnalyticsTracker';
 import './globals.css';
 import '../../../shared/site-header.css';
+import '../../../shared/site-footer.css';
+import { SiteFooter } from '../../../shared/SiteFooter';
 import { SiteHeader } from '../../../shared/SiteHeader';
 import './editorial.css';
 import './journal-brand.css';
@@ -46,7 +47,7 @@ export default function RootLayout({
       <body className="min-h-screen flex flex-col selection:bg-blue-100 selection:text-blue-900 bg-white text-black">
         <SiteHeader current="writing" />
         <div id="site-content" tabIndex={-1} className="flex-1">{children}</div>
-        <UnifiedFooter />
+        <SiteFooter />
         <Analytics />
         <AnalyticsTracker />
       

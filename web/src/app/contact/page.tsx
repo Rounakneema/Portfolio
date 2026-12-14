@@ -1,5 +1,4 @@
 import { pageMetadata } from '@/lib/seo';
-import { Footer } from '@/components/portfolio/layout/Footer';
 import Link from 'next/link';
 import { Mail, Clock, ShieldCheck, CheckCircle2, ArrowRight, Github, Linkedin, FileText, Send, Sparkles } from 'lucide-react';
 import JsonLd from '@/components/JsonLd';
@@ -190,9 +189,6 @@ export default function ContactPage() {
                 </div>
             </div>
 
-            <div className="px-6 md:px-12 max-w-[1200px] mx-auto mt-20">
-                <Footer />
-            </div>
         </main>
     );
 }

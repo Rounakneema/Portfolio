@@ -1,4 +1,3 @@
-import { Footer } from '@/components/portfolio/layout/Footer';
 import Link from 'next/link';
 import { ArrowLeft, Shield, CheckCircle2, ArrowRight, ArrowUpRight, Lock, AlertTriangle, FileCode, Search } from 'lucide-react';
 import JsonLd from '@/components/JsonLd';
@@ -237,9 +236,6 @@ export default function CybersecurityServicesPage() {
                 </section>
             </div>
 
-            <div className="px-6 md:px-12 max-w-[1400px] mx-auto mt-20">
-                <Footer />
-            </div>
         </main>
     );
 }

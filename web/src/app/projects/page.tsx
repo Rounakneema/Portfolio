@@ -1,65 +1,48 @@
-import Link from 'next/link';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { pageMetadata } from '@/lib/seo';
-import { Footer } from '@/components/portfolio/layout/Footer';
+import { ProjectsHubClient } from '@/components/ProjectsHubClient';
 import { projects } from '@/lib/projects';
-import { projectStatus } from '@/lib/project-editorial';
 import JsonLd from '@/components/JsonLd';
-import styles from './projects.module.css';
 
-export const metadata = pageMetadata('/projects', 'Engineering Projects | Rounak Neema', 'Project case studies in DevOps, defensive security, Go and applied AI. See what Rounak built, how he tested it and where to inspect the code.');
+export const metadata = pageMetadata("/projects", "Engineering Projects | Rounak Neema", "Project case studies in DevOps, defensive security, Go and applied AI. See what Rounak built, how he tested it and where to inspect the code.");
 
 export default function ProjectsPage() {
-    const featured = projects.find(project => project.slug === 'pipelineforge');
-
     return (
-        <main className="min-h-screen bg-white">
+        <main className="min-h-screen bg-white text-black font-sans selection:bg-black selection:text-white">
             <JsonLd type="projects" />
-            <div className="rn-editorial-shell">
-                <header className="rn-editorial-masthead">
-                    <h1>Engineering projects<span>.</span></h1>
-                    <p>Case studies on software delivery, defensive security, and applied AI. Follow the design decisions and see the evidence behind the work.</p>
-                </header>
-                {featured && (
-                    <section className={styles.feature} aria-labelledby="featured-project">
+
+            <div className="px-6 md:px-12 max-w-[1400px] mx-auto pt-12">
+                {/* Page Header — compact */}
+                <header className="mb-8">
+                    <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 mb-6">
                         <div>
-                            <p className={styles.label}>Featured project · {projectStatus[featured.status]}</p>
-                            <h2 id="featured-project">{featured.title}</h2>
-                            <p>{featured.subtitle}. {featured.solution}</p>
-                            <Link className={styles.primary} href={`/projects/${featured.slug}`}>
-                                Read the case study <ArrowRight size={17} aria-hidden="true" />
-                            </Link>
+                            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full mb-3 bg-gray-100 border border-gray-200">
+                                <span className="relative flex h-1.5 w-1.5">
+                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                                    <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-green-500"></span>
+                                </span>
+                                <span className="font-mono text-[10px] tracking-[0.1em] text-gray-500 uppercase">Case Studies & Engineering</span>
+                            </div>
+                            <h1 className="text-4xl md:text-6xl font-black tracking-tighter text-black leading-none">
+                                PROJECTS HUB
+                            </h1>
                         </div>
-                        <div className={styles.flow}>
-                            <p>Kubernetes delivery workflow</p>
-                            <ol aria-label="PipelineForge delivery stages">
-                                {['Build', 'Scan', 'Deploy', 'Verify'].map(stage => <li key={stage}>{stage}</li>)}
-                            </ol>
-                        </div>
-                    </section>
-                )}
-                <section className={styles.archive} aria-labelledby="all-projects">
-                    <div className={styles.archiveHeader}>
-                        <h2 id="all-projects">All projects</h2>
-                        <a className={styles.link} href="/open-source">Open-source work <ArrowUpRight size={16} aria-hidden="true" /></a>
+                        <p className="text-gray-400 text-sm max-w-sm leading-relaxed">
+                            Systems I've designed and built. Each project links to its own subdomain.
+                        </p>
                     </div>
-                    <ul className={styles.grid}>
-                        {projects.map(project => (
-                            <li key={project.slug} className={styles.card}>
-                                <p className={styles.label}>{project.category} · {projectStatus[project.status]}</p>
-                                <h3><Link href={`/projects/${project.slug}`}>{project.title} <ArrowUpRight size={17} aria-hidden="true" /></Link></h3>
-                                <p>{project.subtitle}</p>
-                                <p>{project.challenge}</p>
-                                <div className={styles.actions}>
-                                    <Link href={`/projects/${project.slug}`} className={styles.link} aria-label={`Read the ${project.title} case study`}>Read case study <ArrowRight size={15} aria-hidden="true" /></Link>
-                                    {project.subdomain && <a className={styles.link} href={`https://${project.subdomain}`}>Project site <ArrowUpRight size={15} aria-hidden="true" /></a>}
-                                </div>
-                            </li>
-                        ))}
-                    </ul>
+                </header>
+
+                <section className="mb-8 border border-gray-200 rounded-xl p-5" aria-label="Start here">
+                    <h2 className="font-bold mb-2">Start with the work</h2>
+                    <div className="grid gap-3 md:grid-cols-2">
+                        <a href="/projects/pipelineforge" className="underline font-medium">PipelineForge: GitOps CI/CD on Kubernetes</a>
+                        <a href="/open-source" className="underline font-medium">Open source: merged SPQR router metrics PR</a>
+                    </div>
                 </section>
+                <ProjectsHubClient />
             </div>
-            <div className="mx-auto max-w-[1400px] px-6 md:px-12"><Footer /></div>
+
         </main>
     );
 }
+

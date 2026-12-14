@@ -1,10 +1,9 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { ArrowRight, FileText } from 'lucide-react';
-import { Footer } from '@/components/portfolio/layout/Footer';
+import { ProjectEvidence, SkillsEvidence } from '../../../../shared/CareerEvidence';
 
 const title = 'DevOps, Cloud & SRE Internship | Rounak Neema';
-const description = 'Rounak Neema, final-year NMIMS computer science student (June 2027), is seeking a six-month DevOps, cloud or SRE internship in India. View projects, open-source work and résumés.';
+const description = 'Review Rounak Neema’s internship availability, technical work, open-source contribution, skills, and résumés. Final-year NMIMS Computer Science student graduating in June 2027.';
 const url = 'https://rounakneema.in/hire';
 
 export const metadata: Metadata = {
@@ -14,67 +13,68 @@ export const metadata: Metadata = {
     twitter: { title, description, card: 'summary_large_image' },
 };
 
-const evidence = [
+const questions = [
     {
-        track: 'DevOps & cloud',
-        title: 'PipelineForge',
-        description: 'I built a CI/CD pipeline for Kubernetes deployments with container scanning and smaller runtime images from multi-stage Docker builds.',
-        href: '/projects/pipelineforge',
-        label: 'See the deployment project',
+        title: 'What should we look at first?',
+        answer: 'For DevOps, start with the PipelineForge workflow and local Kubernetes evidence. For backend or SRE, review the merged SPQR change and the maintainer discussion. For defensive security, follow how Revealr records and compares inventory observations.',
     },
     {
-        track: 'Site reliability engineering',
-        title: 'SPQR router observability',
-        description: 'I added request-rate metrics to a distributed PostgreSQL router. The change was reviewed and merged upstream.',
-        href: '/open-source#spqr',
-        label: 'See the merged contribution',
+        title: 'How should we interpret the project results?',
+        answer: 'PipelineForge documents a local reference implementation. MetroMind was built for a hackathon. SPQR is a merged upstream contribution. The case studies link to the evidence and identify what each result covers.',
+    },
+    {
+        title: 'How do we discuss internship timing or campus placement?',
+        answer: 'Share the role, team, expected start date, location or work setup, and any campus placement requirements. I’m interested in a six-month internship and can discuss timing and relocation with your team.',
     },
 ];
 
 export default function HirePage() {
     return (
-        <main className="min-h-screen bg-white text-black font-sans selection:bg-black selection:text-white">
-            <div className="px-6 md:px-12 max-w-[1200px] mx-auto pt-12">
-                <header className="mb-12 pb-8 border-b border-gray-200">
-                    <span className="font-mono text-xs font-bold tracking-widest uppercase text-emerald-800">Hiring · Six-month internship</span>
-                    <h1 className="mt-4 text-4xl md:text-6xl leading-tight font-black tracking-tighter">Rounak Neema: DevOps, cloud &amp; SRE internships</h1>
-                    <p className="mt-5 max-w-3xl text-lg md:text-xl leading-relaxed text-gray-600">
-                        I&apos;m a final-year B.Tech Computer Science student at NMIMS (expected graduation: June 2027). I&apos;m looking for a six-month DevOps, cloud engineering or site reliability internship and can relocate anywhere in India.
-                    </p>
-                    <div className="mt-6 flex flex-wrap gap-3">
-                        <Link href="/contact#hiring" className="inline-flex items-center gap-2 rounded-full bg-black px-6 py-3 font-bold text-white hover:bg-zinc-800">
-                            Contact me about an internship <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
-                        </Link>
-                        <a href="/resume-sre.pdf" className="inline-flex items-center gap-2 rounded-full border border-gray-300 px-6 py-3 font-bold hover:bg-gray-100">
-                            <FileText aria-hidden="true" className="size-4 shrink-0" /> DevOps / SRE résumé (PDF)
-                        </a>
-                    </div>
-                </header>
-
-                <section aria-labelledby="infra-proof" className="mb-14">
-                    <h2 id="infra-proof" className="text-3xl font-black tracking-tight mb-6">Infrastructure &amp; reliability work</h2>
-                    <div className="grid gap-5 md:grid-cols-2">
-                        {evidence.map((item) => (
-                            <article key={item.title} className="flex flex-col rounded-xl border border-gray-200 bg-gray-50 p-6">
-                                <span className="font-mono text-xs font-bold uppercase text-emerald-800">{item.track}</span>
-                                <h3 className="mt-2 text-xl font-bold">{item.title}</h3>
-                                <p className="mt-3 mb-4 leading-relaxed text-gray-700">{item.description}</p>
-                                <Link className="mt-auto font-bold underline underline-offset-4" href={item.href}>{item.label}</Link>
-                            </article>
-                        ))}
-                    </div>
-                </section>
-
-                <section aria-labelledby="other-tracks" className="mb-14">
-                    <h2 id="other-tracks" className="text-3xl font-black tracking-tight mb-5">Also open to cybersecurity, AI &amp; backend roles</h2>
-                    <ul className="space-y-4 max-w-3xl text-gray-700">
-                        <li><strong className="text-black">Defensive cybersecurity:</strong> Container image scanning in <Link className="underline underline-offset-4" href="/projects/pipelineforge">PipelineForge</Link> and role-based access and audit logging in <Link className="underline underline-offset-4" href="/projects/metromind">MetroMind</Link>. <a className="font-bold underline underline-offset-4" href="/resume-cybersec.pdf">Cybersecurity résumé (PDF)</a>.</li>
-                        <li><strong className="text-black">AI engineering:</strong> <Link className="underline underline-offset-4" href="/projects/metromind">MetroMind</Link> combines document text extraction (OCR) and vector search for document retrieval.</li>
-                        <li><strong className="text-black">Backend engineering:</strong> <Link className="underline underline-offset-4" href="/open-source#spqr">SPQR</Link> shows my work on a Go request path; <Link className="underline underline-offset-4" href="/projects/metromind">MetroMind</Link> shows my work on containerized services behind an API gateway.</li>
-                    </ul>
-                </section>
-            </div>
-            <div className="px-6 md:px-12 max-w-[1400px] mx-auto"><Footer /></div>
+        <main className="rn-editorial-shell pb-14">
+            <header className="rn-editorial-masthead">
+                <p className="rn-review-label mb-3">Internship and campus placement</p>
+                <h1>Hiring profile<span>.</span></h1>
+                <p>I’m Rounak Neema, a final-year computer science student seeking a six-month DevOps, cloud engineering, or site reliability internship. Review my work, technical skills, and availability below.</p>
+                <dl className="rn-review-facts">
+                    <div><dt>Education</dt><dd>B.Tech Computer Science, NMIMS</dd></div>
+                    <div><dt>Expected graduation</dt><dd>June 2027</dd></div>
+                    <div><dt>Internship length</dt><dd>Six months</dd></div>
+                    <div><dt>Location</dt><dd>India · Open to relocation</dd></div>
+                </dl>
+                <div className="rn-review-actions">
+                    <a className="rn-review-button rn-review-button-primary" href="/contact#hiring">Contact me about hiring <ArrowRight size={16} aria-hidden="true" /></a>
+                    <a className="rn-review-button" href="/resume-sre.pdf"><FileText size={16} aria-hidden="true" /> DevOps / SRE résumé</a>
+                    <a className="rn-review-button" href="/resume-cybersec.pdf"><FileText size={16} aria-hidden="true" /> Cybersecurity résumé</a>
+                </div>
+                <nav aria-label="Hiring page sections" className="rn-review-jump">
+                    <a className="rn-review-link" href="#work-samples">Work samples</a>
+                    <a className="rn-review-link" href="#technical-skills">Technical skills</a>
+                    <a className="rn-review-link" href="#review-questions">Review questions</a>
+                </nav>
+            </header>
+            <section id="work-samples" aria-labelledby="samples-title" className="rn-review-section">
+                <h2 id="samples-title">Work samples for your team</h2>
+                <p>Each sample identifies what I worked on and gives reviewers a direct route to the supporting evidence.</p>
+                <ProjectEvidence />
+            </section>
+            <section id="technical-skills" aria-labelledby="hire-skills-title" className="rn-review-section">
+                <h2 id="hire-skills-title">Technical skills in practice</h2>
+                <p>DevOps, cloud, and SRE are my primary interests. I’m also open to backend, defensive security, and applied AI work where these skills fit.</p>
+                <SkillsEvidence />
+            </section>
+            <section id="review-questions" aria-labelledby="questions-title" className="rn-review-section rn-review-questions">
+                <h2 id="questions-title">Questions for the first review</h2>
+                {questions.map(item => <details key={item.title}><summary>{item.title}</summary><p>{item.answer}</p></details>)}
+            </section>
+            <section className="rn-review-section" aria-labelledby="discuss-title">
+                <h2 id="discuss-title">Talk through the work</h2>
+                <p>For an interview or campus placement discussion, I can walk through the release workflow, the SPQR review, or the design and trade-offs behind a project relevant to your team.</p>
+                <div className="rn-review-actions">
+                    <a className="rn-review-button rn-review-button-primary" href="/contact#hiring">Get in touch <ArrowRight size={16} aria-hidden="true" /></a>
+                    <a className="rn-review-button" href="mailto:rounakneema414@gmail.com">Email Rounak</a>
+                    <a className="rn-review-button" href="/portfolio">View portfolio</a>
+                </div>
+            </section>
         </main>
     );
 }

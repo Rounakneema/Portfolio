@@ -1,5 +1,4 @@
 "use client";
-import { Footer } from "./portfolio/layout/Footer";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -350,7 +349,6 @@ export function HubClient({ questions }: { questions: Question[] }) {
             </div>
           </section>
         </main>
-        <Footer />
       </div>
     </div>
   );
