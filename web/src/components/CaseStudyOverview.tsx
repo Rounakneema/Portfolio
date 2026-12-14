@@ -32,6 +32,7 @@ export function CaseStudyOverview({ project, story }: { project: Project; story:
     const questions = [
         { question: `What does ${story.title} do?`, answer: story.steps.map(step => step.text).join(' ') },
         { question: `Who is ${story.title} for?`, answer: story.audience },
+        { question: 'What are some other ways to use it?', answer: story.otherUses.map(use => use.text).join(' ') },
         { question: 'What does the project demonstrate?', answer: story.shows },
         { question: 'What is the current status?', answer: story.scope },
     ];
@@ -67,6 +68,10 @@ export function CaseStudyOverview({ project, story }: { project: Project; story:
                         <h2 id="problem-title" className="text-2xl font-bold tracking-tight">The problem</h2>
                         <p className="mt-2 max-w-prose text-base leading-relaxed text-gray-700">{story.problem}</p>
                     </section>
+                    <section aria-labelledby="built-title" className="mt-7">
+                        <h2 id="built-title" className="text-2xl font-bold tracking-tight">What the project includes</h2>
+                        <p className="mt-2 max-w-prose leading-relaxed text-gray-700">{story.built}</p>
+                    </section>
                     <section aria-labelledby="example-title" className="mt-6 rounded-lg border border-blue-200 bg-blue-50 p-5">
                         <h2 id="example-title" className="text-lg font-bold">An example</h2>
                         <p className="mt-2 max-w-prose leading-relaxed text-gray-800">{story.example}</p>
@@ -81,6 +86,17 @@ export function CaseStudyOverview({ project, story }: { project: Project; story:
                                 </li>
                             ))}
                         </ol>
+                    </section>
+                    <section aria-labelledby="other-uses-title" className="mt-7">
+                        <h2 id="other-uses-title" className="text-2xl font-bold tracking-tight">{project.status === 'concept' ? 'Other ways it could be used' : 'Other ways to use it'}</h2>
+                        <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+                            {story.otherUses.map(use => (
+                                <li key={use.title} className="rounded-lg border border-gray-200 p-4">
+                                    <h3 className="font-bold">{use.title}</h3>
+                                    <p className="mt-1.5 leading-relaxed text-gray-700">{use.text}</p>
+                                </li>
+                            ))}
+                        </ul>
                     </section>
                     <section aria-labelledby="review-title" className="mt-7">
                         <h2 id="review-title" className="text-2xl font-bold tracking-tight">What the project shows</h2>

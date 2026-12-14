@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { TitleHandler } from '@/components/TitleHandler';
 import { AnalyticsTracker } from '@/components/AnalyticsTracker';
 import './globals.css';
+import './project-chrome.css';
 
 export default function RootLayout({
   children,

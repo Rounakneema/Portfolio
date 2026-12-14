@@ -1,6 +1,5 @@
 import React from 'react';
 import { ProjectJsonLd } from '@/components/ProjectJsonLd';
-import { DevContextNav } from '@/components/devcontext/DevContextNav';
 import { DevContextHero } from '@/components/devcontext/DevContextHero';
 import { DevContextWorkflow } from '@/components/devcontext/DevContextWorkflow';
 import { DevContextFeatures } from '@/components/devcontext/DevContextFeatures';
@@ -25,9 +24,6 @@ export default function DevContextPage() {
 
       {/* Screen Reader Semantic Title */}
       <h1 className="sr-only">DevContext - Grounded Codebase Intelligence &amp; Technical Interview Confidence</h1>
-
-      {/* Navigation */}
-      <DevContextNav />
 
       {/* Hero Workspace with Layered Desk */}
       <DevContextHero />
