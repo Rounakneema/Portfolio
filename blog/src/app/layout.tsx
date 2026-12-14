@@ -5,6 +5,7 @@ import { UnifiedFooter } from '@/components/UnifiedFooter';
 import { AnalyticsTracker } from '@/components/AnalyticsTracker';
 import './globals.css';
 import './editorial.css';
+import './journal-brand.css';
 
 export const metadata: Metadata = {
   title: 'Engineering Notes | Rounak Neema',
@@ -44,7 +45,7 @@ export default function RootLayout({
         <a className="journal-skip" href="#blog-main">Skip to content</a>
         <header className="journal-header">
           <nav className="journal-shell" aria-label="Site">
-            <a href="/blog" className="journal-wordmark"><span>RN.</span> Engineering Notes</a>
+            <a href="/blog" className="journal-wordmark"><span className="rn-mark" aria-hidden="true">RN</span> Engineering Notes</a>
             <div>
               <a href="/blog/feed.xml">RSS</a>
               <a href="/portfolio">Portfolio</a>

@@ -98,7 +98,10 @@ export default async function PostPage({ params }: PostPageProps) {
                     <h1>{post.title}</h1>
                     <p className="journal-deck">{post.excerpt}</p>
                     <div className="journal-byline">
-                        <a href={blogAuthor.url} className="journal-link">{blogAuthor.name}</a>
+                        <a href={blogAuthor.url} className="journal-link reader-author">
+                            <span className="rn-mark" aria-hidden="true">RN</span>
+                            {blogAuthor.name}
+                        </a>
                         {post.publishedDate && (
                             <span>Published <time dateTime={post.publishedDate}>{format(new Date(`${post.publishedDate}T12:00:00`), 'MMM d, yyyy')}</time></span>
                         )}

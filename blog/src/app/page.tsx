@@ -12,6 +12,9 @@ export const metadata = {
 export default function Home() {
   const posts = getAllPosts();
   const featured = posts.find(post => post.slug === 'ast-code-indexing-vs-naive-rag') ?? posts[0];
+  const revealr = ['go-raw-packet-scanner', 'go-packet-scanner-vs-nmap-benchmarks']
+    .map(slug => posts.find(post => post.slug === slug))
+    .filter(post => post !== undefined);
   const summaries = posts.map(({ slug, title, excerpt, tags, readingTime }) => ({ slug, title, excerpt, tags, readingTime }));
 
   return (
@@ -19,7 +22,10 @@ export default function Home() {
       <JsonLd type="blog" />
       <header className="journal-intro">
         <h1>Engineering Notes<span>.</span></h1>
-        <p>Systems, infrastructure, security, and experiments from Rounak Neema.</p>
+        <div className="journal-masthead">
+          <p>I write about the systems I build, the decisions behind them, and what I learn when I test them.</p>
+          <a className="journal-signature" href="/portfolio"><span>Written by</span>Rounak Neema <span aria-hidden="true">↗</span></a>
+        </div>
       </header>
       {featured && (
         <section className="journal-feature" aria-labelledby="featured-title">
@@ -39,6 +45,25 @@ export default function Home() {
         <h2 id="articles-title" className="archive-title">Latest writing</h2>
         <PostList posts={summaries} />
       </section>
+      {revealr.length === 2 && (
+        <section className="journal-series" aria-labelledby="series-title">
+          <div>
+            <p className="journal-label">From the project notebook</p>
+            <h2 id="series-title">Building Revealr</h2>
+            <p>Follow the project from the original Go scanner design to the benchmark write-up.</p>
+          </div>
+          <ol>
+            {revealr.map(post => (
+              <li key={post.slug}>
+                <Link href={`/posts/${post.slug}`}>
+                  <span>{post.title}<small>{post.readingTime}</small></span>
+                  <ArrowRight size={18} aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
     </main>
   );
 }
