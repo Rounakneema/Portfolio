@@ -1,15 +1,14 @@
 import { NextResponse } from 'next/server';
 import { headers } from 'next/headers';
+import { canonicalProjectHost } from '@/lib/canonical-host';
 
 export async function GET() {
   const headersList = await headers();
   const host = headersList.get('host') || 'revealr.rounakneema.in';
   
-  // llms.txt is a Markdown reference, not a Sitemap protocol file.
-  const isDizzy = host === 'dizzy.rounakneema.in';
-  const sitemapLines = isDizzy
-    ? 'Sitemap: https://dizzy.rounakneema.in/sitemap.xml'
-    : `Sitemap: https://${host}/sitemap.xml\nSitemap: https://${host}/llms.txt`;
+  // llms.txt remains public but is not a Sitemap protocol file.
+  const origin = canonicalProjectHost(host)?.origin ?? `https://${host}`;
+  const sitemapLines = `Sitemap: ${origin}/sitemap.xml`;
 
   const content = `User-agent: *
 Allow: /
@@ -34,7 +33,7 @@ ${sitemapLines}
   return new NextResponse(content, {
     headers: {
       'Content-Type': 'text/plain',
-      'Cache-Control': 'public, max-age=86400, s-maxage=86400',
+      'Cache-Control': 'public, max-age=3600, s-maxage=3600',
     },
   });
 }

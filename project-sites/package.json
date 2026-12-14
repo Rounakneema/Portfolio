@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "npm run test:seo && next build",
+    "test:seo": "node --experimental-strip-types --test tests/canonical-host.test.mjs",
     "start": "next start",
     "lint": "eslint"
   },
