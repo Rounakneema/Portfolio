@@ -1,7 +1,6 @@
 import { pageMetadata } from '@/lib/seo';
 import Link from 'next/link';
 import { ArrowRight, Code2, Cpu, Server, Shield } from 'lucide-react';
-import { Navbar } from '@/components/portfolio/layout/Navbar';
 import { Footer } from '@/components/portfolio/layout/Footer';
 import JsonLd from '@/components/JsonLd';
 
@@ -41,8 +40,7 @@ export default function FreelancePage() {
     return (
         <main className="min-h-screen bg-white text-black font-sans selection:bg-black selection:text-white">
             <JsonLd type="freelance" />
-            <Navbar />
-            <div className="px-6 md:px-12 max-w-[1200px] mx-auto pt-28">
+            <div className="px-6 md:px-12 max-w-[1200px] mx-auto pt-12">
                 <header className="mb-14 pb-8 border-b border-gray-200">
                     <span className="font-mono text-xs font-bold tracking-widest text-emerald-800 uppercase">Freelance engineering</span>
                     <h1 className="mt-4 text-4xl md:text-6xl font-black tracking-tighter leading-tight">Build something useful with Rounak Neema</h1>

@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Navbar } from '@/components/portfolio/layout/Navbar';
 import { Footer } from '@/components/portfolio/layout/Footer';
 import type { ReactNode } from 'react';
 
@@ -23,8 +22,7 @@ export function ToolLayout({ name, description, index = false, children }: {
 }) {
     return (
         <div className="min-h-screen bg-white font-sans text-black">
-            <Navbar />
-            <main className="mx-auto max-w-5xl px-5 pb-20 pt-28 md:px-10">
+            <main className="mx-auto max-w-5xl px-5 pb-20 pt-12 md:px-10">
                 <header className="mb-8 border-b border-gray-200 pb-8">
                     <Link href={index ? '/' : '/tools'} className={`${linkClass} font-mono text-xs uppercase tracking-wider`}>
                         {index ? '← Portfolio' : '← Engineering tools'}

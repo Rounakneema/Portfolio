@@ -53,21 +53,7 @@ export default async function PostPage({ params }: PostPageProps) {
             <ReadingProgress />
             <CodeBlockEnhancer />
 
-            {/* Top Navigation Bar */}
-            <nav className="glass-header fixed top-0 left-0 right-0 z-40 px-6 py-4 flex justify-between items-center">
-                <div className="font-mono text-xs md:text-sm text-gray-500 flex items-center gap-2">
-                    <Link href="/" className="hover:text-cyan transition-colors">ROOT</Link>
-                    <span>/</span>
-                    <Link href="/" className="hover:text-cyan transition-colors">ARCHIVES</Link>
-                    <span>/</span>
-                    <span className="text-cyan uppercase">OP-{post.slug.substring(0, 8)}</span>
-                </div>
-                <div className="font-mono text-[10px] text-green-500 border border-green-500/30 px-2 py-1 rounded bg-green-500/10">
-                    CLEARANCE: PUBLIC
-                </div>
-            </nav>
-
-            <main className="pt-40 pb-32 px-6 md:px-12 max-w-[90rem] mx-auto flex flex-col md:flex-row gap-16 relative">
+            <main className="pt-12 pb-32 px-6 md:px-12 max-w-[90rem] mx-auto flex flex-col md:flex-row gap-16 relative">
 
                 {/* Sidebar TOC */}
                 <aside className="hidden md:block w-80 sticky top-40 h-fit shrink-0">

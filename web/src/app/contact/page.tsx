@@ -1,5 +1,4 @@
 import { pageMetadata } from '@/lib/seo';
-import { Navbar } from '@/components/portfolio/layout/Navbar';
 import { Footer } from '@/components/portfolio/layout/Footer';
 import Link from 'next/link';
 import { Mail, Clock, ShieldCheck, CheckCircle2, ArrowRight, Github, Linkedin, FileText, Send, Sparkles } from 'lucide-react';
@@ -12,9 +11,8 @@ export default function ContactPage() {
     return (
         <main className="min-h-screen bg-white text-black font-sans selection:bg-black selection:text-white">
             <JsonLd type="home" />
-            <Navbar />
 
-            <div className="px-6 md:px-12 max-w-[1200px] mx-auto pt-28">
+            <div className="px-6 md:px-12 max-w-[1200px] mx-auto pt-12">
                 {/* Header */}
                 <header id="hiring" className="scroll-mt-28 mb-14 pb-8 border-b border-gray-200">
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full mb-4 bg-emerald-50 border border-emerald-200">

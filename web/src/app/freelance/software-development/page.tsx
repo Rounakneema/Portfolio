@@ -1,4 +1,3 @@
-import { Navbar } from '@/components/portfolio/layout/Navbar';
 import { Footer } from '@/components/portfolio/layout/Footer';
 import Link from 'next/link';
 import { ArrowLeft, Terminal, CheckCircle2, ArrowRight, ArrowUpRight, Cpu, Database, Server } from 'lucide-react';
@@ -25,9 +24,8 @@ export default function SoftwareDevelopmentServicesPage() {
     return (
         <main className="min-h-screen bg-white text-black font-sans selection:bg-black selection:text-white">
             <JsonLd type="freelance" />
-            <Navbar />
 
-            <div className="px-6 md:px-12 max-w-[1200px] mx-auto pt-28">
+            <div className="px-6 md:px-12 max-w-[1200px] mx-auto pt-12">
                 {/* Back navigation */}
                 <div className="mb-6">
                     <Link

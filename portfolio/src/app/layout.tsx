@@ -5,6 +5,8 @@ import { AnalyticsTracker } from '@/components/AnalyticsTracker';
 import Script from 'next/script';
 import JsonLd from '@/components/JsonLd';
 import './styles.css';
+import '../../../shared/site-header.css';
+import { SiteHeader } from '../../../shared/SiteHeader';
 
 export const metadata: Metadata = {
     title: 'Rounak Neema | Cybersecurity, DevSecOps & Cloud Engineering',
@@ -20,10 +22,12 @@ export default function RootLayout({
 }) {
     return (
         <html lang="en">
-            <body className="bg-paper text-black font-sans antialiased">
+            <head><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&amp;display=swap" rel="stylesheet" /></head>
+            <body className="bg-white text-black font-sans antialiased">
                 <TitleHandler />
                 <JsonLd type="portfolio" />
-                {children}
+                <SiteHeader current="portfolio" />
+                <div id="site-content" tabIndex={-1}>{children}</div>
                 <Analytics />
                 <AnalyticsTracker />
             

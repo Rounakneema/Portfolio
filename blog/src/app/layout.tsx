@@ -4,6 +4,8 @@ import type { Metadata } from 'next';
 import { UnifiedFooter } from '@/components/UnifiedFooter';
 import { AnalyticsTracker } from '@/components/AnalyticsTracker';
 import './globals.css';
+import '../../../shared/site-header.css';
+import { SiteHeader } from '../../../shared/SiteHeader';
 import './editorial.css';
 import './journal-brand.css';
 
@@ -42,17 +44,8 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&amp;family=JetBrains+Mono:wght@400;700&amp;family=Newsreader:opsz,wght@6..72,400..700&display=swap" rel="stylesheet" />
       </head>
       <body className="min-h-screen flex flex-col selection:bg-blue-100 selection:text-blue-900 bg-white text-black">
-        <a className="journal-skip" href="#blog-main">Skip to content</a>
-        <header className="journal-header">
-          <nav className="journal-shell" aria-label="Site">
-            <a href="/blog" className="journal-wordmark"><span className="rn-mark" aria-hidden="true">RN</span> Engineering Notes</a>
-            <div>
-              <a href="/blog/feed.xml">RSS</a>
-              <a href="/portfolio">Portfolio</a>
-            </div>
-          </nav>
-        </header>
-        <div className="flex-1">{children}</div>
+        <SiteHeader current="writing" />
+        <div id="site-content" tabIndex={-1} className="flex-1">{children}</div>
         <UnifiedFooter />
         <Analytics />
         <AnalyticsTracker />
