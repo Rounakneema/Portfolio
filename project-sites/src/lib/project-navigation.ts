@@ -43,6 +43,20 @@ const navigation: Record<string, ProjectNavigation> = {
     },
 };
 
+// Public project hosts have clean root paths; shared previews retain the slug.
+export function projectRoutePrefix(slug: string, host: string) {
+    const hostname = host.toLowerCase().replace(/:\d+$/, '').replace(/^www\./, '');
+    const canonical = hostname === `${slug}.rounakneema.in` || hostname === `${slug}.localhost`;
+    const axiomAlias = slug === 'axiomos' && hostname === 'axiom-os.rounakneema.in';
+    return canonical || axiomAlias ? '' : `/${slug}`;
+}
+
+export function projectHref(routePrefix: string, path: string) {
+    if (path === '/') return routePrefix || '/';
+    if (path.startsWith('/#')) return (routePrefix || '/') + path.slice(1);
+    return routePrefix + path;
+}
+
 export function projectNavigation(slug: string, routePrefix = `/${slug}`) {
     const project = navigation[slug];
     if (!project) return null;

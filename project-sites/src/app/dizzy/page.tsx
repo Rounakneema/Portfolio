@@ -24,9 +24,8 @@ export default function DizzyPage() {
             </span>
 
             <h1 className="text-5xl sm:text-6xl lg:text-[76px] font-bold tracking-tight text-neutral-900 leading-[1.04] mb-8">
-              Design<br />
-              by voice<br />
-              <span className="text-neutral-400 font-bold">or by text.</span>
+              AI design editor<br />
+              <span className="text-neutral-400 font-bold">by voice or text.</span>
             </h1>
 
             <p className="text-neutral-600 text-base sm:text-lg leading-relaxed max-w-md mb-10">
@@ -102,6 +101,7 @@ export default function DizzyPage() {
                       </svg>
                       <input
                         type="text"
+                        aria-label="Search layers in the design preview"
                         readOnly
                         placeholder="Search"
                         className="w-full bg-white border border-neutral-200 rounded pl-6 pr-2 py-1 text-[10px] text-neutral-600 placeholder-neutral-400"

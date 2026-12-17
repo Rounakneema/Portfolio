@@ -1,26 +1,27 @@
 ﻿'use client';
 
 import Link from 'next/link';
+import { projectHref } from '@/lib/project-navigation';
 import { motion } from 'framer-motion';
 import { usePathname } from 'next/navigation';
 import { Github } from 'lucide-react';
 
-export function RevealrNav() {
+export function RevealrNav({ routePrefix }: { routePrefix: string }) {
   const pathname = usePathname() || '';
     
   const nav = [
-    { href: "/", label: 'Overview', exact: true },
-    { href: `/architecture`, label: 'Architecture' },
-    { href: `/benchmarks`, label: 'Benchmarks' },
-    { href: `/security`, label: 'Security' },
-    { href: `/docs`, label: 'Docs' },
-    { href: `/changelog`, label: 'Changelog' },
+    { href: projectHref(routePrefix, "/"), label: 'Overview', exact: true },
+    { href: projectHref(routePrefix, "/architecture"), label: 'Architecture' },
+    { href: projectHref(routePrefix, "/benchmarks"), label: 'Benchmarks' },
+    { href: projectHref(routePrefix, "/security"), label: 'Security' },
+    { href: projectHref(routePrefix, "/docs"), label: 'Docs' },
+    { href: projectHref(routePrefix, "/changelog"), label: 'Changelog' },
   ];
 
   return (
     <motion.nav initial={{ y: -100 }} animate={{ y: 0 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }} className="sticky top-0 z-50 border-b border-white/[0.07] bg-[#080b0a]/85 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 md:px-10">
-        <Link href="/" className="flex items-center gap-3 group">
+        <Link prefetch={false} href={projectHref(routePrefix, "/")} className="flex items-center gap-3 group">
           <span className="text-green-400 text-xl font-black tracking-tight group-hover:text-green-300 transition-colors">
             REVEALR
           </span>
@@ -34,7 +35,7 @@ export function RevealrNav() {
               ? pathname === n.href || pathname === "/"
               : pathname.startsWith(n.href);
             return (
-              <Link
+              <Link prefetch={false}
                 key={n.href}
                 href={n.href}
                 className={`text-xs tracking-wider transition-colors font-mono ${

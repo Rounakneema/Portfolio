@@ -26,8 +26,8 @@ export default function RevealrHome() {
               Authorized Network Inventory &amp; Security Scanning
             </span>
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-white uppercase tracking-tighter leading-tight mb-6">
-              See what is exposed.<br />
-              <span className="text-lime-400">Know what changed.</span>
+              Network security scanning.<br />
+              <span className="text-lime-400">See what changed.</span>
             </h1>
             <p className="text-zinc-400 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
               Revealr helps you discover exposed services on authorized networks, compare scan history and investigate potential security issues. The dashboard below shows an example inventory, not a live scan.

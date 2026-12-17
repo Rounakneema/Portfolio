@@ -98,10 +98,10 @@ export function AxiomDashboardWindow() {
                     <div>
                         {/* Greeting Header */}
                         <div className="mb-4">
-                            <h4 className="font-serif text-base sm:text-lg font-bold text-[#1c1917] flex items-center gap-1.5">
+                            <p className="font-serif text-base sm:text-lg font-bold text-[#1c1917] flex items-center gap-1.5">
                                 <span>Good evening, Rounak</span>
                                 <span>☕</span>
-                            </h4>
+                            </p>
                             <p className="text-xs text-[#57534e]">
                                 Here&apos;s how your day is going.
                             </p>

@@ -1,7 +1,6 @@
 import { headers } from 'next/headers';
-import { dizzyRoutePrefix } from '@/lib/dizzy-seo';
 import type { ReactNode } from 'react';
-import { projectNavigation } from '@/lib/project-navigation';
+import { projectNavigation, projectRoutePrefix } from '@/lib/project-navigation';
 
 type ReferenceSection = 'architecture' | 'benchmarks' | 'changelog' | 'decisions' | 'docs' | 'security';
 
@@ -14,12 +13,12 @@ type ProjectReferenceHeaderProps = {
 };
 
 export async function ProjectReferenceHeader({ slug, section, title, children, wide = false }: ProjectReferenceHeaderProps) {
-    const prefix = slug === 'dizzy' ? dizzyRoutePrefix((await headers()).get('host') ?? '') : `/${slug}`;
+    const prefix = projectRoutePrefix(slug, (await headers()).get('host') ?? '');
     const project = projectNavigation(slug, prefix);
     if (!project) return null;
 
     const current = `${prefix}/${section}`;
-    const sectionLinks = project.projectLinks.filter(link => link.href.startsWith(prefix + '/') && link.href !== project.overview);
+    const sectionLinks = project.projectLinks.filter(link => link.href.startsWith(prefix + '/') && link.href !== project.overview && !link.href.includes('#'));
 
     return (
         <header className={`project-reference-header${wide ? ' project-reference-header-wide' : ''}`}>

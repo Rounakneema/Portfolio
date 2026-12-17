@@ -47,8 +47,8 @@ export default function AxiomPage() {
 
                             <ScrollReveal direction="up" delay={0.1}>
                                 <h1 className="font-serif text-5xl sm:text-6xl xl:text-7xl font-normal tracking-tight text-[#1c1917] leading-[1.04]">
-                                    Make time<br />
-                                    for what matters.
+                                    Local-first AI<br />
+                                    for focused days.
                                 </h1>
                             </ScrollReveal>
 
@@ -78,7 +78,7 @@ export default function AxiomPage() {
                         </div>
 
                         {/* Hero Right: Integrated Cozy Desk Scene */}
-                        <div className="lg:col-span-7 relative" id="companion">
+                        <div className="lg:col-span-7 relative" id="companion-preview">
                             <ScrollReveal direction="up" delay={0.15}>
                                 <div className="relative w-full rounded-2xl overflow-hidden [mask-image:linear-gradient(to_right,transparent_0%,black_6%,black_100%)]">
                                     <div className="relative w-full aspect-[600/275]">

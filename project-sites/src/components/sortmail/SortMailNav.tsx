@@ -2,17 +2,18 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { projectHref } from '@/lib/project-navigation';
 
-export function SortMailNav() {
+export function SortMailNav({ routePrefix }: { routePrefix: string }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
-    { name: 'Overview', href: '/sortmail' },
-    { name: 'How It Works', href: '/sortmail#features' },
-    { name: 'Intelligence', href: '/sortmail#intelligence' },
-    { name: 'Architecture', href: '/sortmail/architecture' },
-    { name: 'Decisions', href: '/sortmail/decisions' },
-    { name: 'Docs', href: '/sortmail/docs' },
+    { name: 'Overview', href: projectHref(routePrefix, "/") },
+    { name: 'How It Works', href: projectHref(routePrefix, "/#features") },
+    { name: 'Intelligence', href: projectHref(routePrefix, "/#intelligence") },
+    { name: 'Architecture', href: projectHref(routePrefix, "/architecture") },
+    { name: 'Decisions', href: projectHref(routePrefix, "/decisions") },
+    { name: 'Docs', href: projectHref(routePrefix, "/docs") },
   ];
 
   return (
@@ -21,7 +22,7 @@ export function SortMailNav() {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <div className="flex items-center gap-8">
-            <Link href="/sortmail" className="flex items-center gap-2.5 text-xl font-bold tracking-tight text-neutral-900 hover:opacity-85 transition-opacity">
+            <Link prefetch={false} href={projectHref(routePrefix, "/")} className="flex items-center gap-2.5 text-xl font-bold tracking-tight text-neutral-900 hover:opacity-85 transition-opacity">
               <span className="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center shadow-sm">
                 <svg viewBox="0 0 24 24" className="w-4 h-4 fill-none stroke-current stroke-[2.5]" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M4 7h16M4 12h12M4 17h8" />
@@ -33,7 +34,7 @@ export function SortMailNav() {
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center space-x-7 text-sm font-normal text-neutral-600">
               {navItems.map((item) => (
-                <Link
+                <Link prefetch={false}
                   key={item.name}
                   href={item.href}
                   className="hover:text-neutral-900 transition-colors"
@@ -88,7 +89,7 @@ export function SortMailNav() {
         {mobileMenuOpen && (
           <div className="md:hidden py-4 border-t border-neutral-200/60 space-y-3">
             {navItems.map((item) => (
-              <Link
+              <Link prefetch={false}
                 key={item.name}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}

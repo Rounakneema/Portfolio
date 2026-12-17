@@ -172,17 +172,17 @@ export default function DecisionsPage() {
                 {/* Bottom Navigation */}
                 <div className="pt-8 border-t border-[#e5ded2] flex flex-col sm:flex-row items-center justify-between gap-4">
                     <Link
-                        href="/axiomos"
+                        href="https://axiomos.rounakneema.in/"
                         className="text-xs font-semibold text-[#2d5a3f] hover:text-[#1c1917] transition-colors flex items-center gap-2"
                     >
                         <ArrowLeft className="w-4 h-4" />
                         <span>Return to AXIOM OS Overview</span>
                     </Link>
                     <div className="flex items-center gap-4 text-xs font-mono text-[#57534e]">
-                        <Link href="/axiomos/architecture" className="hover:text-[#2d5a3f] transition-colors">
+                        <Link href="https://axiomos.rounakneema.in/architecture" className="hover:text-[#2d5a3f] transition-colors">
                             System Architecture &rarr;
                         </Link>
-                        <Link href="/axiomos/docs" className="hover:text-[#2d5a3f] transition-colors">
+                        <Link href="https://axiomos.rounakneema.in/docs" className="hover:text-[#2d5a3f] transition-colors">
                             System Documentation &rarr;
                         </Link>
                     </div>

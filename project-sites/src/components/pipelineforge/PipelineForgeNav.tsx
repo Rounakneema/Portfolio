@@ -2,14 +2,15 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { projectHref } from '@/lib/project-navigation';
 
-export function PipelineForgeNav() {
+export function PipelineForgeNav({ routePrefix }: { routePrefix: string }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navLinks = [
-    { name: 'Architecture', href: '/architecture' },
-    { name: 'Decisions & Metrics', href: '/decisions' },
-    { name: 'Docs', href: '/docs' },
+    { name: 'Architecture', href: projectHref(routePrefix, "/architecture") },
+    { name: 'Decisions & Metrics', href: projectHref(routePrefix, "/decisions") },
+    { name: 'Docs', href: projectHref(routePrefix, "/docs") },
     { name: 'Source Code', href: 'https://github.com/Rounakneema/PipelineForge' },
   ];
 
@@ -20,7 +21,7 @@ export function PipelineForgeNav() {
           
           {/* Brand Logo */}
           <div className="flex items-center gap-8">
-            <Link href="/" className="flex items-center text-lg font-bold tracking-tight text-neutral-900 group">
+            <Link prefetch={false} href={projectHref(routePrefix, "/")} className="flex items-center text-lg font-bold tracking-tight text-neutral-900 group">
               <span className="text-[#f97316] font-mono mr-1.5 font-black text-xl transition-transform group-hover:scale-110">
                 //
               </span>
@@ -30,7 +31,7 @@ export function PipelineForgeNav() {
             {/* Desktop Navigation Links */}
             <div className="hidden md:flex items-center space-x-7 text-sm font-medium text-neutral-600">
               {navLinks.map((link) => (
-                <Link
+                <Link prefetch={false}
                   key={link.name}
                   href={link.href}
                   className="hover:text-neutral-950 transition-colors"
@@ -55,8 +56,8 @@ export function PipelineForgeNav() {
               <span>GitHub</span>
               <span className="text-xs">↗</span>
             </a>
-            <Link
-              href="/docs"
+            <Link prefetch={false}
+              href={projectHref(routePrefix, "/docs")}
               className="bg-neutral-950 hover:bg-neutral-800 text-white font-medium px-4 py-2 rounded-lg text-sm transition-all shadow-sm active:scale-95 flex items-center gap-1.5"
             >
               <span>View Docs</span>
@@ -66,8 +67,8 @@ export function PipelineForgeNav() {
 
           {/* Mobile Menu Button */}
           <div className="flex md:hidden items-center gap-3">
-            <Link
-              href="/docs"
+            <Link prefetch={false}
+              href={projectHref(routePrefix, "/docs")}
               className="bg-neutral-950 text-white text-xs font-medium px-3 py-1.5 rounded-lg"
             >
               Docs
@@ -93,7 +94,7 @@ export function PipelineForgeNav() {
         {mobileOpen && (
           <div className="md:hidden py-4 border-t border-neutral-100 space-y-3">
             {navLinks.map((link) => (
-              <Link
+              <Link prefetch={false}
                 key={link.name}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}

@@ -1,21 +1,22 @@
 'use client';
 import Link from 'next/link';
+import { projectHref } from '@/lib/project-navigation';
 import { motion } from 'framer-motion';
 import { usePathname } from 'next/navigation';
 
-export function OsaNav() {
+export function OsaNav({ routePrefix }: { routePrefix: string }) {
   const pathname = usePathname();
   
   const links = [
-    { label: 'Overview', href: '/' },
-    { label: 'Architecture', href: '/architecture' },
-    { label: 'Decisions', href: '/decisions' },
-    { label: 'Docs', href: '/docs' },
+    { label: 'Overview', href: projectHref(routePrefix, "/") },
+    { label: 'Architecture', href: projectHref(routePrefix, "/architecture") },
+    { label: 'Decisions', href: projectHref(routePrefix, "/decisions") },
+    { label: 'Docs', href: projectHref(routePrefix, "/docs") },
   ];
 
   const isActive = (href: string) => {
-    if (href === '/') return pathname === '/' || pathname === '/osa';
-    return pathname === href || pathname === `/osa${href}`;
+    const local = href === projectHref(routePrefix, '/') ? '/' : href.slice(routePrefix.length);
+    return pathname === href || pathname === local || pathname === `/osa${local === '/' ? '' : local}`;
   };
 
   return (
@@ -26,7 +27,7 @@ export function OsaNav() {
       className="sticky top-0 z-50 bg-[#07090d]/90 backdrop-blur-md border-b border-zinc-800/90"
     >
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between gap-6 h-14">
-        <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
+        <Link prefetch={false} href={projectHref(routePrefix, "/")} className="flex items-center gap-2.5 shrink-0 group">
           <span className="w-2.5 h-2.5 rounded-sm bg-[#ffb800] shadow-[0_0_10px_rgba(255,184,0,0.6)] group-hover:scale-110 transition-transform" />
           <span className="font-mono text-sm font-bold tracking-widest text-white uppercase">
             OSA
@@ -40,7 +41,7 @@ export function OsaNav() {
           {links.map((l) => {
             const active = isActive(l.href);
             return (
-              <Link
+              <Link prefetch={false}
                 key={l.label}
                 href={l.href}
                 aria-current={active ? 'page' : undefined}

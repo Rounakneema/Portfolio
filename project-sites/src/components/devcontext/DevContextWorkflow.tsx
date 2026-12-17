@@ -1,15 +1,11 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ArrowRight, Check, CheckSquare, Github, Terminal, Play, RotateCcw, Lightbulb } from 'lucide-react';
+import { ArrowRight, CheckSquare, Github, Lightbulb } from 'lucide-react';
 
 export function DevContextWorkflow() {
   const [activeQuestion, setActiveQuestion] = useState<number>(0);
   const [userRepo, setUserRepo] = useState<string>('https://github.com/rounakneema/Revealr');
-  const [userAnswer, setUserAnswer] = useState<string>(
-    'We implemented a decoupled worker queue using RabbitMQ and Go raw sockets to minimize packet drop rates under high concurrent burst loads.'
-  );
-  const [submitted, setSubmitted] = useState<boolean>(true);
 
   const sampleQuestions = [
     {
@@ -89,7 +85,7 @@ export function DevContextWorkflow() {
               {/* Interactive Quick Repository Input */}
               <div className="p-3 rounded-xl bg-white border border-[#e4ded2] shadow-2xs space-y-2">
                 <div className="flex items-center justify-between text-[10px] font-mono text-[#71717a]">
-                  <span className="font-bold text-[#18181b]">Quick Input Bar</span>
+                  <label htmlFor="devcontext-repo-url" className="font-bold text-[#18181b]">GitHub repository URL</label>
                   <span className="text-emerald-700 font-bold">Public repository</span>
                 </div>
 
@@ -97,7 +93,8 @@ export function DevContextWorkflow() {
                   <div className="flex-1 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#faf8f3] border border-[#dcd4c6]">
                     <Github className="w-3.5 h-3.5 text-[#18181b] shrink-0" />
                     <input
-                      type="text"
+                      id="devcontext-repo-url"
+                      type="url"
                       value={userRepo}
                       onChange={(e) => setUserRepo(e.target.value)}
                       placeholder="https://github.com/..."
@@ -275,7 +272,7 @@ export function DevContextWorkflow() {
                 </h3>
               </div>
               <p className="text-xs text-[#52525b] mb-5 leading-relaxed">
-                Simulate real technical interviews and receive instant feedback.
+                Explore sample mock interview feedback and see what to practice next.
               </p>
 
               {/* Mock Interview Simulation UI */}
@@ -320,7 +317,7 @@ export function DevContextWorkflow() {
 
                 {/* Sticky Evaluation Tag */}
                 <div className="p-1.5 rounded bg-[#fef9c3] border border-[#fef08a] text-[9px] text-[#713f12] leading-tight">
-                  <strong className="block font-semibold">Evaluation:</strong>
+                  <strong className="block font-semibold">Example evaluation:</strong>
                   Grounded response. Directly referenced queue decoupling.
                 </div>
               </div>

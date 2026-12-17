@@ -285,9 +285,9 @@ export function SortMailHeroInteractive() {
                     {activeThread.time}
                   </span>
                 </div>
-                <h3 className="text-xs sm:text-sm font-bold text-neutral-900 tracking-tight leading-snug truncate">
+                <p className="text-xs sm:text-sm font-bold text-neutral-900 tracking-tight leading-snug truncate">
                   {activeThread.subject}
-                </h3>
+                </p>
                 <p className="text-[10px] text-neutral-500 truncate">
                   From: <span className="text-neutral-700 font-medium">{activeThread.sender}</span> ({activeThread.email})
                 </p>

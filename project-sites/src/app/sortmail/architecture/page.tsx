@@ -58,7 +58,7 @@ export default function ArchitecturePage() {
               <span className="text-xs font-mono font-bold uppercase tracking-wider text-blue-600 block">
                 01 / DATABASE-FIRST
               </span>
-              <h3 className="text-base font-bold text-neutral-900">Immediate Page Renders</h3>
+              <h2 className="text-base font-bold text-neutral-900">Immediate Page Renders</h2>
               <p className="text-sm text-neutral-600 leading-relaxed">
                 SortMail eliminates blocking third-party API calls during inbox renders. Next.js reads directly from PostgreSQL in under 50 milliseconds while a background worker syncs delta state via Gmail historyId tokens.
               </p>
@@ -68,7 +68,7 @@ export default function ArchitecturePage() {
               <span className="text-xs font-mono font-bold uppercase tracking-wider text-blue-600 block">
                 02 / SSE STREAMING
               </span>
-              <h3 className="text-base font-bold text-neutral-900">Event-Driven Reactivity</h3>
+              <h2 className="text-base font-bold text-neutral-900">Event-Driven Reactivity</h2>
               <p className="text-sm text-neutral-600 leading-relaxed">
                 Rather than polling the server every few seconds, the client maintains a persistent Server-Sent Events stream. Redis Pub/Sub detects background extraction completions and pushes targeted cache invalidation signals.
               </p>
@@ -78,7 +78,7 @@ export default function ArchitecturePage() {
               <span className="text-xs font-mono font-bold uppercase tracking-wider text-blue-600 block">
                 03 / SINGLE-PASS LLM
               </span>
-              <h3 className="text-base font-bold text-neutral-900">Strict Cost Predictability</h3>
+              <h2 className="text-base font-bold text-neutral-900">Strict Cost Predictability</h2>
               <p className="text-sm text-neutral-600 leading-relaxed">
                 Instead of multi-hop autonomous agent loops, SortMail dispatches one dense JSON schema query per thread to Gemini 2.0 Flash, achieving deterministic extraction at approximately ₹0.25 per message.
               </p>

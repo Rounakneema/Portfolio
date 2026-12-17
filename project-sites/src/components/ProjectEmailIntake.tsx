@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
 import { Send, CheckCircle2 } from 'lucide-react';
 
 interface ProjectEmailIntakeProps {
@@ -17,6 +17,7 @@ interface ProjectEmailIntakeProps {
 }
 
 export function ProjectEmailIntake({ slug, projectName, isLight = false, customClasses }: ProjectEmailIntakeProps) {
+    const emailId = useId();
     const [email, setEmail] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSubmitted, setIsSubmitted] = useState(false);
@@ -123,8 +124,11 @@ export function ProjectEmailIntake({ slug, projectName, isLight = false, customC
             </p>
 
             <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row items-stretch gap-2.5">
+                <label htmlFor={emailId} className="sr-only">Email for {projectName} inquiries</label>
                 <input
+                    id={emailId}
                     type="email"
+                    autoComplete="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}

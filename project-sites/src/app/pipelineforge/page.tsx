@@ -24,9 +24,9 @@ export default function PipelineForgePage() {
             </span>
 
             <h1 className="text-5xl sm:text-6xl lg:text-[72px] font-bold tracking-tight text-neutral-900 leading-[1.05] mb-8">
-              From code change<br />
-              to repeatable<br />
-              release<span className="text-[#f97316]">.</span>
+              Automated CI/CD.<br />
+              Secure, repeatable<br />
+              releases<span className="text-[#f97316]">.</span>
             </h1>
 
             <p className="text-neutral-600 text-base sm:text-lg leading-relaxed max-w-lg mb-10">

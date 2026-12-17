@@ -50,8 +50,8 @@ export default function MetroMindHome() {
 
                   {/* Serif Headline */}
                   <h1 className="font-serif text-4xl sm:text-5xl lg:text-[54px] text-slate-950 font-normal tracking-tight leading-[1.08] mb-4">
-                    The answer was <br className="hidden sm:block" />
-                    already in the file.
+                    AI document search<br className="hidden sm:block" />
+                    for transit teams.
                   </h1>
 
                   {/* Body Copy */}
