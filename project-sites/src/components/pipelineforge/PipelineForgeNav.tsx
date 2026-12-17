@@ -10,7 +10,7 @@ export function PipelineForgeNav() {
     { name: 'Architecture', href: '/architecture' },
     { name: 'Decisions & Metrics', href: '/decisions' },
     { name: 'Docs', href: '/docs' },
-    { name: 'Source Code', href: 'https://github.com/Rounakneema' },
+    { name: 'Source Code', href: 'https://github.com/Rounakneema/PipelineForge' },
   ];
 
   return (
@@ -44,7 +44,7 @@ export function PipelineForgeNav() {
           {/* Right Action Buttons */}
           <div className="hidden md:flex items-center space-x-5 text-sm font-medium">
             <a
-              href="https://github.com/Rounakneema"
+              href="https://github.com/Rounakneema/PipelineForge"
               target="_blank"
               rel="noreferrer"
               className="flex items-center gap-1.5 text-neutral-700 hover:text-black transition-colors"
@@ -104,7 +104,7 @@ export function PipelineForgeNav() {
             ))}
             <div className="pt-2 border-t border-neutral-100 flex items-center justify-between">
               <a
-                href="https://github.com/Rounakneema"
+                href="https://github.com/Rounakneema/PipelineForge"
                 target="_blank"
                 rel="noreferrer"
                 className="text-sm text-neutral-600 hover:text-neutral-950 flex items-center gap-1"

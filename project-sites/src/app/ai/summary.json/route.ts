@@ -1,24 +1,8 @@
 import { NextResponse } from 'next/server';
-import { projects } from '@/lib/projects';
-
+import { productCopy, productForHost, productOrigin } from '@/lib/product-copy';
 export async function GET(request: Request) {
-    const url = new URL(request.url);
-    const host = request.headers.get('host') || '';
-    
-    // Determine which project is being accessed based on the host
-    const project = projects.find(p => host.includes(p.slug));
-    
-    // Default to the first project if not found or accessed locally
-    const currentProject = project || projects[0];
-
-    const summaryJson = {
-        name: currentProject.title,
-        description: currentProject.subtitle,
-        url: `https://${currentProject.subdomain}`,
-        author: "Rounak Neema",
-        type: "SoftwareApplication",
-        capabilities: currentProject.features || []
-    };
-    
-    return NextResponse.json(summaryJson);
+  const slug = productForHost(request.headers.get('host') || '');
+  if (!slug) return NextResponse.json({ error: 'Unknown project' }, { status: 404 });
+  const p = productCopy[slug];
+  return NextResponse.json({ name: p.name, description: p.desc, url: productOrigin(slug) + '/', author: 'Rounak Neema', type: 'SoftwareApplication', status: p.status, capabilities: p.features.map(([title, detail]) => ({ title, detail })), outcomes: p.outcomes });
 }

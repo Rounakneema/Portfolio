@@ -44,7 +44,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const map: MetadataRoute.Sitemap = [
     {
-      url: subdomain === 'dizzy' ? dizzyUrl : baseUrl,
+      url: subdomain === 'dizzy' ? dizzyUrl : baseUrl + '/',
       changeFrequency: 'weekly',
       priority: 1,
     }
