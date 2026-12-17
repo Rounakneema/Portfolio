@@ -30,19 +30,19 @@ export function DevContextNav() {
             Home
           </Link>
           <a
-            href="#features"
+            href="/#features"
             className="hover:text-[#18181b] transition-colors"
           >
             Features
           </a>
           <a
-            href="#how-it-works"
+            href="/#how-it-works"
             className="hover:text-[#18181b] transition-colors"
           >
             How it works
           </a>
           <Link
-            href="/devcontext/architecture"
+            href="/#under-the-hood"
             className="hover:text-[#18181b] transition-colors"
           >
             Architecture
@@ -60,7 +60,7 @@ export function DevContextNav() {
             Docs
           </Link>
           <a
-            href="#faq"
+            href="/#faq"
             className="hover:text-[#18181b] transition-colors"
           >
             FAQ
@@ -100,21 +100,21 @@ export function DevContextNav() {
               Home
             </Link>
             <a
-              href="#features"
+              href="/#features"
               onClick={() => setMobileOpen(false)}
               className="text-[#52525b] hover:text-[#18181b]"
             >
               Features
             </a>
             <a
-              href="#how-it-works"
+              href="/#how-it-works"
               onClick={() => setMobileOpen(false)}
               className="text-[#52525b] hover:text-[#18181b]"
             >
               How it works
             </a>
             <Link
-              href="/devcontext/architecture"
+              href="/#under-the-hood"
               onClick={() => setMobileOpen(false)}
               className="text-[#52525b] hover:text-[#18181b]"
             >
@@ -135,7 +135,7 @@ export function DevContextNav() {
               Docs &amp; Schemas
             </Link>
             <a
-              href="#faq"
+              href="/#faq"
               onClick={() => setMobileOpen(false)}
               className="text-[#52525b] hover:text-[#18181b]"
             >

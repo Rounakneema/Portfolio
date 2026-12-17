@@ -1,29 +1,11 @@
-import React from 'react';
-import type { Metadata } from 'next';
-import { headers } from 'next/headers';
-import { dizzyMetadata, dizzyRoutePrefix } from '@/lib/dizzy-seo';
-import { projects } from '@/lib/projects';
-import { notFound } from 'next/navigation';
 import { ProjectJsonLd } from '@/components/ProjectJsonLd';
-import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/shared/ScrollReveal';
-import { ContextFeatureExplorer } from '@/components/dizzy/ContextFeatureExplorer';
-import { SearchableFaq } from '@/components/shared/SearchableFaq';
-import { projectFaqs } from '@/lib/projectFaqs';
 import { DizzyWaitlist } from '@/components/dizzy/DizzyWaitlist';
+import { productMetadata } from '@/lib/product-metadata';
+import { ProductShowcase } from '@/components/ProductShowcase';
 
+export const metadata = productMetadata('dizzy');
 
-const dizzyTitle = 'Dizzy | Voice & Text Editing for Figma';
-const dizzyDescription = 'Dizzy is an editor in development for existing Figma designs. Speak or type a revision, review the change, and keep working in the same file.';
-
-export const metadata: Metadata = {
-  ...dizzyMetadata('/', dizzyTitle, dizzyDescription),
-  robots: { index: true, follow: true, 'max-image-preview': 'large' },
-};
-
-export default async function DizzyPage() {
-  const project = projects.find((p) => p.slug === 'dizzy');
-  if (!project) return notFound();
-  const prefix = dizzyRoutePrefix((await headers()).get('host') ?? '');
+export default function DizzyPage() {
 
   return (
     <div className="w-full min-h-screen bg-white text-neutral-900 font-sans selection:bg-neutral-900 selection:text-white">
@@ -38,7 +20,7 @@ export default async function DizzyPage() {
           {/* Left Column: Typography & CTAs */}
           <div className="lg:col-span-5 flex flex-col items-start">
             <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-neutral-500 mb-6 font-mono">
-              PRE-LAUNCH · VOICE &amp; TEXT FOR FIGMA
+              PRE-LAUNCH · AI-NATIVE DESIGN EDITOR
             </span>
 
             <h1 className="text-5xl sm:text-6xl lg:text-[76px] font-bold tracking-tight text-neutral-900 leading-[1.04] mb-8">
@@ -48,7 +30,7 @@ export default async function DizzyPage() {
             </h1>
 
             <p className="text-neutral-600 text-base sm:text-lg leading-relaxed max-w-md mb-10">
-              Ask AI to shorten a headline and it can come back with a different font, layout, and look. We’re building Dizzy so you can say or type what to change, keep the design choices that already work, and continue editing in Figma.
+              Dizzy is being developed as a standalone AI-native design workspace. Speak or type a targeted change, review the proposed edit, and continue designing while protecting the choices that already work.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
@@ -62,7 +44,7 @@ export default async function DizzyPage() {
                 href="#workflow"
                 className="px-6 py-3.5 bg-white hover:bg-neutral-50 text-neutral-800 border border-neutral-300 font-medium text-sm rounded-xl transition-all text-center flex-1 sm:flex-none"
               >
-                See the planned workflow
+                Explore the planned workflow
               </a>
             </div>
           </div>
@@ -389,333 +371,16 @@ export default async function DizzyPage() {
       </section>
 
       <DizzyWaitlist />
-
-      {/* ========================================================= */}
-      {/* SECTION 01: WORKFLOW                                      */}
-      {/* ========================================================= */}
-      <section id="workflow" className="border-t border-neutral-200/90 py-20 lg:py-24">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-10">
-          
-          {/* Section Eyebrow */}
-          <div className="flex items-center gap-6 mb-8 text-xs font-semibold text-neutral-500 tracking-wider font-mono">
-            <span>01</span>
-            <span className="uppercase tracking-[0.2em]">WORKFLOW</span>
-          </div>
-
-          {/* Heading and Description */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-16">
-            <div className="lg:col-span-7">
-              <h2 className="text-4xl sm:text-5xl lg:text-[56px] font-bold tracking-tight text-neutral-900 leading-[1.08]">
-                Speak or type.<br />
-                Review what changed.
-              </h2>
-            </div>
-            <div className="lg:col-span-5 lg:flex lg:justify-end">
-              <p className="text-neutral-600 text-base sm:text-lg leading-relaxed max-w-md">
-                The goal is simple: change the part you asked for and leave the rest alone. Here’s how a headline edit could work. This is an example, not a live demo.
-              </p>
-            </div>
-          </div>
-
-          {/* 4 Detailed Step Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pt-10 border-t border-neutral-200/60">
-            
-            {/* Step 01 */}
-            <div className="space-y-4 p-5 rounded-2xl bg-neutral-50/70 border border-neutral-200/80">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-mono font-bold text-blue-600 block">01 / INPUT</span>
-                <span className="text-[10px] font-mono text-neutral-400">Voice or text</span>
-              </div>
-              <h3 className="text-xl font-bold tracking-tight text-neutral-900">Describe the change</h3>
-              <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">
-                Select the element you want to edit, then say or type what should change and what should stay.
-              </p>
-              <div className="p-3 bg-white rounded-xl border border-neutral-200/60 text-xs font-mono text-neutral-700">
-                <span className="text-[10px] text-neutral-400 block uppercase mb-1">Example prompt</span>
-                &quot;Shorten this headline. Keep the type and layout.&quot;
-              </div>
-            </div>
-
-            {/* Step 02 */}
-            <div className="space-y-4 p-5 rounded-2xl bg-neutral-50/70 border border-neutral-200/80">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-mono font-bold text-blue-600 block">02 / CONTEXT</span>
-                <span className="text-[10px] font-mono text-neutral-400">Existing design</span>
-              </div>
-              <h3 className="text-xl font-bold tracking-tight text-neutral-900">Use what’s already there</h3>
-              <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">
-                The planned workflow would use the selected text and its existing type style, rather than inventing a new one.
-              </p>
-              <div className="p-3 bg-white rounded-xl border border-neutral-200/60 text-xs font-mono text-neutral-700">
-                <span className="text-[10px] text-neutral-400 block uppercase mb-1">Illustrative Output</span>
-                Selected: dashboard headline. Keep: font, size, colour, and layout.
-              </div>
-            </div>
-
-            {/* Step 03 */}
-            <div className="space-y-4 p-5 rounded-2xl bg-neutral-50/70 border border-neutral-200/80">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-mono font-bold text-blue-600 block">03 / REFINE</span>
-                <span className="text-[10px] font-mono text-neutral-400">Targeted Changes</span>
-              </div>
-              <h3 className="text-xl font-bold tracking-tight text-neutral-900">Review the proposed edit</h3>
-              <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">
-                Check the suggested wording before anything is applied to the file.
-              </p>
-              <div className="p-3 bg-white rounded-xl border border-neutral-200/60 text-xs font-mono text-neutral-700">
-                <span className="text-[10px] text-neutral-400 block uppercase mb-1">Example change</span>
-                &quot;Here’s what’s happening.&quot; becomes &quot;Today’s overview.&quot;
-              </div>
-            </div>
-
-            {/* Step 04 */}
-            <div className="space-y-4 p-5 rounded-2xl bg-neutral-50/70 border border-neutral-200/80">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-mono font-bold text-blue-600 block">04 / APPLY</span>
-                <span className="text-[10px] font-mono text-neutral-400">Editable in Figma</span>
-              </div>
-              <h3 className="text-xl font-bold tracking-tight text-neutral-900">Keep working in Figma</h3>
-              <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">
-                The plan is to update the selected text layer so you can continue editing it normally in Figma.
-              </p>
-              <div className="p-3 bg-white rounded-xl border border-neutral-200/60 text-xs font-mono text-neutral-700">
-                <span className="text-[10px] text-neutral-400 block uppercase mb-1">Illustrative Sync</span>
-                One headline changes. The font, layout, and other layers stay the same.
-              </div>
-            </div>
-
-          </div>
-
+      <section id="editor-preview" className="border-t border-neutral-200 py-16 md:py-20">
+        <div className="max-w-6xl mx-auto px-6 md:px-10 grid lg:grid-cols-2 gap-10 items-center">
+          <picture className="block overflow-hidden rounded-2xl border border-neutral-200 shadow-sm">
+            <source type="image/webp" srcSet="/images/dizzy-concept-640.webp 640w, /images/dizzy-concept-1024.webp 1024w" sizes="(max-width: 1023px) 90vw, 50vw" />
+            <img src="/images/dizzy-context-mockup.png" alt="Earlier Dizzy interface concept showing contextual design editing" width={1024} height={580} loading="lazy" decoding="async" className="w-full h-auto" />
+          </picture>
+          <div><h2 className="text-3xl sm:text-4xl font-bold tracking-tight">Your context, in the design loop.</h2><p className="mt-4 text-neutral-700 leading-relaxed">This earlier concept illustrates targeted edits alongside an editable design. The current direction is a standalone design workspace with optional Figma interchange; the image is not a live integration demonstration.</p></div>
         </div>
       </section>
-
-      {/* ========================================================= */}
-      {/* SECTION 02: DESIGNED FOR REAL WORK                        */}
-      {/* ========================================================= */}
-      <section id="features" className="border-t border-neutral-200/90 py-20 lg:py-24 bg-[#fafafa]/50">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-10">
-          
-          {/* Section Eyebrow */}
-          <div className="flex items-center gap-6 mb-12 text-xs font-semibold text-neutral-500 tracking-wider font-mono">
-            <span>02</span>
-            <span className="uppercase tracking-[0.2em]">PLANNED FEATURES</span>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            
-            {/* Left Column: Realistic 3D Laptop Interface */}
-            <div className="lg:col-span-7">
-              <div className="relative mx-auto rounded-2xl lg:rounded-3xl overflow-hidden border border-neutral-200/90 shadow-[0_20px_50px_rgba(0,0,0,0.08)] bg-neutral-100 group transition-all duration-300 hover:shadow-[0_25px_60px_rgba(0,0,0,0.12)]">
-                <picture>
-                  <source type="image/webp" srcSet="/images/dizzy-concept-640.webp 640w, /images/dizzy-concept-1024.webp 1024w" sizes="(max-width: 767px) 100vw, (max-width: 1023px) 90vw, (max-width: 1440px) 55vw, 760px" />
-                  {/* Preserve the original as a fallback for clients without WebP. */}
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/images/dizzy-context-mockup.png" alt="Concept illustration of the proposed Dizzy interface next to a Figma canvas"
-                    width={1024} height={580} loading="lazy" decoding="async" className="w-full h-auto object-cover block" />
-                </picture>
-              </div>
-            </div>
-
-            {/* Right Column: Context Synced Copy & Features */}
-            <div className="lg:col-span-5 flex flex-col justify-center">
-              <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-tight text-neutral-900 leading-[1.08] mb-6">
-                Your context.<br />
-                In the design loop.
-              </h2>
-
-              <p className="text-neutral-600 text-base sm:text-lg leading-relaxed mb-10">
-                A good edit should still look like your work. We’re testing how Dizzy can use your typography, colours, components, existing copy, and design references so you don’t have to explain your brand from scratch every time.
-              </p>
-
-              {/* Interactive Context Feature Explorer */}
-              <ContextFeatureExplorer />
-
-            </div>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* ========================================================= */}
-      {/* SECTION 03: BUILT FOR REAL WORKFLOWS                      */}
-      {/* ========================================================= */}
-      <section id="built-for" className="border-t border-neutral-200/90 py-20 lg:py-24">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-10">
-          
-          {/* Section Eyebrow */}
-          <div className="flex items-center gap-6 mb-12 text-xs font-semibold text-neutral-500 tracking-wider font-mono">
-            <span>03</span>
-            <span className="uppercase tracking-[0.2em]">WORKFLOWS TO EXPLORE</span>
-          </div>
-
-          {/* Heading */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-16">
-            <div className="lg:col-span-7">
-              <h2 className="text-4xl sm:text-5xl lg:text-[56px] font-bold tracking-tight text-neutral-900 leading-[1.08]">
-                Teams and builders<br />
-                we’d like to learn from.
-              </h2>
-            </div>
-            <div className="lg:col-span-5 lg:flex lg:justify-end">
-              <p className="text-neutral-600 text-base sm:text-lg leading-relaxed max-w-md">
-                We’re looking for people who regularly revise Figma files. These examples show the kinds of instructions we want to test with early users.
-              </p>
-            </div>
-          </div>
-
-          {/* 4 Persona Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            
-            {/* Founders & Solo Builders */}
-            <div className="p-6 rounded-2xl border border-neutral-200/80 bg-neutral-50/50 hover:bg-neutral-50 transition-colors flex flex-col justify-between space-y-5">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono font-bold text-blue-600 uppercase tracking-wider">01 / VALIDATION</span>
-                  <span className="text-[10px] font-mono text-neutral-400">Early mockups</span>
-                </div>
-                <h3 className="text-xl font-bold tracking-tight text-neutral-900">Founders &amp; Builders</h3>
-                <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">
-                  Explore how spoken or typed product ideas could become rough Figma layouts for feedback.
-                </p>
-              </div>
-
-              <div className="space-y-3 pt-4 border-t border-neutral-200/60">
-                <div className="p-3 bg-white rounded-xl border border-neutral-200/70 text-xs font-mono text-neutral-800">
-                  <span className="text-[10px] text-neutral-400 block uppercase mb-1">Example prompt</span>
-                  &quot;Generate a multi-tier SaaS pricing page with annual billing toggle and enterprise feature checklist.&quot;
-                </div>
-                <div className="text-[11px] text-neutral-500 leading-normal">
-                  <strong className="text-neutral-800">Example:</strong> An editable pricing-page layout with cards, toggles, and a clear text hierarchy.
-                </div>
-              </div>
-            </div>
-
-            {/* Product Managers & Teams */}
-            <div className="p-6 rounded-2xl border border-neutral-200/80 bg-neutral-50/50 hover:bg-neutral-50 transition-colors flex flex-col justify-between space-y-5">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono font-bold text-blue-600 uppercase tracking-wider">02 / SPRINTS</span>
-                  <span className="text-[10px] font-mono text-neutral-400">Sprint planning</span>
-                </div>
-                <h3 className="text-xl font-bold tracking-tight text-neutral-900">Product Teams</h3>
-                <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">
-                  Explore how a spoken note or a written user story could become a draft wireframe.
-                </p>
-              </div>
-
-              <div className="space-y-3 pt-4 border-t border-neutral-200/60">
-                <div className="p-3 bg-white rounded-xl border border-neutral-200/70 text-xs font-mono text-neutral-800">
-                  <span className="text-[10px] text-neutral-400 block uppercase mb-1">Example prompt</span>
-                  &quot;Take user story #42 checkout flow and structure it as a 3-step modal with credit card and UPI tabs.&quot;
-                </div>
-                <div className="text-[11px] text-neutral-500 leading-normal">
-                  <strong className="text-neutral-800">Example:</strong> A draft checkout flow with three steps for your team to review.
-                </div>
-              </div>
-            </div>
-
-            {/* Design Systems Leads */}
-            <div className="p-6 rounded-2xl border border-neutral-200/80 bg-neutral-50/50 hover:bg-neutral-50 transition-colors flex flex-col justify-between space-y-5">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono font-bold text-blue-600 uppercase tracking-wider">03 / GOVERNANCE</span>
-                  <span className="text-[10px] font-mono text-neutral-400">Token reuse</span>
-                </div>
-                <h3 className="text-xl font-bold tracking-tight text-neutral-900">Design Systems Leads</h3>
-                <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">
-                  Test whether spoken or typed edits could reuse tokens and variants from an existing design system.
-                </p>
-              </div>
-
-              <div className="space-y-3 pt-4 border-t border-neutral-200/60">
-                <div className="p-3 bg-white rounded-xl border border-neutral-200/70 text-xs font-mono text-neutral-800">
-                  <span className="text-[10px] text-neutral-400 block uppercase mb-1">Example prompt</span>
-                  &quot;Switch all button instances to primary-subtle and tighten vertical stack spacing to space-4.&quot;
-                </div>
-                <div className="text-[11px] text-neutral-500 leading-normal">
-                  <strong className="text-neutral-800">Example:</strong> An update to the selected button variants and spacing using existing design tokens.
-                </div>
-              </div>
-            </div>
-
-            {/* Full-Stack Developers */}
-            <div className="p-6 rounded-2xl border border-neutral-200/80 bg-neutral-50/50 hover:bg-neutral-50 transition-colors flex flex-col justify-between space-y-5">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono font-bold text-blue-600 uppercase tracking-wider">04 / HANDOFF</span>
-                  <span className="text-[10px] font-mono text-neutral-400">Editable layouts</span>
-                </div>
-                <h3 className="text-xl font-bold tracking-tight text-neutral-900">Full-Stack Developers</h3>
-                <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">
-                  Explore how structured Auto-Layout frames could make design handoff easier to read.
-                </p>
-              </div>
-
-              <div className="space-y-3 pt-4 border-t border-neutral-200/60">
-                <div className="p-3 bg-white rounded-xl border border-neutral-200/70 text-xs font-mono text-neutral-800">
-                  <span className="text-[10px] text-neutral-400 block uppercase mb-1">Example prompt</span>
-                  &quot;Wrap this profile header in a responsive banner container with 16px padding and border-neutral-200.&quot;
-                </div>
-                <div className="text-[11px] text-neutral-500 leading-normal">
-                  <strong className="text-neutral-800">Example:</strong> A responsive header frame with explicit spacing and border styles.
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* ========================================================= */}
-      {/* SECTION 04: ARCHITECTURE DEEP DIVE & SEARCHABLE FAQ        */}
-      {/* ========================================================= */}
-      <section className="border-t border-neutral-200/90 py-20 lg:py-24 bg-neutral-50/40">
-        <div className="max-w-[1200px] mx-auto px-6 md:px-10">
-          
-          {/* Architecture Documentation Banner Card */}
-          <div className="mb-16 p-8 rounded-2xl bg-white border border-neutral-200/90 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="space-y-2">
-              <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-neutral-500 font-mono block">
-                ENGINEERING SPECIFICATION
-              </span>
-              <h2 className="text-2xl font-bold tracking-tight text-neutral-900">
-                Explore the proposed architecture
-              </h2>
-              <p className="text-neutral-600 text-sm leading-relaxed max-w-xl">
-                See the proposed document model, local bridge, and example edit messages. The diagrams and traces show intended behavior, not measured benchmarks.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <a
-                href={prefix + '/architecture'}
-                className="px-5 py-3 bg-neutral-950 hover:bg-neutral-800 text-white font-medium text-xs font-mono uppercase tracking-wider rounded-xl transition-all shadow-sm flex items-center gap-2"
-              >
-                <span>Architecture Spec</span>
-                <span aria-hidden="true">&rarr;</span>
-              </a>
-              <a
-                href={prefix + '/docs'}
-                className="px-5 py-3 border border-neutral-300 hover:border-neutral-900 text-neutral-800 font-medium text-xs font-mono uppercase tracking-wider rounded-xl transition-all bg-white flex items-center gap-2"
-              >
-                <span>System Docs</span>
-                <span aria-hidden="true">&rarr;</span>
-              </a>
-              <a href={prefix + '/decisions'} className="px-3 py-3 text-neutral-700 hover:text-neutral-950 underline underline-offset-4 text-xs font-medium">Design decisions</a>
-            </div>
-          </div>
-
-          {/* Searchable product FAQ */}
-          <div className="scroll-mt-24">
-          <SearchableFaq items={projectFaqs.dizzy} projectName="Dizzy" />
-          </div>
-
-
-
-        </div>
-      </section>
-
+      <ProductShowcase slug="dizzy" />
     </div>
   );
 }

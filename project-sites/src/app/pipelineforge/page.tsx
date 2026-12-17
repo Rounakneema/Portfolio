@@ -1,19 +1,10 @@
-import React from 'react';
 import Link from 'next/link';
 import { ProjectJsonLd } from '@/components/ProjectJsonLd';
-import { TerminalTabs } from '@/components/pipelineforge/TerminalTabs';
 import { PipelineDiagram } from '@/components/pipelineforge/PipelineDiagram';
-import { ProjectEmailIntake } from '@/components/ProjectEmailIntake';
-import { SearchableFaq } from '@/components/shared/SearchableFaq';
-import { projectFaqs } from '@/lib/projectFaqs';
+import { productMetadata } from '@/lib/product-metadata';
+import { ProductShowcase } from '@/components/ProductShowcase';
 
-export const metadata = {
-  title: 'PipelineForge | Go CI/CD on a Local Kubernetes Cluster',
-  description: 'A local Kubernetes reference project with Go tests, multi-stage Docker builds, Trivy checks, Helm, and a linked GitHub Actions run.',
-  alternates: {
-    canonical: 'https://pipelineforge.rounakneema.in',
-  },
-};
+export const metadata = productMetadata('pipelineforge');
 
 export default function PipelineForgePage() {
   return (
@@ -33,21 +24,21 @@ export default function PipelineForgePage() {
             </span>
 
             <h1 className="text-5xl sm:text-6xl lg:text-[72px] font-bold tracking-tight text-neutral-900 leading-[1.05] mb-8">
-              A local Kubernetes<br />
-              CI/CD pipeline<br />
-              you can inspect<span className="text-[#f97316]">.</span>
+              From code change<br />
+              to repeatable<br />
+              release<span className="text-[#f97316]">.</span>
             </h1>
 
             <p className="text-neutral-600 text-base sm:text-lg leading-relaxed max-w-lg mb-10">
-              PipelineForge is a DevSecOps project that automates build, security scanning, and Kubernetes deployment using GitHub Actions, Docker, Trivy, Helm and GitOps principles.
+              PipelineForge demonstrates a repeatable path from a code change to a tested, scanned container and deployment on a local Kubernetes test cluster. Explore what runs and what can be reviewed before a release.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
               <Link
-                href="/pipelineforge/architecture"
+                href="#under-the-hood"
                 className="px-6 py-3.5 bg-neutral-950 hover:bg-neutral-800 text-white font-medium text-sm rounded-xl transition-all shadow-sm active:scale-95 text-center flex items-center justify-center gap-2 flex-1 sm:flex-none"
               >
-                <span>Explore Architecture</span>
+                <span>Under the Hood</span>
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
               </Link>
               <a
@@ -66,49 +57,12 @@ export default function PipelineForgePage() {
 
           {/* Right Column: Terminal Window Mockup */}
           <div className="lg:col-span-6">
-            <TerminalTabs />
+            <PipelineDiagram />
           </div>
 
         </div>
       </section>
-
-      <section className="border-t border-neutral-200 py-16">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-10">
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">From commit to a test cluster</h2>
-          <p className="text-neutral-600 max-w-3xl mb-8">The archived CI run shows a Go test job, a Docker build and Trivy scan, a k6 job, and Helm deployments to test environments. It does not establish production capacity or availability.</p>
-          <PipelineDiagram />
-          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium">
-            <a href="https://github.com/Rounakneema/PipelineForge/actions/runs/29700813404" className="underline underline-offset-4">Inspect the successful CI run</a>
-            <a href="https://github.com/Rounakneema/PipelineForge/blob/fd9c103/.github/workflows/ci.yml" className="underline underline-offset-4">Read the exact workflow</a>
-            <a href="https://github.com/Rounakneema/PipelineForge/blob/fd9c103/Dockerfile" className="underline underline-offset-4">Read the Dockerfile</a>
-          </div>
-        </div>
-      </section>
-      <section className="bg-neutral-50 border-t border-neutral-200 py-16">
-        <div className="max-w-[1200px] mx-auto px-6 md:px-10">
-          <h2 className="text-3xl font-bold tracking-tight mb-4">What the project demonstrates</h2>
-          <p className="text-neutral-600 max-w-3xl mb-5">The multi-stage build keeps the Go toolchain out of the runtime image. The archived workflow blocks on fixable Critical findings; High findings are reported separately. Passing a configured gate does not mean the image is vulnerability-free.</p>
-          <p className="text-neutral-600 max-w-3xl mb-5">I built PipelineForge as a personal reference project. The published CI record does not include downloadable benchmark or scan reports, so I don’t present specific latency, image-size, or scanner results as reproduced measurements.</p>
-          <nav aria-label="PipelineForge reference pages" className="mb-8 flex flex-wrap gap-5 text-sm font-medium underline underline-offset-4">
-            <Link href="/pipelineforge/architecture">Architecture</Link>
-            <Link href="/pipelineforge/decisions">Design decisions</Link>
-            <Link href="/pipelineforge/docs">Documentation</Link>
-          </nav>
-          {/* Searchable FAQ Component for SEO */}
-          <SearchableFaq items={projectFaqs.pipelineforge} projectName="PipelineForge" />
-
-          {/* Email Intake & Custom Pipeline Engineering */}
-          <div className="mt-16">
-            <ProjectEmailIntake
-              slug="pipelineforge"
-              projectName="PipelineForge"
-              isLight={true}
-            />
-          </div>
-
-        </div>
-      </section>
-
+      <ProductShowcase slug="pipelineforge" />
     </div>
   );
 }

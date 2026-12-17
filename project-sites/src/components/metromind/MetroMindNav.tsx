@@ -105,7 +105,7 @@ export function MetroMindFooter() {
             Contact
           </a>
           <a
-            href="https://github.com/rounakneema/MetroMind"
+            href="https://github.com/Rounakneema/METRO_MIND"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-slate-900 transition-colors inline-flex items-center gap-1"

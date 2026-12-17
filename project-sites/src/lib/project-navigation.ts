@@ -35,7 +35,7 @@ const navigation: Record<string, ProjectNavigation> = {
     },
     axiomos: {
         name: 'AXIOM OS', mark: 'AX', service: 'ai-development', pages: documentation,
-        sections: [{ label: 'Features', href: '#features' }, { label: 'How it works', href: '#how-it-works' }, { label: 'Screenshots', href: '#companion' }, { label: 'Privacy', href: '#privacy' }, { label: 'Download', href: '#download' }],
+        sections: [{ label: 'Features', href: '#features' }, { label: 'How it works', href: '#how-it-works' }, { label: 'Screenshots', href: '#companion' }, { label: 'Project status', href: '#project-status' }],
     },
     dizzy: {
         name: 'Dizzy', mark: 'DZ', service: 'ai-development', pages: documentation,
@@ -51,6 +51,7 @@ export function projectNavigation(slug: string, routePrefix = `/${slug}`) {
     const overview = routePrefix || '/';
     const projectLinks = [
         { label: 'Overview', href: overview },
+        { label: 'Under the Hood', href: overview + '#under-the-hood' },
         ...project.pages.map(link => ({ ...link, href: routePrefix + link.href })),
         { label: 'FAQ', href: overview + '#faq' },
     ];

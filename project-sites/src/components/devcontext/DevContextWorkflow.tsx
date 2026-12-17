@@ -18,7 +18,7 @@ export function DevContextWorkflow() {
     },
     {
       q: 'How does the system handle failures?',
-      ans: 'Transient worker failures trigger exponential backoff retries with dead-letter queue routing, ensuring zero data loss without stalling the ingest pipeline.'
+      ans: 'Transient worker failures trigger exponential backoff retries with dead-letter queue routing, aiming to preserve queued work without stalling the ingest pipeline.'
     },
     {
       q: 'What are the trade-offs?',
@@ -31,7 +31,7 @@ export function DevContextWorkflow() {
   ];
 
   return (
-    <section id="how-it-works" className="relative w-full py-16 md:py-24 overflow-hidden border-t border-[#e5ded2]">
+    <section id="demo" className="relative w-full py-16 md:py-24 overflow-hidden border-t border-[#e5ded2]">
       
       {/* Background Lighting */}
       <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_70%_50%_at_50%_30%,rgba(219,234,254,0.25),transparent_70%)]" />
@@ -58,7 +58,7 @@ export function DevContextWorkflow() {
         </div>
 
         <p className="text-center text-[#52525b] text-sm sm:text-base max-w-2xl mx-auto mb-14 font-normal">
-          Four transparent steps from code ingestion to interview readiness. Grounded in AST syntax trees with zero AI hallucinations.
+          Explore a sample preparation report and interview question workflow. These examples illustrate the experience; verify AI explanations against the repository.
         </p>
 
         {/* 4 HORIZONTAL CARDS GRID */}
@@ -90,7 +90,7 @@ export function DevContextWorkflow() {
               <div className="p-3 rounded-xl bg-white border border-[#e4ded2] shadow-2xs space-y-2">
                 <div className="flex items-center justify-between text-[10px] font-mono text-[#71717a]">
                   <span className="font-bold text-[#18181b]">Quick Input Bar</span>
-                  <span className="text-emerald-700 font-bold">Public AST</span>
+                  <span className="text-emerald-700 font-bold">Public repository</span>
                 </div>
 
                 <div className="flex items-center gap-1.5">
@@ -105,7 +105,7 @@ export function DevContextWorkflow() {
                     />
                   </div>
                   <a
-                    href="#analyze"
+                    href="#how-it-works"
                     className="px-3 py-1.5 bg-[#18181b] hover:bg-black text-white text-[11px] font-bold rounded-lg transition-all flex items-center gap-1 shrink-0 shadow-2xs active:scale-95"
                   >
                     <span>Scan</span>
@@ -116,8 +116,8 @@ export function DevContextWorkflow() {
             </div>
 
             <div className="mt-4 pt-3 border-t border-[#f0ebe0] flex items-center justify-between text-[10px] font-mono text-[#71717a]">
-              <span>Public AST Parse</span>
-              <span className="text-emerald-700 font-bold">100% Grounded</span>
+              <span>Public repository</span>
+              <span className="text-emerald-700 font-bold">Sample reference</span>
             </div>
           </div>
 

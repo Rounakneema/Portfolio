@@ -1,54 +1,11 @@
-import Link from 'next/link';
-import {
-  Activity,
-  ArrowRight,
-  ArrowUpRight,
-  ChevronRight,
-  CircleDotDashed,
-  Command,
-  Database,
-  Github,
-  Layers3,
-  Network,
-  Radar,
-  ShieldCheck,
-  Terminal,
-  Zap,
-} from 'lucide-react';
-import type { Metadata } from 'next';
+import { Activity, Network, Radar } from 'lucide-react';
 import { ProjectJsonLd } from '@/components/ProjectJsonLd';
 import { NetworkTopology } from '@/components/revealr/NetworkTopology';
 import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/shared/ScrollReveal';
-import { SearchableFaq } from '@/components/shared/SearchableFaq';
-import { projectFaqs } from '@/lib/projectFaqs';
-import { ProjectEmailIntake } from '@/components/ProjectEmailIntake';
+import { productMetadata } from '@/lib/product-metadata';
+import { ProductShowcase } from '@/components/ProductShowcase';
 
-export const metadata: Metadata = {
-  title: 'Revealr · High-Speed Go Network Scanner & Vulnerability Mapping Tool',
-  description: 'High-performance Go-based network scanner with stateful scan history, network drift detection, and modular Python vulnerability mapping.',
-  keywords: ['Go network scanner', 'port scanner', 'vulnerability mapper', 'network security', 'network drift detection', 'SQLite stateful scanner'],
-  alternates: { canonical: 'https://revealr.rounakneema.in', types: { 'application/rss+xml': 'https://rounakneema.in/rss.xml' } },
-  openGraph: {
-    title: 'Revealr · High-Speed Go Network Scanner & Vulnerability Mapping Tool',
-    description: 'High-concurrency network visibility, with memory.',
-    url: 'https://revealr.rounakneema.in',
-    siteName: 'Revealr',
-    type: 'website',
-  },
-};
-
-const capabilities = [
-  { icon: Zap, eyebrow: '01 / Speed', title: 'Move at network speed.', description: 'A bounded goroutine engine and raw socket workflow keep discovery rapid without turning every scan into a waiting game.', accent: 'text-lime-300', iconBg: 'bg-lime-400/10 border-lime-400/20' },
-  { icon: Database, eyebrow: '02 / Memory', title: 'Know what changed.', description: 'SQLite-backed scan history turns each run into a baseline, so new services and disappearing assets are immediately visible.', accent: 'text-sky-300', iconBg: 'bg-sky-400/10 border-sky-400/20' },
-  { icon: Layers3, eyebrow: '03 / Extensibility', title: 'Make it your own.', description: 'Use the Python plugin bridge to add bespoke fingerprints and offline checks without changing the scanning core.', accent: 'text-violet-300', iconBg: 'bg-violet-400/10 border-violet-400/20' },
-];
-
-const explorerLinks = [
-  { href: '/architecture', title: 'Architecture', detail: 'The engine, state layer, plugin bridge, and output pipeline.' },
-  { href: '/benchmarks', title: 'Benchmarks', detail: 'Throughput methodology and performance results.' },
-  { href: '/security', title: 'Security model', detail: 'Profiles, controls, and responsible-use guardrails.' },
-  { href: '/docs', title: 'Documentation', detail: 'CLI flags, output formats, and plugin workflows.' },
-];
+export const metadata = productMetadata('revealr');
 
 export default function RevealrHome() {
   return (
@@ -66,14 +23,14 @@ export default function RevealrHome() {
           {/* Visible Customer & Recruiter Hero */}
           <div className="text-center max-w-4xl mx-auto mb-14">
             <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-lime-400 font-bold border border-lime-400/20 bg-lime-400/10 px-3 py-1 rounded-full inline-block mb-4">
-              Concurrent Go Reconnaissance Engine
+              Authorized Network Inventory &amp; Security Scanning
             </span>
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-white uppercase tracking-tighter leading-tight mb-6">
-              Map Your Attack Surface <br />
-              <span className="text-lime-400">In Sub-Seconds.</span>
+              See what is exposed.<br />
+              <span className="text-lime-400">Know what changed.</span>
             </h1>
             <p className="text-zinc-400 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
-              We engineered Revealr to solve scanner amnesia. You get 50,000+ ports/minute throughput backed by persistent SQLite state memory that detects infrastructure drift the moment an unauthorized port opens.
+              Revealr helps you discover exposed services on authorized networks, compare scan history and investigate potential security issues. The dashboard below shows an example inventory, not a live scan.
             </p>
           </div>
 
@@ -82,11 +39,11 @@ export default function RevealrHome() {
             <div className="overflow-hidden rounded-xl border border-white/[0.07] bg-[#090c0b]">
               <div className="flex items-center justify-between border-b border-white/[0.07] bg-white/[0.02] px-4 py-3 sm:px-5">
                 <div className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-red-400/80" /><span className="h-2 w-2 rounded-full bg-amber-300/80" /><span className="h-2 w-2 rounded-full bg-lime-300/80" /><span className="ml-2 hidden text-[10px] text-zinc-600 sm:inline">revealr / scan session</span></div>
-                <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.14em] text-lime-300"><Activity className="h-3 w-3" /> Live analysis</div>
+                <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.14em] text-lime-300"><Activity className="h-3 w-3" /> Illustrative scan</div>
               </div>
               <div className="grid lg:grid-cols-[1.26fr_0.74fr]">
                 <div className="p-5 sm:p-7">
-                  <div className="flex flex-wrap items-center justify-between gap-4"><div><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-500">Current target</p><div className="mt-1 flex items-center gap-2 text-lg font-bold text-white"><Network className="h-4 w-4 text-lime-300" /> 10.10.11.0/24</div></div><span className="rounded-md border border-lime-300/15 bg-lime-300/[0.08] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-lime-300">Stealth profile</span></div>
+                  <div className="flex flex-wrap items-center justify-between gap-4"><div><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-500">Current target</p><div className="mt-1 flex items-center gap-2 text-lg font-bold text-white"><Network className="h-4 w-4 text-lime-300" /> 10.10.11.0/24</div></div><span className="rounded-md border border-lime-300/15 bg-lime-300/[0.08] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-lime-300">Approved scope</span></div>
                   
                   <StaggerContainer className="mt-7 grid grid-cols-3 gap-2 sm:gap-3">
                     {[['63,981', 'probes sent'], ['41', 'services found'], ['02', 'new since baseline']].map(([value, label]) => (
@@ -100,7 +57,7 @@ export default function RevealrHome() {
                   </StaggerContainer>
 
                   <div className="mt-5 overflow-hidden bg-white/5 border border-white/10 backdrop-blur-md rounded-lg shadow-xl">
-                    <div className="flex items-center justify-between border-b border-white/[0.07] px-4 py-3"><span className="text-[10px] font-bold uppercase tracking-[0.16em] text-zinc-500">Open services</span><span className="text-[10px] text-zinc-600">last response 12ms</span></div>
+                    <div className="flex items-center justify-between border-b border-white/[0.07] px-4 py-3"><span className="text-[10px] font-bold uppercase tracking-[0.16em] text-zinc-500">Open services</span><span className="text-[10px] text-zinc-600">sample observations</span></div>
                     <StaggerContainer className="divide-y divide-white/[0.06]">
                       {[['22', 'ssh', 'OpenSSH 8.9', 'Baseline'], ['80', 'http', 'nginx 1.22.1', 'Baseline'], ['8080', 'http-alt', 'Node.js Express', 'New']].map(([port, service, detail, state]) => (
                         <StaggerItem key={port}>
@@ -130,180 +87,7 @@ export default function RevealrHome() {
           </div>
         </section>
       </ScrollReveal>
-
-      <ScrollReveal direction="up" delay={0.1}>
-        <section className="border-y border-white/[0.07] bg-white/[0.018]">
-          <StaggerContainer className="mx-auto flex flex-col sm:flex-row max-w-7xl divide-y sm:divide-y-0 sm:divide-x divide-white/[0.07] px-6 md:px-10 font-mono text-[10px] tracking-[0.2em] uppercase text-zinc-500">
-            {[['50K', 'ports / minute'], ['SQLite', 'stateful history'], ['Python', 'plugin bridge']].map(([metric, label]) => (
-              <StaggerItem key={label} className="flex-1">
-                <div className="py-7 px-4 flex items-center justify-center gap-4 hover:bg-white/10 hover:-translate-y-1 transition-all duration-300">
-                  <span className="text-xl font-black text-lime-400">{metric}</span><span>{label}</span>
-                </div>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-        </section>
-      </ScrollReveal>
-
-      <ScrollReveal direction="up" delay={0.1}>
-        <section className="mx-auto max-w-7xl px-6 py-24 md:px-10">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-              <div>
-                  <div className="inline-flex items-center gap-3 px-3 py-1 bg-white/5 border border-lime-500/20 backdrop-blur-md rounded-lg shadow-xl text-lime-400 text-[9px] uppercase tracking-widest mb-6">
-                      <Database className="w-3 h-3" /> Zero Amnesia
-                  </div>
-                  <h2 className="text-2xl font-black tracking-tight text-white mb-6">
-                      Fast is useful. <br />Context is actionable.
-                  </h2>
-                  <p className="text-zinc-400 leading-relaxed font-sans text-base mb-8">
-                      Traditional scanners suffer from amnesia. They forget the network the second the scan ends. Revealr turns point-in-time scans into a continuous, stateful timeline of your attack surface by persisting every assessment to a local SQLite vault.
-                  </p>
-                  <StaggerContainer className="space-y-4 font-mono text-xs">
-                      <StaggerItem>
-                        <div className="flex gap-4 p-4 bg-white/5 border border-white/10 backdrop-blur-md rounded-lg shadow-xl text-zinc-300 hover:-translate-y-1 transition-all duration-300">
-                            <span className="text-lime-500">01</span>
-                            <span>Discover raw assets via highly concurrent Go engine</span>
-                        </div>
-                      </StaggerItem>
-                      <StaggerItem>
-                        <div className="flex gap-4 p-4 bg-white/5 border border-white/10 backdrop-blur-md rounded-lg shadow-xl text-zinc-300 hover:-translate-y-1 transition-all duration-300">
-                            <span className="text-sky-500">02</span>
-                            <span>Hash and store banners immutably in SQLite</span>
-                        </div>
-                      </StaggerItem>
-                      <StaggerItem>
-                        <div className="flex gap-4 p-4 bg-white/5 border border-white/10 backdrop-blur-md rounded-lg shadow-xl text-zinc-300 hover:-translate-y-1 transition-all duration-300">
-                            <span className="text-violet-500">03</span>
-                            <span>Trigger Python IPC bridge for vulnerability correlation</span>
-                        </div>
-                      </StaggerItem>
-                  </StaggerContainer>
-              </div>
-
-              <div className="relative bg-white/5 border border-white/10 backdrop-blur-md rounded-lg shadow-xl p-6 font-mono text-xs overflow-hidden hover:-translate-y-1 transition-all duration-300">
-                  <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-lime-500 via-sky-500 to-violet-500 opacity-50" />
-                  <div className="flex items-center justify-between border-b border-white/[0.05] pb-4 mb-4">
-                      <span className="text-zinc-600 uppercase tracking-widest">Baseline Diff</span>
-                      <span className="text-amber-400 animate-pulse">DRIFT DETECTED</span>
-                  </div>
-                  <div className="text-zinc-500 mb-2">[ BASELINE: MONDAY 08:00 ]</div>
-                  <div className="text-zinc-300 pl-4 border-l border-white/[0.05] mb-6 leading-relaxed">
-                      10.0.0.45<br/>
-                      ├── :22   [SSH]    OpenSSH 8.9p1<br/>
-                      └── :443  [HTTPS]  nginx/1.18.0
-                  </div>
-                  <div className="text-zinc-500 mb-2">[ CURRENT: TUESDAY 09:00 ]</div>
-                  <div className="text-zinc-300 pl-4 border-l border-white/[0.05] leading-relaxed">
-                      10.0.0.45<br/>
-                      ├── :22   [SSH]    OpenSSH 8.9p1   <span className="text-zinc-600">(Unchanged)</span><br/>
-                      ├── :443  [HTTPS]  nginx/1.18.0    <span className="text-zinc-600">(Unchanged)</span><br/>
-                      └── :8080 <span className="text-amber-400 font-bold">[HTTP]   Node.js Express (✦ NEW)</span><br/>
-                      &nbsp;&nbsp;&nbsp;&nbsp;└── <span className="text-rose-400">⚠ Exposed staging API environment</span>
-                  </div>
-              </div>
-          </div>
-        </section>
-      </ScrollReveal>
-
-      <ScrollReveal direction="up" delay={0.1}>
-        <section className="border-t border-white/[0.07] bg-[#0c1210]">
-          <div className="mx-auto max-w-7xl px-6 py-16 flex flex-col md:flex-row justify-between items-center gap-8">
-              <div>
-                  <h3 className="text-xl font-bold text-white mb-2 tracking-tight">Explore the documentation</h3>
-                  <p className="text-sm text-zinc-500 max-w-md leading-relaxed">Detailed breakdowns of the scan engine, raw socket methodology, and SQLite state schemas.</p>
-              </div>
-              <div className="flex gap-4 font-mono text-xs uppercase tracking-widest font-bold">
-                  <Link href="/architecture" className="px-6 py-3 bg-white text-black hover:bg-lime-400 hover:-translate-y-1 transition-all duration-300 rounded-lg shadow-xl">Architecture</Link>
-                  <Link href="/docs" className="px-6 py-3 bg-white/5 border border-zinc-700 backdrop-blur-md rounded-lg shadow-xl hover:border-lime-500 hover:text-lime-400 hover:-translate-y-1 transition-all duration-300 text-white">CLI Reference</Link>
-              </div>
-          </div>
-        </section>
-      </ScrollReveal>
-
-      <ScrollReveal direction="up" delay={0.1}>
-        <section className="border-t border-white/[0.07] px-6 py-8 md:px-10 bg-white/[0.01]">
-          <div className="mx-auto max-w-7xl">
-              <StaggerContainer className="flex flex-wrap items-center justify-between gap-6 text-[10px] font-bold uppercase tracking-[0.16em]">
-                  <StaggerItem><div className="flex items-center gap-3"><span className="text-zinc-600">Language</span><span className="text-lime-300 border border-lime-300/20 bg-lime-400/10 px-2 py-0.5 rounded">Go</span></div></StaggerItem>
-                  <StaggerItem><div className="flex items-center gap-3"><span className="text-zinc-600">State</span><span className="text-sky-300 border border-sky-300/20 bg-sky-400/10 px-2 py-0.5 rounded">SQLite</span></div></StaggerItem>
-                  <StaggerItem><div className="flex items-center gap-3"><span className="text-zinc-600">Extension</span><span className="text-violet-300 border border-violet-300/20 bg-violet-400/10 px-2 py-0.5 rounded">Python</span></div></StaggerItem>
-                  <StaggerItem><div className="flex items-center gap-3"><span className="text-zinc-600">Network</span><span className="text-zinc-300 border border-white/10 bg-white/[0.03] px-2 py-0.5 rounded">Raw TCP</span></div></StaggerItem>
-                  <StaggerItem><div className="flex items-center gap-3"><span className="text-zinc-600">Range</span><span className="text-zinc-300 border border-white/10 bg-white/[0.03] px-2 py-0.5 rounded">65,535 Ports</span></div></StaggerItem>
-                  <StaggerItem><div className="flex items-center gap-3"><span className="text-zinc-600">Status</span><span className="text-amber-300 border border-amber-300/20 bg-amber-400/10 px-2 py-0.5 rounded">v1.0-beta</span></div></StaggerItem>
-              </StaggerContainer>
-          </div>
-        </section>
-      </ScrollReveal>
-
-      <ScrollReveal direction="up" delay={0.1}>
-        <section className="border-t border-white/[0.07] px-6 py-16 text-center md:px-10">
-          <Terminal className="mx-auto h-5 w-5 text-lime-300" />
-          <p className="mt-4 text-lg font-bold text-white tracking-tight">Discover thoughtfully. Verify deliberately.</p>
-          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-zinc-600">Revealr is designed for legitimate, authorized network security work.</p>
-          <Link href="/security" className="mt-5 inline-flex items-center gap-2 text-xs font-bold text-lime-300 hover:text-lime-200 hover:-translate-y-1 transition-all duration-300">Review the security model <ArrowRight className="h-3.5 w-3.5" /></Link>
-        </section>
-      </ScrollReveal>
-    
-      {/* Architecture Spec Banner & Searchable SEO FAQs */}
-      <section className="border-t border-white/[0.07] py-20 lg:py-24 bg-[#0a0e0c]">
-        <div className="max-w-5xl mx-auto px-6 md:px-10">
-          
-          {/* Architecture Documentation Banner Card */}
-          <div className="mb-16 p-8 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6 hover:border-lime-400/30 transition-all duration-300">
-            <div className="space-y-2">
-              <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-lime-400 font-mono block">
-                ENGINEERING SPECIFICATION
-              </span>
-              <h3 className="text-2xl font-bold tracking-tight text-white">
-                Inspect System Architecture &amp; Scan Pipeline
-              </h3>
-              <p className="text-zinc-400 text-sm leading-relaxed max-w-xl">
-                Explore the complete technical breakdown including goroutine concurrency models, SQLite WAL state management, raw TCP sockets, and verified throughput benchmarks.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <Link
-                href="/architecture"
-                className="px-5 py-3 bg-lime-400 hover:bg-lime-300 text-black font-bold text-xs font-mono uppercase tracking-wider rounded-xl transition-all shadow-sm flex items-center gap-2"
-              >
-                <span>Architecture Spec</span>
-                <span aria-hidden="true">&rarr;</span>
-              </Link>
-              <Link
-                href="/benchmarks"
-                className="px-5 py-3 border border-zinc-700 hover:border-lime-400 text-zinc-300 hover:text-white font-medium text-xs font-mono uppercase tracking-wider rounded-xl transition-all bg-black/40 flex items-center gap-2"
-              >
-                <span>Benchmarks</span>
-                <span aria-hidden="true">&rarr;</span>
-              </Link>
-            </div>
-          </div>
-
-          {/* Searchable FAQ Component for SEO */}
-          <SearchableFaq items={projectFaqs.revealr} projectName="Revealr" />
-
-          {/* Email Intake & Custom Tooling Inquiry */}
-          <div className="mt-16">
-            <ProjectEmailIntake
-              slug="revealr"
-              projectName="Revealr"
-              isLight={false}
-            />
-          </div>
-
-        </div>
-      </section>
-
-      <div className="mx-auto max-w-7xl px-6 pb-24 md:px-10">
-      </div>
+      <ProductShowcase slug="revealr" />
     </div>
   );
 }
-
-
-
-
-
-
-
-

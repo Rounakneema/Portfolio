@@ -1,6 +1,7 @@
 import React from 'react';
 import { projects } from '@/lib/projects';
 import { projectFaqs } from '@/lib/projectFaqs';
+import { productCopy, type ProductSlug } from '@/lib/product-copy';
 
 export function ProjectJsonLd({ slug, pageType, pageTitle, pageDescription }: { slug: string, pageType?: 'Architecture' | 'Docs' | 'Security' | 'Benchmarks' | 'Changelog' | 'Decisions' | 'Forensics', pageTitle?: string, pageDescription?: string }) {
     const project = projects.find(p => p.slug === slug);
@@ -8,15 +9,16 @@ export function ProjectJsonLd({ slug, pageType, pageTitle, pageDescription }: { 
 
     const baseUrl = `https://${project.subdomain}`;
     const isDizzy = slug === 'dizzy';
+    const copy = productCopy[slug as ProductSlug];
     
     // Core Entity (SoftwareApplication)
     const softwareApp = {
         '@context': 'https://schema.org',
         '@type': 'SoftwareApplication',
         '@id': `${baseUrl}/#software`,
-        'name': isDizzy ? 'Dizzy' : project.title,
-        'url': isDizzy ? `${baseUrl}/` : baseUrl,
-        'description': isDizzy ? project.fullDescription : project.subtitle,
+        'name': copy?.name ?? project.title,
+        'url': `${baseUrl}/`,
+        'description': copy?.desc ?? project.subtitle,
         'applicationCategory': isDizzy ? 'MultimediaApplication' : 'SoftwareApplication',
         'author': {
             '@id': 'https://rounakneema.in/#person'

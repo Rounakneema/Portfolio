@@ -41,8 +41,8 @@ export type Project = {
 export const projects: Project[] = [
     {
         slug: 'revealr',
-        title: 'Revealr',
-        subtitle: 'Adaptive Network Scanner with Vulnerability Mapping',
+        title: "Revealr",
+        subtitle: "Discover exposed services on authorized networks, compare scan history, and investigate potential vulnerabilities with Revealr, an extensible network security project.",
         status: 'active',
         category: 'Cybersecurity',
         subdomain: 'revealr.rounakneema.in',
@@ -52,12 +52,9 @@ export const projects: Project[] = [
             { text: 'SQLITE', type: 'default' },
         ],
         tech: ['Go', 'Python', 'SQLite', 'Raw Sockets', 'Concurrency'],
-        challenge:
-            'Traditional scanners give port status and generic vulnerability results, but lack stateful tracking and extensibility to detect network drift or map vulnerabilities offline.',
-        solution:
-            'A Go network inventory project with a stateful SQLite-backed engine and modular Python vulnerability mapping.',
-        fullDescription:
-            'Revealr is a high-performance network scanner built in Go. It uses raw sockets for custom packet generation. It features a stateful engine using SQLite to resume scans and perform historical diffing to detect new services. A Python plugin system allows custom service fingerprinting and offline vulnerability checks without recompiling the core. Scanning profiles (Paranoid, Stealthy, Polite) control timing behavior based on engagement requirements.',
+        challenge: "A one-time port list tells you what was visible on the day you ran a scan. It does not explain what changed since the last assessment or help you organize findings for investigation.",
+        solution: "Revealr helps security engineers build an inventory of authorized network assets, understand exposed services and spot changes between scans rather than starting from scratch each time.",
+        fullDescription: "Revealr helps security engineers build an inventory of authorized network assets, understand exposed services and spot changes between scans rather than starting from scratch each time.",
         bullets: [
             { label: 'Throughput', text: 'Stores inventory observations for later comparison on authorized networks.' },
             { label: 'Architecture', text: 'Stateful engine with SQLite for resuming interrupted scans and historical service diffing (Network Drift).' },
@@ -88,8 +85,8 @@ export const projects: Project[] = [
     },
     {
         slug: 'metromind',
-        title: 'MetroMind',
-        subtitle: 'Enterprise AI Document Intelligence',
+        title: "MetroMind",
+        subtitle: "Find information in scanned records, maintenance documents and operational manuals, review source-linked answers, and organize document access with MetroMind.",
         status: 'archived',
         category: 'Microservices / AI',
         subdomain: 'metromind.rounakneema.in',
@@ -99,12 +96,9 @@ export const projects: Project[] = [
             { text: 'AI/OCR', type: 'default' },
         ],
         tech: ['Go', 'Python', 'Docker', 'RabbitMQ', 'Vector DB', 'OCR', 'RBAC'],
-        challenge:
-            'Managing and semantically searching large volumes of transit documents across departments is inefficient without intelligent tooling and strict role-based access.',
-        solution:
-            'AI-powered document intelligence platform with 12+ containerized microservices, OCR pipelines, vector search, and audit logging.',
-        fullDescription:
-            'MetroMind is a microservices-based document intelligence platform built for the Smart India Hackathon (Kochi Metro problem statement). It orchestrates 12+ Dockerized services to provide OCR, vector search, and RBAC-controlled document management. The system includes an API Gateway, strict Multi-Tenancy isolation, and audit logging for privileged operations, ensuring enterprise-level security for transit document retrieval.',
+        challenge: "Maintenance, safety and operational information can be scattered across PDFs, scans and departmental archives. Finding the right paragraph or record takes time, particularly when you do not know the exact file name.",
+        solution: "MetroMind is a document intelligence prototype built for a transit-document challenge at Smart India Hackathon. It helps operations teams find relevant information across document collections, including scanned and multilingual records.",
+        fullDescription: "MetroMind is a document intelligence prototype built for a transit-document challenge at Smart India Hackathon. It helps operations teams find relevant information across document collections, including scanned and multilingual records.",
         bullets: [
             { label: 'Scale', text: '12+ containerized microservices fully managed via Docker Compose.' },
             { label: 'Security', text: 'API Gateway, Role-Based Access Control (RBAC), and audit logging for privileged operations.' },
@@ -112,7 +106,7 @@ export const projects: Project[] = [
             { label: 'Achievement', text: 'Built and deployed a full-stack multi-tenant solution for the Smart India Hackathon.' },
         ],
         links: [
-            { label: 'VIEW SOURCE', icon: 'Github', primary: true, url: 'https://github.com/rounakneema/MetroMind' },
+            { label: 'VIEW SOURCE', icon: 'Github', primary: true, url: 'https://github.com/Rounakneema/METRO_MIND' },
             { label: 'ARCHITECTURE', icon: 'LayoutDashboard', primary: false, url: '#' },
         ],
         metrics: [
@@ -124,8 +118,8 @@ export const projects: Project[] = [
     },
     {
         slug: 'osa',
-        title: 'OSA',
-        subtitle: 'Offline Security Auditor',
+        title: "OSA",
+        subtitle: "Explore offline log analysis, unusual activity detection and sensitive-information handling for isolated security environments with the OSA engineering project.",
         status: 'wip',
         category: 'Security Analytics',
         subdomain: 'osa.rounakneema.in',
@@ -135,12 +129,9 @@ export const projects: Project[] = [
             { text: 'ZERO-DEPS', type: 'default' },
         ],
         tech: ['Go', 'Z-Score', 'Markov Chains', 'Probability Matrices', 'Log Ingestion'],
-        challenge:
-            'Security analytics in air-gapped environments is extremely difficult without heavy runtime dependencies like ELK or Splunk.',
-        solution:
-            'Single-binary offline security auditor with built-in statistical detection engines (Z-Score and Markov Chains) and zero runtime dependencies.',
-        fullDescription:
-            'OSA (Offline Security Auditor) is an air-gapped security analytics engine compiled as a single Go binary. It performs log ingestion and statistical anomaly detection without any runtime dependencies, making it ideal for isolated secure zones. It supports real-time streaming and historical batch analysis. Detection engines include Z-Score analysis for statistical outliers and Markov Chain models for behavioral sequential deviations. It reduced false positives by 38% in tests compared to baseline methods.',
+        challenge: "Isolated systems still produce authentication, process and service logs. Sending those records to an external service may be unavailable or inappropriate, while sorting through them manually makes patterns difficult to spot.",
+        solution: "OSA (Offline Security Auditor) explores how security teams can analyze local logs and identify unusual behavior in environments where sending data to cloud analytics is not an option.",
+        fullDescription: "OSA (Offline Security Auditor) explores how security teams can analyze local logs and identify unusual behavior in environments where sending data to cloud analytics is not an option.",
         bullets: [
             { label: 'Core Innovation', text: 'Zero-dependency single binary architecture that runs anywhere Go compiles (<200ms latency).' },
             { label: 'Detection Engines', text: 'Statistical anomaly detection using Z-Score, Probability Matrices, and Markov Chains.' },
@@ -168,8 +159,8 @@ export const projects: Project[] = [
     },
     {
         slug: 'sortmail',
-        title: 'SortMail',
-        subtitle: 'AI Operating Layer for Professional Email',
+        title: "SortMail",
+        subtitle: "Turn busy professional inboxes into reviewable email summaries, prioritized messages, deadlines and suggested responses with the SortMail project.",
         status: 'wip',
         category: 'AI SaaS',
         subdomain: 'sortmail.rounakneema.in',
@@ -179,12 +170,9 @@ export const projects: Project[] = [
             { text: 'SAAS', type: 'yellow' },
         ],
         tech: ['Python', 'SQLAlchemy', 'OAuth', 'Docker', 'Stripe', 'Claude/LLMs'],
-        challenge:
-            'Professionals receiving 40+ emails daily struggle with prioritization, actionable task extraction, and secure attachment analysis without giving up data privacy.',
-        solution:
-            'An AI operating layer that ingests email via OAuth, performs BLUF summarization, extracts tasks & deadlines, and handles secure attachment analysis.',
-        fullDescription:
-            'SortMail is an AI operating layer over professional email (Gmail/Outlook). It features an Executive Briefing Engine for BLUF-style summaries, an Attachment Intelligence engine with strict security controls (virus scanning, size limits), a Smart Reply generator, and a Deadline Extractor that syncs with calendars. Built with enterprise SaaS security in mind, utilizing JWT auth, Stripe billing, GDPR compliance mechanisms, and extensive rate limiting.',
+        challenge: "Important requests, deadlines and decisions are often buried in long threads. Your inbox becomes a second task manager, except commitments are scattered across messages and attachments.",
+        solution: "SortMail explores how professionals can move from reading every email to understanding what matters, what needs a reply and what requires follow-up.",
+        fullDescription: "SortMail explores how professionals can move from reading every email to understanding what matters, what needs a reply and what requires follow-up.",
         bullets: [
             { label: 'AI Engines', text: 'Executive Briefing, Task & Priority, Smart Reply, and Deadline Extraction engines.' },
             { label: 'Security', text: 'Strict OAuth handling, MIME/size validation, virus scanning, and SQL injection protection.' },
@@ -201,8 +189,8 @@ export const projects: Project[] = [
     },
     {
         slug: 'pipelineforge',
-        title: 'PipelineForge',
-        subtitle: 'DevSecOps GitOps Pipeline Automation',
+        title: "PipelineForge",
+        subtitle: "Follow a code change through automated tests, container packaging, security checks and Kubernetes deployment with PipelineForge, a documented DevSecOps reference project.",
         status: 'wip',
         category: 'DevSecOps',
         subdomain: 'pipelineforge.rounakneema.in',
@@ -212,12 +200,9 @@ export const projects: Project[] = [
             { text: 'SECURITY', type: 'red' },
         ],
         tech: ['GitHub Actions', 'Docker', 'Kubernetes', 'Helm', 'Trivy', 'k6', 'Go'],
-        challenge:
-            'Manual deployments lack automated vulnerability scanning, reproducible container packaging, and reliable rollback mechanisms.',
-        solution:
-            'An automated CI/CD pipeline using GitHub Actions, multi-stage Distroless Docker packaging, Trivy vulnerability gates, and Helm deployments to Kubernetes.',
-        fullDescription:
-            'A local Kubernetes reference project with Go tests, multi-stage Docker packaging, Trivy checks, and Helm deployment. The public CI run shows what passed in the test environment. It does not establish production capacity or security guarantees.',
+        challenge: "When every release depends on someone remembering the right commands, testing and deployment become difficult to repeat. Teams need to know what ran, what passed, and what needs attention before the next stage.",
+        solution: "PipelineForge demonstrates how software teams can turn manual deployment steps into a repeatable delivery workflow with tests, container security checks and deployment to a local Kubernetes test cluster.",
+        fullDescription: "PipelineForge demonstrates how software teams can turn manual deployment steps into a repeatable delivery workflow with tests, container security checks and deployment to a local Kubernetes test cluster.",
         bullets: [
             { label: 'Packaging', text: 'Build the service in a Go builder and copy the binary to a distroless runtime.' },
             { label: 'Scan policy', text: 'In the archived workflow, fixable Critical findings stop the build; High findings are reported separately.' },
@@ -232,8 +217,8 @@ export const projects: Project[] = [
     },
     {
         slug: 'devcontext',
-        title: 'devcontext.ai',
-        subtitle: 'AI Project Understanding & Technical Interview Preparation Platform',
+        title: "DevContext",
+        subtitle: "Prepare for technical interviews using your own GitHub repository. Understand your project, explore design decisions, generate questions and practice mock interviews.",
         status: 'active',
         category: 'AI Tooling',
         subdomain: 'devcontext.rounakneema.in',
@@ -244,12 +229,9 @@ export const projects: Project[] = [
             { text: 'EDTECH', type: 'green' },
         ],
         tech: ['React', 'TypeScript', 'AWS SAM', 'Amazon Bedrock', 'Claude 3.5 Sonnet', 'DynamoDB', 'S3', 'Cognito', 'WebSockets'],
-        challenge:
-            'Students and developers build projects but struggle to explain them in technical interviews. Building a project and being able to defend its architecture, technology choices, and implementation details are different skills. Generic interview prep doesn\'t cover project-specific questions that interviewers actually ask.',
-        solution:
-            'An AI-powered platform where students upload their own repository and get a structured learning environment: project analysis, architecture explanation, evidence-based technical deep-dives, project-specific interview questions, and interactive interview simulation — all grounded in their actual codebase.',
-        fullDescription:
-            'devcontext.ai is a student-focused AI platform that transforms your own software project into a technical interview preparation environment. Connect your GitHub repository and the system analyzes the codebase, architecture, technologies, implementation decisions, and project structure. It then generates: (1) A complete technical project report with architecture, data flow, and component breakdowns; (2) Evidence-based explanations linking every claim to actual repository files and code locations; (3) Project-specific interview questions covering architecture, implementation, design decisions, security, performance, scalability, and failure scenarios; (4) An interactive interview simulation that progresses from basic project overview to deep technical discussion. The platform uses a grounded AI approach via Amazon Bedrock (Claude family) — every explanation references specific files and line numbers so you can verify and learn directly from your code. Built on a serverless AWS architecture (Lambda, API Gateway, DynamoDB, S3, Cognito, WebSockets) with real-time streaming updates during analysis.',
+        challenge: "You've built a project for college, a hackathon or your portfolio. But when an interviewer asks why you chose a database, how requests flow through your application or how you would scale it, generic question banks cannot tell you what to say about your code.",
+        solution: "DevContext turns a software project into a personalized interview preparation guide. Instead of memorizing generic answers, learn to explain the code, decisions and trade-offs behind your own work.",
+        fullDescription: "DevContext turns a software project into a personalized interview preparation guide. Instead of memorizing generic answers, learn to explain the code, decisions and trade-offs behind your own work.",
         bullets: [
             { label: 'Project Analysis', text: 'Full repository analysis (~30s) covering architecture, tech stack, data flow, authentication, infrastructure, and external services.' },
             { label: 'Evidence-Grounded', text: 'Every technical explanation links to actual repository files — learn your own codebase with AI guidance.' },
@@ -257,7 +239,7 @@ export const projects: Project[] = [
             { label: 'Student-Focused', text: 'Designed for college projects, hackathons, internships, portfolio projects, and placement preparation — not for recruiters.' },
         ],
         links: [
-            { label: 'VIEW SOURCE', icon: 'Github', primary: true, url: 'https://github.com/rounakneema/devcontext' },
+            { label: 'VIEW SOURCE', icon: 'Github', primary: true, url: 'https://github.com/Rounakneema/DevContext.AI' },
             { label: 'LIVE DEMO', icon: 'LayoutDashboard', primary: false, url: 'https://devcontext.rounakneema.in' },
         ],
         metrics: [
@@ -285,8 +267,8 @@ export const projects: Project[] = [
     },
     {
         slug: 'axiomos',
-        title: 'AXIOM OS',
-        subtitle: 'Zero-Cloud Local Personal Operating System',
+        title: "AXIOM OS",
+        subtitle: "Explore a local-first desktop companion designed to help people align daily activity with personal goals, build focused routines and review progress.",
         status: 'concept',
         category: 'Local AI / OS',
         subdomain: 'axiomos.rounakneema.in',
@@ -296,12 +278,9 @@ export const projects: Project[] = [
             { text: 'SYSTEMS', type: 'green' },
         ],
         tech: ['Go', 'SQLite', 'Ollama', 'Qwen 2.5', 'Telemetry'],
-        challenge:
-            'Current productivity assistants rely on cloud LLMs (privacy concerns) and act generically rather than enforcing personal accountability based on actual system behavior.',
-        solution:
-            'A local-first, zero-cloud personal operating system that observes telemetry, understands structured goals, and intervenes contextually using local AI.',
-        fullDescription:
-            'AXIOM OS is an architectural design for a personal OS layer. It features a Go telemetry daemon (Specter) to collect local signals, a SQLite memory layer, and an AI brain powered by Ollama (Qwen 2.5). The core principle separates deterministic system state (measurement, policy) from AI interpretation, ensuring interventions are based on factual data, not LLM hallucinations. It includes a confrontational personality layer for strict goal alignment.',
+        challenge: "A to-do list can tell you what you planned, but it cannot always help when your attention drifts. A useful companion should understand your chosen goals and help you notice patterns in your day.",
+        solution: "AXIOM OS is a personal productivity and accountability concept. It explores a desktop companion that compares activity to goals and helps you return to a focused routine without depending on a cloud dashboard.",
+        fullDescription: "AXIOM OS is a personal productivity and accountability concept. It explores a desktop companion that compares activity to goals and helps you return to a focused routine without depending on a cloud dashboard.",
         bullets: [
             { label: 'Local-First', text: 'Zero-cloud architecture ensuring all behavioral telemetry stays on the local machine.' },
             { label: 'Telemetry', text: 'Go-based Specter daemon collecting file, shell, and browser activity.' },
@@ -318,8 +297,8 @@ export const projects: Project[] = [
     },
     {
         slug: 'dizzy',
-        title: 'Dizzy — Voice & Text Editing for Figma',
-        subtitle: 'Spoken or typed edits to existing Figma designs',
+        title: "Dizzy",
+        subtitle: "Dizzy is an in-development AI-native design editor. Describe design changes by voice or text, review targeted edits, and preserve design intent and brand context.",
         status: 'concept',
         category: 'Design Engineering',
         subdomain: 'dizzy.rounakneema.in',
@@ -329,12 +308,9 @@ export const projects: Project[] = [
             { text: 'FIGMA', type: 'blue' },
         ],
         tech: ['Web Speech API', 'Figma Plugin API', 'Figma MCP', 'TypeScript', 'WebSockets'],
-        challenge:
-            'Most generative design tools output static images or throwaway mockups. Designers need small, editable changes that retain the styles and components they already use.',
-        solution:
-            'A proposed workflow that maps spoken or typed instructions to reviewable edits through the Figma Plugin API.',
-        fullDescription:
-            'Dizzy is an in-development Figma editor that accepts voice and typed prompts. It focuses on targeted, reviewable changes to existing designs. Public access and pricing have not been announced.',
+        challenge: "Generative tools can produce attractive mockups, but a small revision can unexpectedly change layout, fonts or components. Designers need the ability to change precisely what they asked for and review what remains untouched.",
+        solution: "Dizzy is being developed as a standalone AI-native professional design workspace. The goal is to let you create and edit designs using both conventional design controls and voice or text instructions, without rebuilding everything to make a small change.",
+        fullDescription: "Dizzy is being developed as a standalone AI-native professional design workspace. The goal is to let you create and edit designs using both conventional design controls and voice or text instructions, without rebuilding everything to make a small change.",
         bullets: [
             { label: 'Native Figma Output', text: 'Proposed native edits to Auto-Layout frames and design tokens in Figma.' },
             { label: 'Semantic Command Tree', text: 'Proposed document tree for incremental property edits.' },

@@ -11,7 +11,7 @@ export function AxiomNav() {
         { name: 'Features', href: '/#features' },
         { name: 'How it works', href: '/#how-it-works' },
         { name: 'Screenshots', href: '/#companion' },
-        { name: 'Privacy', href: '/#privacy' },
+        { name: 'Project status', href: '/#project-status' },
         { name: 'FAQ', href: '/#faq' },
         { name: 'Architecture', href: '/architecture' },
     ];
@@ -55,10 +55,10 @@ export function AxiomNav() {
                 {/* Right CTA */}
                 <div className="flex items-center gap-3">
                     <a
-                        href="/#download"
+                        href="/#companion"
                         className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#1c1917] hover:bg-[#2d5a3f] text-white text-xs font-medium transition-all shadow-sm hover:shadow"
                     >
-                        <span>Download AXIOM OS</span>
+                        <span>Explore demo AXIOM OS</span>
                         <span aria-hidden="true">&rarr;</span>
                     </a>
                     
@@ -94,11 +94,11 @@ export function AxiomNav() {
                     ))}
                     <div className="pt-2">
                         <a
-                            href="/#download"
+                            href="/#companion"
                             onClick={() => setMobileMenuOpen(false)}
                             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#1c1917] text-white text-xs font-medium w-full justify-center"
                         >
-                            <span>Download AXIOM OS &rarr;</span>
+                            <span>Explore demo AXIOM OS &rarr;</span>
                         </a>
                     </div>
                 </div>

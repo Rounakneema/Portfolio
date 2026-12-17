@@ -1,7 +1,6 @@
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Script from 'next/script';
 import { Analytics } from "@vercel/analytics/next";
-import { TitleHandler } from '@/components/TitleHandler';
 import { AnalyticsTracker } from '@/components/AnalyticsTracker';
 import './globals.css';
 import './project-chrome.css';
@@ -19,7 +18,6 @@ export default function RootLayout({
         <link rel="alternate" type="application/rss+xml" title="Rounak Neema | RSS Feed" href="https://rounakneema.in/feed.xml" />
       </head>
       <body className="min-h-screen flex flex-col selection:bg-blue-100 selection:text-blue-900 bg-gray-50 text-black">
-        <TitleHandler />
         {/* Engineering Grid Background */}
         <div className="fixed inset-0 z-[-1] opacity-[0.4]" style={{
           backgroundImage: `linear-gradient(#e5e7eb 1px, transparent 1px), linear-gradient(90deg, #e5e7eb 1px, transparent 1px)`,

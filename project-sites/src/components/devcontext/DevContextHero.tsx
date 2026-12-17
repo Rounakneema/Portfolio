@@ -108,7 +108,7 @@ export function DevContextHero() {
                 className="absolute -top-3.5 left-6 w-14 h-auto -rotate-3 select-none pointer-events-none drop-shadow-2xs z-20 opacity-95"
               />
               <div className="px-4 py-1.5 rounded-sm bg-[#dce6fa] border border-[#bfdbfe] text-[#1e40af] font-mono text-[11px] font-bold uppercase tracking-wider shadow-xs rotate-[-1deg]">
-                TURN YOUR GITHUB INTO INTERVIEW CONFIDENCE
+                PROJECT-BASED TECHNICAL INTERVIEW PREPARATION
               </div>
             </div>
 
@@ -144,20 +144,20 @@ export function DevContextHero() {
 
             {/* Description */}
             <p className="text-[#52525b] text-base sm:text-lg leading-relaxed max-w-xl font-normal">
-              DevContext analyzes your project, explains it in simple terms, generates interview questions and helps you practice, so you can confidently talk about what you built.
+              DevContext turns your GitHub project into personalized technical interview preparation: a project report, code-backed explanations, project-specific questions and mock interview practice.
             </p>
 
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
               <a
-                href="#how-it-works"
+                href="#demo"
                 className="px-6 py-3.5 bg-[#18181b] hover:bg-black text-white font-bold text-sm rounded-xl transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 active:scale-95"
               >
-                <span>Analyze your project</span>
+                <span>Explore the demo</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
               <a
-                href="#features"
+                href="#how-it-works"
                 className="px-6 py-3.5 bg-[#fbf9f4] hover:bg-white text-[#18181b] font-bold text-sm rounded-xl border border-[#d4cebf] hover:border-[#18181b] transition-all shadow-xs flex items-center justify-center gap-2 active:scale-95"
               >
                 <span>See how it works</span>
@@ -167,13 +167,13 @@ export function DevContextHero() {
             {/* GitHub Trust Badge */}
             <div className="flex items-center gap-2 text-xs text-[#71717a] font-medium">
               <Github className="w-4 h-4 text-[#18181b]" />
-              <span>Works with any public GitHub repository &bull; AST evidence grounded</span>
+              <span>Designed for supported public GitHub repositories &bull; Review source references</span>
             </div>
 
             {/* Preloaded Demo Selector Strip */}
             <div className="pt-2 p-3.5 rounded-xl bg-white/80 border border-[#ded7c8] shadow-2xs space-y-2">
               <div className="flex items-center justify-between text-[11px] font-mono">
-                <span className="text-[#71717a] font-bold">Try an engineering showcase:</span>
+                <span className="text-[#71717a] font-bold">Select an illustrative project:</span>
                 <span className="text-emerald-700 font-bold flex items-center gap-1">
                   <Check className="w-3 h-3" />
                   <span>{current.name}</span>
