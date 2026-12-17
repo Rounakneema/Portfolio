@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { projectHref } from '@/lib/project-navigation';
 import { usePathname } from 'next/navigation';
 import { ArrowUpRight } from 'lucide-react';
 
@@ -9,11 +10,11 @@ const links = [
   { href: '#capabilities', label: 'Capabilities' },
   { href: '#teams', label: 'Stakeholders' },
   { href: '#how-it-works', label: 'How it works' },
-  { href: '/metromind/architecture', label: 'Architecture' },
+  { href: '/architecture', label: 'Architecture' },
   { href: '#faq', label: 'FAQ' },
 ];
 
-export function MetroMindNav() {
+export function MetroMindNav({ routePrefix }: { routePrefix: string }) {
   const pathname = usePathname() || '/';
 
   return (
@@ -22,7 +23,7 @@ export function MetroMindNav() {
         
         {/* Brand with Connected Dots Logo */}
         <div className="flex items-center gap-3">
-          <Link href="/metromind" className="group flex items-center gap-2.5">
+          <Link prefetch={false} href={projectHref(routePrefix, "/")} className="group flex items-center gap-2.5">
             <svg
               className="w-6 h-6 text-teal-600 transition-transform group-hover:scale-105"
               viewBox="0 0 24 24"
@@ -49,10 +50,10 @@ export function MetroMindNav() {
         <div className="hidden items-center gap-8 md:flex">
           {links.map((link) => {
             const isInternalAnchor = link.href.startsWith('#');
-            const targetHref = isInternalAnchor ? `/metromind${link.href}` : link.href;
+            const targetHref = projectHref(routePrefix, isInternalAnchor ? '/' + link.href : link.href);
             const active = !isInternalAnchor && pathname.endsWith(link.href);
             return (
-              <Link
+              <Link prefetch={false}
                 key={link.label}
                 href={targetHref}
                 className={`text-xs font-medium transition-colors ${
@@ -68,7 +69,7 @@ export function MetroMindNav() {
         {/* Right CTA Button */}
         <div className="flex items-center gap-3">
           <a
-            href="#demo"
+            href={projectHref(routePrefix, "/#demo")}
             className="inline-flex items-center gap-2 bg-[#0f172a] hover:bg-slate-800 text-white text-xs font-semibold px-5 py-2.5 rounded-full transition-all duration-200 shadow-sm"
           >
             <span>Explore the platform</span>

@@ -34,9 +34,9 @@ export default function AxiomOsDocsPage() {
                                 <span className="w-2.5 h-2.5 rounded-full bg-[#d6caba]"></span>
                                 <span className="w-2.5 h-2.5 rounded-full bg-[#d6caba]"></span>
                                 <span className="w-2.5 h-2.5 rounded-full bg-[#d6caba]"></span>
-                                <span className="ml-2 font-mono text-xs font-bold uppercase tracking-wider text-[#2d5a3f]">
+                                <h2 className="ml-2 font-mono text-xs font-bold uppercase tracking-wider text-[#2d5a3f]">
                                     1. Specter Daemon Configuration
-                                </span>
+                                </h2>
                             </div>
                             <span className="font-mono text-[10px] text-[#78716c] uppercase">CLI Reference</span>
                         </div>
@@ -84,9 +84,9 @@ Usage of specterd:
                                 <span className="w-2.5 h-2.5 rounded-full bg-[#d6caba]"></span>
                                 <span className="w-2.5 h-2.5 rounded-full bg-[#d6caba]"></span>
                                 <span className="w-2.5 h-2.5 rounded-full bg-[#d6caba]"></span>
-                                <span className="ml-2 font-mono text-xs font-bold uppercase tracking-wider text-[#2d5a3f]">
+                                <h2 className="ml-2 font-mono text-xs font-bold uppercase tracking-wider text-[#2d5a3f]">
                                     2. Memory Layer (SQLite Schema)
-                                </span>
+                                </h2>
                             </div>
                             <span className="font-mono text-[10px] text-[#78716c] uppercase">SQL Spec</span>
                         </div>
@@ -131,9 +131,9 @@ CREATE INDEX idx_unprocessed_events ON telemetry_events(timestamp) WHERE process
                                 <span className="w-2.5 h-2.5 rounded-full bg-[#d6caba]"></span>
                                 <span className="w-2.5 h-2.5 rounded-full bg-[#d6caba]"></span>
                                 <span className="w-2.5 h-2.5 rounded-full bg-[#d6caba]"></span>
-                                <span className="ml-2 font-mono text-xs font-bold uppercase tracking-wider text-[#2d5a3f]">
+                                <h2 className="ml-2 font-mono text-xs font-bold uppercase tracking-wider text-[#2d5a3f]">
                                     3. Local Ollama Initialization &amp; Model Pull
-                                </span>
+                                </h2>
                             </div>
                             <span className="font-mono text-[10px] text-[#78716c] uppercase">Ollama Setup</span>
                         </div>
@@ -189,17 +189,17 @@ echo "[+] Inference layer online."`}</code></pre>
                 {/* Bottom Navigation */}
                 <div className="pt-8 border-t border-[#e5ded2] flex flex-col sm:flex-row items-center justify-between gap-4">
                     <Link
-                        href="/axiomos"
+                        href="https://axiomos.rounakneema.in/"
                         className="text-xs font-semibold text-[#2d5a3f] hover:text-[#1c1917] transition-colors flex items-center gap-2"
                     >
                         <ArrowLeft className="w-4 h-4" />
                         <span>Return to AXIOM OS Overview</span>
                     </Link>
                     <div className="flex items-center gap-4 text-xs font-mono text-[#57534e]">
-                        <Link href="/axiomos/architecture" className="hover:text-[#2d5a3f] transition-colors">
+                        <Link href="https://axiomos.rounakneema.in/architecture" className="hover:text-[#2d5a3f] transition-colors">
                             System Architecture &rarr;
                         </Link>
-                        <Link href="/axiomos/decisions" className="hover:text-[#2d5a3f] transition-colors">
+                        <Link href="https://axiomos.rounakneema.in/decisions" className="hover:text-[#2d5a3f] transition-colors">
                             Engineering Decisions &rarr;
                         </Link>
                     </div>

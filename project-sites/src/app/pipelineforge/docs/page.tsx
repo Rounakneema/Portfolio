@@ -4,7 +4,7 @@ import { ProjectJsonLd } from '@/components/ProjectJsonLd';
 
 export const metadata: Metadata = {
   title: 'PipelineForge | Source and workflow files',
-  description: 'Read the checked-in files rather than copied configuration examples.',
+  description: 'Explore the checked-in PipelineForge Go service, container build files and CI/CD workflows for a documented local Kubernetes deployment.',
   alternates: { canonical: 'https://pipelineforge.rounakneema.in/docs' },
 };
 

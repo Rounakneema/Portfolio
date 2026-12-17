@@ -4,7 +4,7 @@ import { ProjectJsonLd } from '@/components/ProjectJsonLd';
 
 export const metadata: Metadata = {
   title: 'PipelineForge | Build, scan, deploy',
-  description: 'How the Go service moves through the recorded test workflow.',
+  description: 'Review how the Go service moves through automated tests, container security checks and deployment to a local Kubernetes test cluster in PipelineForge.',
   alternates: { canonical: 'https://pipelineforge.rounakneema.in/architecture' },
 };
 

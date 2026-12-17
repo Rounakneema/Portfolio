@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
 import { ArrowRight, Check, Github } from 'lucide-react';
 
 interface ProjectSample {
@@ -113,38 +112,19 @@ export function DevContextHero() {
             </div>
 
             {/* Main Headline */}
-            <div className="space-y-1">
-              <div className="flex items-center gap-2">
-                <h1 className="text-4xl sm:text-5xl lg:text-[52px] font-black tracking-tight text-[#18181b] leading-[1.08] font-sans">
-                  You built the project.
-                </h1>
-                <span className="text-[#18181b] text-2xl sm:text-3xl select-none -translate-y-2">✦</span>
-              </div>
-              
-              <div className="relative inline-block">
-                <span className="text-4xl sm:text-5xl lg:text-[52px] font-black tracking-tight text-[#1d4ed8] leading-[1.08] font-sans">
-                  Now own the conversation.
-                </span>
-                {/* Hand-drawn SVG cobalt marker underline */}
-                <svg
-                  className="w-full h-3.5 text-[#1d4ed8]/80 absolute -bottom-2 left-0"
-                  viewBox="0 0 300 12"
-                  fill="none"
-                  preserveAspectRatio="none"
-                >
-                  <path
-                    d="M3 8.5C65 3.5 175 4 297 8.5"
-                    stroke="currentColor"
-                    strokeWidth="3.5"
-                    strokeLinecap="round"
-                  />
+            <h1 className="text-4xl sm:text-5xl lg:text-[52px] font-black tracking-tight text-[#18181b] leading-[1.08] font-sans">
+              Interview preparation<br />
+              <span className="relative inline-block text-[#1d4ed8]">
+                from your own project.
+                <svg aria-hidden="true" className="w-full h-3.5 text-[#1d4ed8]/80 absolute -bottom-2 left-0" viewBox="0 0 300 12" fill="none" preserveAspectRatio="none">
+                  <path d="M3 8.5C65 3.5 175 4 297 8.5" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
                 </svg>
-              </div>
-            </div>
+              </span>
+            </h1>
 
             {/* Description */}
             <p className="text-[#52525b] text-base sm:text-lg leading-relaxed max-w-xl font-normal">
-              DevContext turns your GitHub project into personalized technical interview preparation: a project report, code-backed explanations, project-specific questions and mock interview practice.
+              DevContext helps you prepare for technical interviews using your own GitHub project. Get a project report, understand your code, practice project interview questions and review mock interview feedback.
             </p>
 
             {/* Action Buttons */}

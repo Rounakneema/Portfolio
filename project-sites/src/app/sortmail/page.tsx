@@ -49,9 +49,8 @@ export default function SortMailPage() {
 
               <ScrollReveal direction="up" delay={0.1}>
                 <h1 className="text-3xl sm:text-4xl lg:text-[44px] xl:text-[50px] font-bold tracking-tight text-neutral-950 leading-[1.08]">
-                  From chaotic<br />
-                  inbox to <span className="text-blue-600 font-bold">clear</span><br />
-                  actions.
+                  AI email summaries.<br />
+                  <span className="text-blue-600 font-bold">Clear</span> next actions.
                 </h1>
               </ScrollReveal>
 

@@ -24,7 +24,7 @@ test('unknown hosts are not treated as public projects', () => {
 });
 
 const { dizzyMetadata, dizzyReferencePaths, dizzyRoutePrefix, dizzyUrl } = await import('../src/lib/dizzy-seo.ts');
-const { projectNavigation } = await import('../src/lib/project-navigation.ts');
+const { projectNavigation, projectRoutePrefix, projectHref } = await import('../src/lib/project-navigation.ts');
 
 test('Dizzy uses clean public paths and keeps project-scoped preview links', () => {
   for (const [host, overview] of [['dizzy.rounakneema.in', '/'], ['dizzy.localhost:3000', '/'], ['project-sites-preview.vercel.app', '/dizzy']]) {
@@ -47,5 +47,19 @@ test('all four Dizzy pages have a canonical and complete social card metadata', 
     assert.equal(meta.openGraph.images[0].width, 1200);
     assert.equal(meta.openGraph.images[0].height, 630);
     assert.equal(meta.twitter.card, 'summary_large_image');
+  }
+});
+
+test('all shared navigation uses clean public paths and scoped preview paths', () => {
+  for (const slug of slugs) {
+    const prefix = projectRoutePrefix(slug, slug + '.rounakneema.in');
+    assert.equal(prefix, '');
+    assert.equal(projectRoutePrefix(slug, slug + '.localhost:3000'), '');
+    assert.equal(projectRoutePrefix(slug, 'project-sites-preview.vercel.app'), '/' + slug);
+    assert.equal(projectHref(prefix, '/'), '/');
+    assert.equal(projectHref(prefix, '/#faq'), '/#faq');
+    assert.equal(projectHref(prefix, '/architecture'), '/architecture');
+    assert.equal(projectHref('/' + slug, '/#faq'), '/' + slug + '#faq');
+    assert.ok(projectNavigation(slug, prefix).projectLinks.every(l => !l.href.startsWith('/' + slug + '/')));
   }
 });

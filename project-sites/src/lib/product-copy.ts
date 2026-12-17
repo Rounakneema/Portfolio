@@ -7,12 +7,12 @@ export type ProductCopy = {
 export const productCopy: Record<ProductSlug, ProductCopy> = {
   "devcontext": {
     "name": "DevContext",
-    "title": "DevContext | AI Interview Preparation From Your GitHub Projects",
-    "desc": "Prepare for technical interviews using your own GitHub repository. Understand your project, explore design decisions, generate questions and practice mock interviews.",
-    "headline": "You built the project. Now be ready to explain it.",
-    "intro": "DevContext turns a software project into a personalized interview preparation guide. Instead of memorizing generic answers, learn to explain the code, decisions and trade-offs behind your own work.",
+    "title": "DevContext | AI Interview Preparation From GitHub Projects",
+    "desc": "AI interview preparation for your own GitHub repository. Understand your project, practice project interview questions and review mock interview feedback.",
+    "headline": "Interview preparation from your own GitHub project.",
+    "intro": "DevContext turns your software project into a personal interview preparation guide. Learn how your code works, why you made key decisions and how to explain your work clearly.",
     "status": "Working project; this site presents an illustrative walkthrough, not a guaranteed hosted analysis service.",
-    "problem": "You've built a project for college, a hackathon or your portfolio. But when an interviewer asks why you chose a database, how requests flow through your application or how you would scale it, generic question banks cannot tell you what to say about your code.",
+    "problem": "You built a project for college, a hackathon or your portfolio. An interviewer may ask why you chose a database, how the app handles requests or what happens when more people use it. Generic question banks cannot explain your own code.",
     "features": [
       [
         "Understand your project",
@@ -94,8 +94,8 @@ export const productCopy: Record<ProductSlug, ProductCopy> = {
   },
   "revealr": {
     "name": "Revealr",
-    "title": "Revealr | Network Inventory, Security Scanning & Change Detection",
-    "desc": "Discover exposed services on authorized networks, compare scan history, and investigate potential vulnerabilities with Revealr, an extensible network security project.",
+    "title": "Revealr | Network Security Scanning & Change Detection",
+    "desc": "Discover exposed services on authorized networks, compare scan history and investigate potential vulnerabilities with the Revealr network security project.",
     "headline": "See what is exposed. Know what changed.",
     "intro": "Revealr helps security engineers build an inventory of authorized network assets, understand exposed services and spot changes between scans rather than starting from scratch each time.",
     "status": "Open-source engineering project for authorized testing. The showcase visual is illustrative; performance varies by network and configuration.",
@@ -173,8 +173,8 @@ export const productCopy: Record<ProductSlug, ProductCopy> = {
   },
   "metromind": {
     "name": "MetroMind",
-    "title": "MetroMind | AI Document Search for Transit & Operations Teams",
-    "desc": "Find information in scanned records, maintenance documents and operational manuals, review source-linked answers, and organize document access with MetroMind.",
+    "title": "MetroMind | AI Document Search for Transit Teams",
+    "desc": "Find answers in scanned records, maintenance documents and operational manuals with MetroMind. Review source-linked answers and organize document access.",
     "headline": "Find the answer without searching every file.",
     "intro": "MetroMind is a document intelligence prototype built for a transit-document challenge at Smart India Hackathon. It helps operations teams find relevant information across document collections, including scanned and multilingual records.",
     "status": "Hackathon prototype. The interactive showcase uses sample content; it is not a customer production deployment.",
@@ -253,7 +253,7 @@ export const productCopy: Record<ProductSlug, ProductCopy> = {
   "osa": {
     "name": "OSA",
     "title": "OSA | Offline Security Auditor for Air-Gapped Log Analysis",
-    "desc": "Explore offline log analysis, unusual activity detection and sensitive-information handling for isolated security environments with the OSA engineering project.",
+    "desc": "Explore offline log analysis, unusual activity detection and sensitive information handling for isolated security environments with the OSA project.",
     "headline": "Understand unusual activity, even offline.",
     "intro": "OSA (Offline Security Auditor) explores how security teams can analyze local logs and identify unusual behavior in environments where sending data to cloud analytics is not an option.",
     "status": "Research and development showcase; console examples illustrate the intended workflow. Performance and accuracy require environment-specific validation.",
@@ -404,8 +404,8 @@ export const productCopy: Record<ProductSlug, ProductCopy> = {
   },
   "pipelineforge": {
     "name": "PipelineForge",
-    "title": "PipelineForge | Automated CI/CD & Secure Kubernetes Delivery",
-    "desc": "Follow a code change through automated tests, container packaging, security checks and Kubernetes deployment with PipelineForge, a documented DevSecOps reference project.",
+    "title": "PipelineForge | Automated CI/CD & Kubernetes Delivery",
+    "desc": "Follow a code change through automated tests, container packaging, security checks and local Kubernetes deployment in this documented DevSecOps project.",
     "headline": "From a code change to a repeatable release.",
     "intro": "PipelineForge demonstrates how software teams can turn manual deployment steps into a repeatable delivery workflow with tests, container security checks and deployment to a local Kubernetes test cluster.",
     "status": "Personal reference project tested in a local Kubernetes environment; not proof of production capacity, uptime or compliance.",
@@ -563,7 +563,7 @@ export const productCopy: Record<ProductSlug, ProductCopy> = {
   "dizzy": {
     "name": "Dizzy",
     "title": "Dizzy | AI-Native Design Editor With Voice & Text Editing",
-    "desc": "Dizzy is an in-development AI-native design editor. Describe design changes by voice or text, review targeted edits, and preserve design intent and brand context.",
+    "desc": "Explore Dizzy, an AI-native design editor in development. Describe changes by voice or text, review targeted edits and protect your design intent.",
     "headline": "Describe the change. Keep the design.",
     "intro": "Dizzy is being developed as a standalone AI-native professional design workspace. The goal is to let you create and edit designs using both conventional design controls and voice or text instructions, without rebuilding everything to make a small change.",
     "status": "Pre-launch product in active development. The interface illustrates the intended experience; full editor capability and editable Figma interoperability are not yet independently qualified.",

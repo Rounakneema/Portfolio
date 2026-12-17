@@ -70,7 +70,7 @@ export default function RevealrDocs() {
                 <ScrollReveal direction="up" delay={0.1}>
                     <section className="bg-white/5 border border-white/10 backdrop-blur-md rounded-lg shadow-xl mb-16 overflow-hidden">
                         <div className="border-b border-white/[0.08] bg-white/[0.02] px-6 py-4">
-                            <h3 className="text-xs font-bold uppercase tracking-widest text-zinc-400">Flag Reference</h3>
+                            <h2 className="text-xs font-bold uppercase tracking-widest text-zinc-400">Flag Reference</h2>
                         </div>
                         <div className="overflow-x-auto">
                             <table className="w-full text-sm text-left">

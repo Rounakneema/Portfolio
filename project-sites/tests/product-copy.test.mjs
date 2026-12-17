@@ -7,7 +7,8 @@ test('all canonical projects have complete product-first copy and valid engineer
   assert.deepEqual(Object.keys(productCopy).sort(), expected);
   for (const slug of expected) {
     const p = productCopy[slug];
-    assert.ok(p.title.startsWith(p.name)); assert.ok(p.desc.length >= 80);
+    assert.ok(p.title.startsWith(p.name)); assert.ok(p.title.length <= 60, `${slug} title length`);
+    assert.ok(p.desc.length >= 120 && p.desc.length <= 155, `${slug} description length`);
     assert.ok(p.features.length >= 4); assert.ok(p.steps.length === 4); assert.ok(p.outcomes.length >= 3);
     assert.ok(p.audiences.length >= 3); assert.ok(p.status);
     assert.equal(productForHost(new URL(productOrigin(slug)).host), slug);
@@ -25,4 +26,17 @@ test('DevContext is explicitly positioned for project-based technical interview 
   assert.match(p.intro, /interview preparation guide/i);
   assert.ok(p.extra.some(([q]) => /own GitHub project/i.test(q)));
   assert.equal(p.source, 'https://github.com/Rounakneema/DevContext.AI');
+});
+
+test('all showcase heroes describe their search intent', () => {
+  const matches = { devcontext: /interview preparation/i, revealr: /network security scanning/i,
+    metromind: /AI document search/i, osa: /offline security auditing/i, sortmail: /AI email summaries/i,
+    pipelineforge: /automated CI\/CD/i, axiomos: /local-first AI/i, dizzy: /AI design editor/i };
+  for (const slug of expected) {
+    const file = slug === 'devcontext' ? '../src/components/devcontext/DevContextHero.tsx' : '../src/app/' + slug + '/page.tsx';
+    const src = readFileSync(new URL(file, import.meta.url), 'utf8');
+    const heads = [...src.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)];
+    assert.equal(heads.length, 1, slug);
+    assert.match(heads[0][1], matches[slug], slug);
+  }
 });

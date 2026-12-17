@@ -40,8 +40,8 @@ export default function OSAPage() {
 
               <ScrollReveal direction="up" delay={0.1}>
                 <h1 className="text-4xl sm:text-5xl xl:text-[54px] font-extrabold tracking-tight text-white leading-[1.06]">
-                  Security Analytics.{' '}
-                  <span className="text-[#ffb800]">Zero Network.</span>
+                  Offline security auditing.{' '}
+                  <span className="text-[#ffb800]">For isolated networks.</span>
                 </h1>
               </ScrollReveal>
 

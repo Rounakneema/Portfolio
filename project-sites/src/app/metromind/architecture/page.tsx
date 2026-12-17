@@ -191,7 +191,7 @@ export default function MetroMindArchitecture() {
                 {/* Subpage Footer Navigation */}
                 <div className="pt-8 border-t border-slate-200/90 flex flex-col sm:flex-row items-center justify-between gap-4">
                     <Link
-                        href="/metromind"
+                        href="https://metromind.rounakneema.in/"
                         className="text-xs font-semibold text-slate-700 hover:text-teal-800 transition-colors flex items-center gap-2"
                     >
                         <ArrowLeft className="w-4 h-4" />
