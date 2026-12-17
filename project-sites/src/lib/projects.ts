@@ -55,11 +55,11 @@ export const projects: Project[] = [
         challenge:
             'Traditional scanners give port status and generic vulnerability results, but lack stateful tracking and extensibility to detect network drift or map vulnerabilities offline.',
         solution:
-            'A hybrid adaptive network scanner achieving 50k ports/min with a stateful SQLite-backed engine and modular Python vulnerability mapping.',
+            'A Go network inventory project with a stateful SQLite-backed engine and modular Python vulnerability mapping.',
         fullDescription:
-            'Revealr is a high-performance network scanner built in Go. It uses raw sockets for custom packet generation and achieves throughput of 50k ports/minute. It features a stateful engine using SQLite to resume scans and perform historical diffing to detect new services. A Python plugin system allows custom service fingerprinting and offline vulnerability checks without recompiling the core. Scanning profiles (Paranoid, Stealthy, Polite) control timing behavior based on engagement requirements.',
+            'Revealr is a high-performance network scanner built in Go. It uses raw sockets for custom packet generation. It features a stateful engine using SQLite to resume scans and perform historical diffing to detect new services. A Python plugin system allows custom service fingerprinting and offline vulnerability checks without recompiling the core. Scanning profiles (Paranoid, Stealthy, Polite) control timing behavior based on engagement requirements.',
         bullets: [
-            { label: 'Throughput', text: 'Achieves 50,000 ports/minute scan throughput on local networks using raw sockets.' },
+            { label: 'Throughput', text: 'Stores inventory observations for later comparison on authorized networks.' },
             { label: 'Architecture', text: 'Stateful engine with SQLite for resuming interrupted scans and historical service diffing (Network Drift).' },
             { label: 'Extensibility', text: 'Python plugin system for custom service fingerprinting and offline vulnerability mapping.' },
             { label: 'Outcome', text: 'Reduced recon time significantly and provided actionable difference reports between scans.' },
@@ -69,7 +69,7 @@ export const projects: Project[] = [
             { label: 'READ WRITEUP', icon: 'FileCode', primary: false, url: '/posts/go-raw-packet-scanner' },
         ],
         metrics: [
-            { label: 'Throughput', value: '50k pps' },
+            { label: 'Scope', value: 'Authorized inventory' },
             { label: 'Language', value: 'Go' },
             { label: 'Persistence', value: 'SQLite' },
             { label: 'Plugins', value: 'Python' },
@@ -82,7 +82,7 @@ export const projects: Project[] = [
                 { text: '    â”œâ”€â”€ 80/tcp  OPEN  (http) â†’ nginx/1.18.0', color: 'text-gray-300' },
                 { text: '    â””â”€â”€ 8080/tcp OPEN (http) â†’ Node.js Express', color: 'text-yellow-400' },
                 { text: '[DIFF] New service detected since last scan: 8080/tcp', color: 'text-red-400' },
-                { text: '[*] Scan complete in 0.8s (50k pps)', color: 'text-blue-400' },
+                { text: '[*] Example inventory complete', color: 'text-blue-400' },
             ],
         },
     },
@@ -102,12 +102,12 @@ export const projects: Project[] = [
         challenge:
             'Managing and semantically searching large volumes of transit documents across departments is inefficient without intelligent tooling and strict role-based access.',
         solution:
-            'AI-powered document intelligence platform with 12+ containerized microservices, OCR pipelines, vector search, and 100% audit logging.',
+            'AI-powered document intelligence platform with 12+ containerized microservices, OCR pipelines, vector search, and audit logging.',
         fullDescription:
-            'MetroMind is a microservices-based document intelligence platform built for the Smart India Hackathon (Kochi Metro problem statement). It orchestrates 12+ Dockerized services to provide OCR, vector search, and RBAC-controlled document management. The system includes an API Gateway, strict Multi-Tenancy isolation, and 100% Audit Logging for privileged operations, ensuring enterprise-level security for transit document retrieval.',
+            'MetroMind is a microservices-based document intelligence platform built for the Smart India Hackathon (Kochi Metro problem statement). It orchestrates 12+ Dockerized services to provide OCR, vector search, and RBAC-controlled document management. The system includes an API Gateway, strict Multi-Tenancy isolation, and audit logging for privileged operations, ensuring enterprise-level security for transit document retrieval.',
         bullets: [
             { label: 'Scale', text: '12+ containerized microservices fully managed via Docker Compose.' },
-            { label: 'Security', text: 'API Gateway, Role-Based Access Control (RBAC), and 100% Audit Logging for privileged operations.' },
+            { label: 'Security', text: 'API Gateway, Role-Based Access Control (RBAC), and audit logging for privileged operations.' },
             { label: 'Stack', text: 'Go & Python backends, Docker, Vector DB, RabbitMQ for async messaging.' },
             { label: 'Achievement', text: 'Built and deployed a full-stack multi-tenant solution for the Smart India Hackathon.' },
         ],
@@ -217,19 +217,17 @@ export const projects: Project[] = [
         solution:
             'An automated CI/CD pipeline using GitHub Actions, multi-stage Distroless Docker packaging, Trivy vulnerability gates, and Helm deployments to Kubernetes.',
         fullDescription:
-            'PipelineForge demonstrates a complete DevSecOps delivery workflow. The pipeline automates container builds, scans artifacts for CVEs with Trivy before registry push, and deploys to Kubernetes with Helm. Multi-stage Distroless packaging strips OS binaries and package managers, cutting the final container image from 1.1GB to 8.4MB. The deployment includes Horizontal Pod Autoscalers, NetworkPolicies, and was validated under 500 virtual users with k6.',
+            'A local Kubernetes reference project with Go tests, multi-stage Docker packaging, Trivy checks, and Helm deployment. The public CI run shows what passed in the test environment. It does not establish production capacity or security guarantees.',
         bullets: [
-            { label: 'Container Optimization', text: 'Reduced container size from 1.1GB to 8.4MB using multi-stage Distroless builds.' },
-            { label: 'Security Gates', text: 'Automated Trivy vulnerability gates that block deployment on High or Critical CVEs.' },
-            { label: 'Kubernetes Hardening', text: 'Configured NetworkPolicies, resource limits, HPA, and health probes.' },
-            { label: 'Load Validation', text: 'Validated zero-downtime rollouts under 500 virtual users using k6.' },
+            { label: 'Packaging', text: 'Build the service in a Go builder and copy the binary to a distroless runtime.' },
+            { label: 'Scan policy', text: 'In the archived workflow, fixable Critical findings stop the build; High findings are reported separately.' },
+            { label: 'Deployment', text: 'Read the chart and rollout settings in the source repository.' },
         ],
+        github: 'https://github.com/Rounakneema/PipelineForge',
         links: [],
         metrics: [
-            { label: 'Image Reduction', value: '99.3%' },
-            { label: 'P95 Latency', value: '<5ms' },
-            { label: 'Load Tested', value: '500 VUs' },
-            { label: 'Deploy Target', value: 'Kubernetes' },
+            { label: 'Scope', value: 'Test cluster' },
+            { label: 'Image scan', value: 'Trivy' },
         ],
     },
     {

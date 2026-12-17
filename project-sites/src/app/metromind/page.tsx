@@ -90,7 +90,7 @@ export default function MetroMindHome() {
 
                   {/* Body Copy */}
                   <p className="text-slate-600 text-sm sm:text-base leading-relaxed max-w-xl mb-6">
-                    MetroMind indexes municipal transit records, scanned maintenance blueprints, and safety audits into a grounded vector intelligence system. Built for transit authorities who need verified answers in milliseconds, not manual archive hunts.
+                    MetroMind indexes municipal transit records, scanned maintenance blueprints, and safety audits into a grounded vector intelligence system. I built this prototype for a transit-document problem at Smart India Hackathon. The demo shows what a source-linked answer can look like.
                   </p>
 
                   {/* CTAs */}
@@ -117,8 +117,8 @@ export default function MetroMindHome() {
                         <Clock className="w-3.5 h-3.5 text-teal-700" />
                       </div>
                       <div>
-                        <div className="text-xs font-bold text-slate-900 font-mono">&lt;240ms</div>
-                        <div className="text-[11px] text-slate-500">Query Latency</div>
+                        <div className="text-xs font-bold text-slate-900 font-mono">Semantic lookup</div>
+                        <div className="text-[11px] text-slate-500">Retrieval workflow</div>
                       </div>
                     </div>
                     <div className="flex items-center gap-2.5">
@@ -126,7 +126,7 @@ export default function MetroMindHome() {
                         <ShieldCheck className="w-3.5 h-3.5 text-teal-700" />
                       </div>
                       <div>
-                        <div className="text-xs font-bold text-slate-900 font-mono">100%</div>
+                        <div className="text-xs font-bold text-slate-900 font-mono">Source-linked</div>
                         <div className="text-[11px] text-slate-500">Page Attribution</div>
                       </div>
                     </div>
@@ -177,7 +177,7 @@ export default function MetroMindHome() {
                           What is the scheduled ultrasonic bogie inspection cycle?
                         </span>
                         <span className="text-[10px] font-mono font-semibold text-teal-800 bg-teal-100/70 px-2 py-0.5 rounded shrink-0">
-                          &lt;240ms
+                          Semantic lookup
                         </span>
                       </div>
 
@@ -230,20 +230,20 @@ export default function MetroMindHome() {
           <div className="max-w-7xl mx-auto px-6 md:px-10">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center md:text-left">
               <div className="border-r border-slate-200/70 pr-4 last:border-none">
-                <div className="font-serif text-2xl sm:text-3xl font-bold text-slate-900">250,000+</div>
-                <div className="text-xs text-slate-500 mt-0.5">Scanned Pages Indexed per Node</div>
+                <div className="font-serif text-2xl sm:text-3xl font-bold text-slate-900">OCR</div>
+                <div className="text-xs text-slate-500 mt-0.5">Scanned document intake</div>
               </div>
               <div className="border-r border-slate-200/70 pr-4 last:border-none">
-                <div className="font-serif text-2xl sm:text-3xl font-bold text-teal-700">&lt;240ms</div>
-                <div className="text-xs text-slate-500 mt-0.5">Average Semantic Lookup Latency</div>
+                <div className="font-serif text-2xl sm:text-3xl font-bold text-teal-700">Semantic lookup</div>
+                <div className="text-xs text-slate-500 mt-0.5">Find related passages</div>
               </div>
               <div className="border-r border-slate-200/70 pr-4 last:border-none">
-                <div className="font-serif text-2xl sm:text-3xl font-bold text-slate-900">Zero</div>
-                <div className="text-xs text-slate-500 mt-0.5">Synthetic LLM Hallucinations</div>
+                <div className="font-serif text-2xl sm:text-3xl font-bold text-slate-900">Citations</div>
+                <div className="text-xs text-slate-500 mt-0.5">Review the cited source</div>
               </div>
               <div>
-                <div className="font-serif text-2xl sm:text-3xl font-bold text-slate-900">100%</div>
-                <div className="text-xs text-slate-500 mt-0.5">Air-Gappable On-Premise Execution</div>
+                <div className="font-serif text-2xl sm:text-3xl font-bold text-slate-900">Source-linked</div>
+                <div className="text-xs text-slate-500 mt-0.5">Document provenance</div>
               </div>
             </div>
           </div>
@@ -264,7 +264,7 @@ export default function MetroMindHome() {
                   Query municipal archives in real time.
                 </h2>
                 <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-                  Select common transit queries below to see how MetroMind isolates the verified clause, paragraph, and page reference from dense transit archives.
+                  Select a sample query to see illustrative source references and how a reviewer could check them.
                 </p>
               </div>
             </ScrollReveal>
@@ -331,7 +331,7 @@ export default function MetroMindHome() {
                       Zero-Hallucination Grounding
                     </h3>
                     <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                      Every answer is anchored to exact PDF page numbers, clause identifiers, and bounding boxes. If a claim cannot be verified in the source file, it is rejected.
+                      The demo shows page and clause references so you can compare an answer with its source. A citation does not make an answer automatically correct.
                     </p>
                   </div>
                   <div className="pt-4 mt-4 border-t border-slate-200/60 text-[11px] font-mono text-teal-800">
@@ -449,7 +449,7 @@ export default function MetroMindHome() {
                   How MetroMind operates.
                 </h2>
                 <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-                  From scanned PDF intake to sub-second grounded answers, the architecture is designed for deterministic attribution and high throughput.
+                  From scanned PDFs to searchable passages, the prototype keeps references for reviewers to check against the source.
                 </p>
               </div>
             </ScrollReveal>

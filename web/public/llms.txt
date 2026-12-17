@@ -36,7 +36,7 @@ Key areas:
 - Protocol analysis and custom vulnerability checks
 - IDS/IPS-aware scanning profiles
 
-A documented benchmark reports approximately 50,000 ports/minute under the tested configuration.
+Revealr documents configurable rate targets; it does not publish a verified throughput benchmark.
 
 Technologies: Go, Python, SQLite, networking, concurrency, vulnerability assessment.
 
@@ -139,7 +139,7 @@ Key areas:
 - k6 load testing
 - Audit trails
 
-A documented optimization reduced a Go Docker image from approximately 1.1 GB to approximately 8 MB using multi-stage and distroless builds, a reduction of approximately 99.3%.
+PipelineForge is a local Kubernetes reference project. The public CI run shows test-environment results, not production capacity. https://github.com/Rounakneema/PipelineForge/actions/runs/29700813404
 
 Technologies: GitHub Actions, Docker, Kubernetes, Helm, Trivy, k6, GitOps, DevSecOps.
 

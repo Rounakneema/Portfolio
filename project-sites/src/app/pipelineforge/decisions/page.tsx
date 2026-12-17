@@ -1,123 +1,37 @@
+import type { Metadata } from 'next';
 import { ProjectReferenceHeader } from '@/components/ProjectReferenceHeader';
-import { Metadata } from 'next';
 import { ProjectJsonLd } from '@/components/ProjectJsonLd';
 
 export const metadata: Metadata = {
-  title: 'PipelineForge Decisions · Container Hardening & Metrics',
-  description: 'Engineering trade-offs, distroless container packaging, and k6 load testing benchmarks for PipelineForge.',
-  alternates: {
-    canonical: 'https://pipelineforge.rounakneema.in/decisions',
-  },
+  title: 'PipelineForge | Packaging and test trade-offs',
+  description: 'Why I chose a two-stage build and what the published CI result can prove.',
+  alternates: { canonical: 'https://pipelineforge.rounakneema.in/decisions' },
 };
 
-export default function DecisionsPage() {
+export default function ReferencePage() {
   return (
-    <div className="project-reference-surface w-full bg-white text-neutral-900 selection:bg-neutral-900 selection:text-white font-sans min-h-screen">
+    <main className="project-reference-surface max-w-[1400px] mx-auto px-6 md:px-10 pt-10 pb-24">
       <ProjectJsonLd slug="pipelineforge" pageType="Decisions" />
-
-      <main className="max-w-[1400px] mx-auto px-6 md:px-10 pt-10 pb-32">
-        
-        {/* Header */}
-        <ProjectReferenceHeader slug="pipelineforge" section="decisions" title={"Decisions & Metrics"}>
-          Trade-offs in container attack surface reduction, CI vulnerability gating, and Kubernetes load profiles.
-        </ProjectReferenceHeader>
-
-        {/* Section 01: Distroless Trade-offs */}
-        <section className="mb-24">
-          <div className="border-b border-neutral-200 pb-4 mb-10">
-            <h2 className="text-xs font-semibold text-neutral-500 uppercase tracking-widest font-mono">
-              Container Footprint
-            </h2>
-            <h3 className="text-2xl sm:text-3xl font-bold text-neutral-900 tracking-tight mt-4">
-              Multi-Stage Distroless vs. Standard Base Images
-            </h3>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-            <div className="p-6 rounded-2xl border border-neutral-200 bg-neutral-50/50 space-y-4">
-              <h4 className="text-lg font-bold text-neutral-900 tracking-tight">Standard Linux Base Images (1.1 GB)</h4>
-              <p className="text-sm text-neutral-600 leading-relaxed">
-                Standard developer images include bash, curl, package managers, and dozens of shared C libraries. While convenient for interactive debugging, these utilities give attackers execution primitives if an application suffers a remote code execution exploit.
-              </p>
-            </div>
-            
-            <div className="p-6 rounded-2xl border border-neutral-900 bg-white space-y-4 shadow-sm">
-              <h4 className="text-lg font-bold text-neutral-900 tracking-tight">Distroless Static Packaging (8.4 MB)</h4>
-              <p className="text-sm text-neutral-600 leading-relaxed">
-                Distroless images contain only the compiled binary and essential root certificates. There is no package manager, no shell binary, and no user-space toolchain. The artifact size drops by 99.3%, dramatically accelerating container pull times across cluster nodes.
-              </p>
-            </div>
-          </div>
-          
-          <div className="mt-12 bg-neutral-950 p-6 sm:p-8 rounded-2xl font-mono text-xs text-neutral-300 overflow-x-auto border border-neutral-800 shadow-inner">
-            <div className="text-neutral-500 mb-4 uppercase tracking-widest font-bold text-[10px]">
-              Artifact Comparison
-            </div>
-            <div className="grid grid-cols-3 max-w-lg gap-4 text-xs">
-              <span className="text-neutral-500">Image</span>
-              <span className="text-neutral-500">Size</span>
-              <span className="text-neutral-500">Shells / Packages</span>
-              
-              <span className="text-white font-medium">golang:1.21-alpine</span>
-              <span className="text-neutral-400">1.1 GB</span>
-              <span className="text-red-400">/bin/sh, apk included</span>
-
-              <span className="text-white font-medium">pipelineforge:distroless</span>
-              <span className="text-emerald-400 font-bold">8.4 MB</span>
-              <span className="text-emerald-400">None (0 OS binaries)</span>
-            </div>
-          </div>
+      <ProjectReferenceHeader slug="pipelineforge" section="decisions" title="Packaging and test trade-offs">
+        Why I chose a two-stage build and what the published CI result can prove.
+      </ProjectReferenceHeader>
+      <div className="grid gap-5 md:grid-cols-3">
+        <section className="rounded-2xl border border-neutral-200 bg-neutral-50 p-6">
+          <h2 className="text-xl font-bold tracking-tight">Build image vs. runtime image</h2>
+          <p className="mt-3 text-neutral-700 leading-relaxed">I used a full Go builder and a separate distroless runtime. The earlier size comparison was not an Alpine runtime against an otherwise identical distroless runtime. Without the original image IDs and size output, I don’t quote the reduction as a measured result.</p>
+          <a href="https://github.com/Rounakneema/PipelineForge/blob/fd9c103/Dockerfile" className="mt-4 inline-block font-medium underline underline-offset-4">Inspect the build stages</a>
         </section>
-
-        {/* Section 02: k6 Load Test Metrics */}
-        <section className="border-t border-neutral-200 pt-16">
-          <div className="border-b border-neutral-200 pb-4 mb-10">
-            <h2 className="text-xs font-semibold text-neutral-500 uppercase tracking-widest font-mono">
-              Cluster Performance
-            </h2>
-            <h3 className="text-2xl sm:text-3xl font-bold text-neutral-900 tracking-tight mt-4">
-              k6 Load Testing &amp; HPA Autoscaling
-            </h3>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-16 items-start">
-            <div className="md:col-span-5 space-y-4 text-neutral-600 text-base leading-relaxed">
-              <p>
-                We validated the Kubernetes cluster under simulated production traffic using k6. Tests sustained 500 concurrent virtual users generating API requests over a 10-minute window.
-              </p>
-              <p>
-                The Horizontal Pod Autoscaler triggered at 70% CPU utilization, dynamically scaling pods from 2 to 8 replicas without dropping active HTTP sessions or exceeding 5ms P95 latency.
-              </p>
-            </div>
-            <div className="md:col-span-7">
-              <div className="border border-neutral-200 rounded-2xl p-6 bg-neutral-50/50 space-y-4">
-                <span className="text-xs font-mono font-semibold uppercase text-neutral-500 tracking-wider block">
-                  k6 Benchmark Summary
-                </span>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
-                  <div className="p-3 bg-white border border-neutral-200 rounded-xl">
-                    <span className="text-neutral-400 text-[10px] block font-mono">Virtual Users</span>
-                    <span className="text-xl font-bold text-neutral-900 font-mono">500 VUs</span>
-                  </div>
-                  <div className="p-3 bg-white border border-neutral-200 rounded-xl">
-                    <span className="text-neutral-400 text-[10px] block font-mono">P95 Latency</span>
-                    <span className="text-xl font-bold text-emerald-600 font-mono">&lt; 5 ms</span>
-                  </div>
-                  <div className="p-3 bg-white border border-neutral-200 rounded-xl">
-                    <span className="text-neutral-400 text-[10px] block font-mono">Success Rate</span>
-                    <span className="text-xl font-bold text-emerald-600 font-mono">100%</span>
-                  </div>
-                  <div className="p-3 bg-white border border-neutral-200 rounded-xl">
-                    <span className="text-neutral-400 text-[10px] block font-mono">Max Replicas</span>
-                    <span className="text-xl font-bold text-neutral-900 font-mono">8 Pods</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+        <section className="rounded-2xl border border-neutral-200 bg-neutral-50 p-6">
+          <h2 className="text-xl font-bold tracking-tight">What the k6 record shows</h2>
+          <p className="mt-3 text-neutral-700 leading-relaxed">The recorded GitHub Actions job passed in the test setup. The archived run has no downloadable reports, so it does not support a specific latency, error-rate, or capacity claim.</p>
+          <a href="https://github.com/Rounakneema/PipelineForge/actions/runs/29700813404" className="mt-4 inline-block font-medium underline underline-offset-4">Inspect the run</a>
         </section>
-
-      </main>
-    </div>
+        <section className="rounded-2xl border border-neutral-200 bg-neutral-50 p-6">
+          <h2 className="text-xl font-bold tracking-tight">Readiness and rollout</h2>
+          <p className="mt-3 text-neutral-700 leading-relaxed">The Helm chart records probes and rollout settings. These describe the intended deployment behavior; I have not established zero downtime under real traffic.</p>
+          <a href="https://github.com/Rounakneema/PipelineForge/tree/fd9c103/helm/pipelineforge" className="mt-4 inline-block font-medium underline underline-offset-4">Helm chart</a>
+        </section>
+      </div>
+    </main>
   );
 }

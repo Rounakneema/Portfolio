@@ -84,12 +84,12 @@ export const projects: Project[] = [
         challenge:
             'Managing and semantically searching large volumes of transit documents across departments is inefficient without intelligent tooling and strict role-based access.',
         solution:
-            'AI-powered document intelligence platform with 12+ containerized microservices, OCR pipelines, vector search, and 100% audit logging.',
+            'AI-powered document intelligence platform with 12+ containerized microservices, OCR pipelines, vector search, and audit logging.',
         fullDescription:
-            'MetroMind is a microservices-based document intelligence platform built for the Smart India Hackathon (Kochi Metro problem statement). It orchestrates 12+ Dockerized services to provide OCR, vector search, and RBAC-controlled document management. The system includes an API Gateway, strict Multi-Tenancy isolation, and 100% Audit Logging for privileged operations, ensuring enterprise-level security for transit document retrieval.',
+            'MetroMind is a microservices-based document intelligence platform built for the Smart India Hackathon (Kochi Metro problem statement). It orchestrates 12+ Dockerized services to provide OCR, vector search, and RBAC-controlled document management. The system includes an API Gateway, strict Multi-Tenancy isolation, and audit logging for privileged operations, ensuring enterprise-level security for transit document retrieval.',
         bullets: [
             { label: 'Scale', text: '12+ containerized microservices fully managed via Docker Compose.' },
-            { label: 'Security', text: 'API Gateway, Role-Based Access Control (RBAC), and 100% Audit Logging for privileged operations.' },
+            { label: 'Security', text: 'API Gateway, Role-Based Access Control (RBAC), and audit logging for privileged operations.' },
             { label: 'Stack', text: 'Go & Python backends, Docker, Vector DB, RabbitMQ for async messaging.' },
             { label: 'Achievement', text: 'Built and deployed a full-stack multi-tenant solution for the Smart India Hackathon.' },
         ],

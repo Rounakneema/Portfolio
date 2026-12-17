@@ -17,7 +17,8 @@ ${project.fullDescription}
 
 - [Official Domain](https://pipelineforge.rounakneema.in)
 - [Author: Rounak Neema](https://rounakneema.in)
-- [Source Repository](https://github.com/Rounakneema)
+- [Source Repository](https://github.com/Rounakneema/PipelineForge)
+- [Successful test CI run](https://github.com/Rounakneema/PipelineForge/actions/runs/29700813404)
 
 ## Architecture & Features
 ${project.solution}
@@ -28,7 +29,7 @@ ${project.bullets.map(b => `- **${b.label}**: ${b.text}`).join('\n')}
 ### Technologies Used
 ${project.tech.join(', ')}
 
-### System Metrics
+### Project scope
 ${(project.metrics ?? []).map(m => `- **${m.label}**: ${m.value}`).join('\n')}
 
 ## Author & Related Projects

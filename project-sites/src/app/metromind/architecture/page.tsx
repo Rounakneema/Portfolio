@@ -158,13 +158,13 @@ export default function MetroMindArchitecture() {
                     <section className="space-y-4">
                         <div>
                             <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-teal-800 font-mono block mb-2">
-                                VERIFIED EXECUTION EVIDENCE
+                                ILLUSTRATIVE WORKFLOW
                             </span>
                             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 font-serif">
-                                Pipeline Execution &amp; Latency Trace
+                                How a document moves through the ingestion pipeline
                             </h2>
                             <p className="text-slate-600 text-sm leading-relaxed max-w-2xl mt-1">
-                                Live event trace and CLI execution evidence illustrating asynchronous RabbitMQ OCR ingestion, semantic chunking, and sub-40ms Milvus vector indexing.
+                                This is an illustrative workflow for the hackathon prototype. It is not a captured run or latency measurement.
                             </p>
                         </div>
 
@@ -177,17 +177,13 @@ export default function MetroMindArchitecture() {
                                     <span className="ml-2 text-slate-400 text-[11px]">metromind-ingest-daemon</span>
                                 </div>
                                 <span className="text-[10px] text-teal-400 font-bold uppercase tracking-wider">
-                                    ASYNC TRACE
+                                    ILLUSTRATIVE TRACE
                                 </span>
                             </div>
-                            <pre className="text-slate-300"><code><span className="text-teal-400 font-bold">$</span> metromind ingest --file contract_v3.pdf
-<span className="text-teal-300">[+]</span> Ingestion Gateway: Received payload contract_v3.pdf (4.2MB)
-<span className="text-teal-300">[+]</span> Auth Service: Validated JWT signature (Role: Ops_Lead)
-<span className="text-teal-300">[+]</span> RabbitMQ: Published to exchange `document.process` [RoutingKey: ocr.start]
-<span className="text-teal-300">[+]</span> Python OCR Worker: Extracted 12,408 words (Confidence: 98.4%)
-<span className="text-teal-300">[+]</span> Embed Service: Generated 48 vector chunks via all-MiniLM-L6-v2
-<span className="text-emerald-400">[+]</span> Vector DB: Indexed in Milvus successfully (latency: 38ms)
-<span className="text-amber-400">[AUDIT]</span> Log Service: Ingestion complete. TraceID: 9f8a-4b2c</code></pre>
+                            <pre className="text-slate-300"><code>{`1. Intake receives a document.
+2. A background worker extracts its text.
+3. The index stores text with source references.
+4. The audit trail records the ingestion event.`}</code></pre>
                         </div>
                     </section>
                 </ScrollReveal>

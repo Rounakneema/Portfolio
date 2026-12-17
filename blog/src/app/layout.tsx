@@ -15,14 +15,13 @@ export const metadata: Metadata = {
   description: 'A personal archive of engineering logs, security research, and CTF writeups.',
   metadataBase: new URL('https://rounakneema.in'),
   alternates: { types: { 'application/rss+xml': '/blog/feed.xml' } },
-  keywords: ['Cybersecurity', 'DevOps', 'Engineering', 'Go', 'Security Research', 'CTF'],
   authors: [{ name: 'Rounak Neema', url: 'https://rounakneema.in' }],
   openGraph: {
     title: 'Engineering Notes | Rounak Neema',
     description: 'A personal archive of engineering logs, security research, and CTF writeups.',
     url: 'https://rounakneema.in/blog',
     siteName: 'Engineering Notes',
-    locale: 'en_US',
+    locale: 'en_IN',
     type: 'website',
   },
   twitter: {

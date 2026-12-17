@@ -8,7 +8,7 @@ export const metadata = {
     alternates: { canonical: 'https://rounakneema.in/freelance/devsecops' },
     openGraph: {
         title: 'Freelance DevSecOps & Cloud Engineering // Rounak Neema',
-        description: 'GitOps deployment automation, 99.3% Docker container image reduction via Distroless, Trivy security pipeline gates, and hardened Kubernetes infrastructure.',
+        description: 'Help with container builds, CI checks, and Kubernetes delivery. Inspect PipelineForge, a local engineering work sample.',
         url: 'https://rounakneema.in/freelance/devsecops',
         siteName: 'Rounak Neema',
         type: 'website',
@@ -142,28 +142,11 @@ export default function DevSecOpsServicesPage() {
                 {/* Evidence & Case Study Anchor */}
                 <section className="mb-16 border-2 border-black rounded-xl p-8 bg-zinc-50">
                     <span className="font-mono text-xs font-bold text-orange-600 uppercase tracking-widest block mb-2">Featured Evidence</span>
-                    <h2 className="text-2xl font-black text-black mb-4">PipelineForge: 99.3% Image Reduction (1.1GB &rarr; 8.4MB)</h2>
+                    <h2 className="text-2xl font-black text-black mb-4">PipelineForge: a Kubernetes delivery work sample</h2>
                     <p className="text-gray-700 text-sm leading-relaxed mb-6 max-w-3xl">
-                        PipelineForge demonstrates production GitOps DevSecOps automation. By migrating standard images to multi-stage distroless containers, image size dropped from 1.1GB to 8.4MB with 0 critical or high CVEs detected by Trivy.
+                        I built a small Go service and a pipeline that builds the image, runs tests and a Trivy scan, and uses Helm in a test cluster. The public CI record is test evidence, not client work or a production guarantee.
                     </p>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
-                        <div className="bg-white border border-gray-200 p-4 rounded-lg">
-                            <span className="font-mono text-xs text-gray-500 block">Original Size</span>
-                            <span className="font-bold text-base text-gray-400">1.1 GB (Before)</span>
-                        </div>
-                        <div className="bg-white border border-gray-200 p-4 rounded-lg">
-                            <span className="font-mono text-xs text-gray-500 block">Distroless Size</span>
-                            <span className="font-bold text-base text-emerald-600">8.4 MB (After)</span>
-                        </div>
-                        <div className="bg-white border border-gray-200 p-4 rounded-lg">
-                            <span className="font-mono text-xs text-gray-500 block">Trivy CVEs</span>
-                            <span className="font-bold text-base text-emerald-600">0 Critical / High</span>
-                        </div>
-                        <div className="bg-white border border-gray-200 p-4 rounded-lg">
-                            <span className="font-mono text-xs text-gray-500 block">CI Run Time</span>
-                            <span className="font-bold text-base text-black">&lt;60 Seconds</span>
-                        </div>
-                    </div>
+                    <p className="mb-6"><a className="font-bold underline underline-offset-4" href="https://github.com/Rounakneema/PipelineForge/actions/runs/29700813404">View the successful CI run</a></p>
                     <div className="flex flex-wrap gap-4">
                         <Link href="/projects/pipelineforge" className="text-xs font-bold font-mono text-black hover:text-orange-600 flex items-center gap-1">
                             READ PIPELINEFORGE CASE STUDY &rarr;
