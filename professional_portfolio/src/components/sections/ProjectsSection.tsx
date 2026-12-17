@@ -10,10 +10,10 @@ export function ProjectsSection() {
             title: 'Revealr',
             tags: [{ text: 'GO', type: 'blue' }, { text: 'PYTHON', type: 'default' }, { text: 'SQLITE', type: 'default' }],
             challenge: 'Network scanning on local networks required high throughput and stateful tracking of changes.',
-            solution: 'High-concurrency adaptive network scanner achieving 50k ports/min.',
-            fullDescription: "Revealr is a high-performance network scanner built in Go. It uses raw sockets for custom packet generation and achieves throughput (50k ports/min). It features a stateful engine using SQLite to resume scans and perform historical diffing to detect new services.",
+            solution: 'A Go network inventory project with saved observations for comparison.',
+            fullDescription: "Revealr is a high-performance network scanner built in Go. It uses raw sockets for custom packet generation. It features a stateful engine using SQLite to resume scans and perform historical diffing to detect new services.",
             bullets: [
-                { label: 'Key Feature', text: 'Achieves 50,000 ports/minute scan throughput on local networks.' },
+                { label: 'Key Feature', text: 'Stores inventory observations for later comparison on authorized networks.' },
                 { label: 'Architecture', text: 'Stateful engine with SQLite for resuming scans and historical diffing.' },
                 { label: 'Extensibility', text: 'Python plugin system for custom service fingerprinting and vuln checks.' },
                 { label: 'Outcome', text: 'Reduced recon time significantly and provided actionable difference reports.' }
@@ -29,7 +29,7 @@ export function ProjectsSection() {
                     { text: '    ├── 22/tcp  OPEN  (ssh)', color: 'text-gray-300' },
                     { text: '    ├── 80/tcp  OPEN  (http) -> nginx/1.18.0', color: 'text-gray-300' },
                     { text: '    └── 8080/tcp OPEN (http) -> Node.js Express', color: 'text-yellow-400' },
-                    { text: '[*] Scan complete in 0.8s (50k pps)', color: 'text-blue-400' }
+                    { text: '[*] Example inventory complete', color: 'text-blue-400' }
                 ]
             }
         },

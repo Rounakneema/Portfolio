@@ -54,7 +54,11 @@ export default function HirePage() {
             </header>
             <section id="work-samples" aria-labelledby="samples-title" className="rn-review-section">
                 <h2 id="samples-title">Work samples for your team</h2>
-                <p>Each sample identifies what I worked on and gives reviewers a direct route to the supporting evidence.</p>
+                <p>Start with the Go contribution that went through upstream review and the Kubernetes workflow I ran in a test environment.</p>
+                <div className="rn-review-actions">
+                    <a className="rn-review-button" href="https://github.com/pg-sharding/spqr/pull/1992">Read the merged SPQR PR</a>
+                    <a className="rn-review-button" href="https://github.com/Rounakneema/PipelineForge/actions/runs/29700813404">Inspect the PipelineForge CI run</a>
+                </div>
                 <ProjectEvidence />
             </section>
             <section id="technical-skills" aria-labelledby="hire-skills-title" className="rn-review-section">

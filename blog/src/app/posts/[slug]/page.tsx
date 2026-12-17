@@ -47,11 +47,13 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
     return {
         title: post.title,
         description: post.excerpt,
+        keywords: post.tags,
         authors: [{ name: blogAuthor.name, url: blogAuthor.url }],
         alternates: { canonical },
         robots: { index: true, follow: true, 'max-image-preview': 'large' },
         openGraph: {
             type: 'article',
+            locale: 'en_IN',
             url: canonical,
             siteName: 'Rounak Neema',
             title: post.title,

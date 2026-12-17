@@ -45,7 +45,7 @@ export default function OpenSourcePage() {
                     </div>
                     <h2 id="spqr-title" className="mt-4 text-3xl font-black tracking-tight">Throughput metrics for the SPQR router</h2>
                     <p className="mt-3 max-w-3xl leading-relaxed text-gray-700">
-                        SPQR routes requests to PostgreSQL shards. Operators needed to see how many requests the router was handling, so I extended the admin console&apos;s existing <code className="font-mono text-sm">SHOW instance</code> command with four throughput metrics:
+                        SPQR routes requests to PostgreSQL shards. Operators needed to see how many requests the router was handling, so I extended the admin console&apos;s existing <code className="font-mono text-sm">SHOW instance</code> command with four throughput metrics at the time it merged:
                     </p>
                     <dl className="mt-5 grid gap-3 sm:grid-cols-2">
                         {metrics.map(([name, meaning]) => (
@@ -57,12 +57,14 @@ export default function OpenSourcePage() {
                     </dl>
                     <h3 className="mt-7 text-xl font-bold">Design &amp; review</h3>
                     <p className="mt-2 max-w-3xl leading-relaxed text-gray-700">
-                        Request counting stays on. Operators enable the three rate metrics with <code className="break-words font-mono text-sm">router_rps_aggregation</code>. It defaults to off so the router can skip the extra sliding-window work. After the initial review I reused <code className="font-mono text-sm">SHOW instance</code> rather than adding new parser tokens. {spqr.approvedBy} approved the pull request and maintainer {spqr.mergedBy} merged it.
+                        In the merged version, request counting stayed on. Operators could enable the three rate metrics with <code className="break-words font-mono text-sm">router_rps_aggregation</code>. It defaulted to off so the router could skip the extra sliding-window work. After the initial review I reused <code className="font-mono text-sm">SHOW instance</code> rather than adding new parser tokens, and moved the counting code into <code>pkg/rps</code>. {spqr.approvedBy} approved the pull request and maintainer {spqr.mergedBy} merged it.
                     </p>
+                    <p className="mt-3 text-sm text-gray-600">Maintainers later moved request counting into the statistics package. The metrics above describe PR #1992 at merge, not the current release.</p>
                     <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
                         <a className="inline-flex items-center gap-2 rounded-full bg-black px-5 py-3 font-bold text-white hover:bg-zinc-800" href={spqr.url}>
                             Read the GitHub pull request <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
                         </a>
+                        <a className="font-bold underline underline-offset-4" href="https://github.com/pg-sharding/spqr/pull/2475">Read the later statistics refactor</a>
                         <a className="font-bold underline underline-offset-4" href="https://github.com/pg-sharding/spqr/issues/1913">Read the original issue</a>
                     </div>
                 </article>
