@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import Image from 'next/image';
+import { headers } from 'next/headers';
+import { dizzyMetadata, dizzyRoutePrefix } from '@/lib/dizzy-seo';
 import { projects } from '@/lib/projects';
 import { notFound } from 'next/navigation';
 import { ProjectJsonLd } from '@/components/ProjectJsonLd';
@@ -9,24 +10,20 @@ import { ContextFeatureExplorer } from '@/components/dizzy/ContextFeatureExplore
 import { SearchableFaq } from '@/components/shared/SearchableFaq';
 import { projectFaqs } from '@/lib/projectFaqs';
 import { DizzyWaitlist } from '@/components/dizzy/DizzyWaitlist';
-import dizzyMockup from '@/assets/dizzy-context-mockup.png';
 
-const dizzyUrl = 'https://dizzy.rounakneema.in/';
+
 const dizzyTitle = 'Dizzy | Voice & Text Editing for Figma';
 const dizzyDescription = 'Dizzy is an editor in development for existing Figma designs. Speak or type a revision, review the change, and keep working in the same file.';
 
 export const metadata: Metadata = {
-  title: dizzyTitle,
-  description: dizzyDescription,
-  alternates: { canonical: dizzyUrl },
+  ...dizzyMetadata('/', dizzyTitle, dizzyDescription),
   robots: { index: true, follow: true, 'max-image-preview': 'large' },
-  openGraph: { type: 'website', url: dizzyUrl, siteName: 'Dizzy', title: dizzyTitle, description: dizzyDescription },
-  twitter: { card: 'summary', title: dizzyTitle, description: dizzyDescription },
 };
 
-export default function DizzyPage() {
+export default async function DizzyPage() {
   const project = projects.find((p) => p.slug === 'dizzy');
   if (!project) return notFound();
+  const prefix = dizzyRoutePrefix((await headers()).get('host') ?? '');
 
   return (
     <div className="w-full min-h-screen bg-white text-neutral-900 font-sans selection:bg-neutral-900 selection:text-white">
@@ -201,10 +198,10 @@ export default function DizzyPage() {
 
                   {/* Canvas Greeting */}
                   <div>
-                    <h3 className="text-base sm:text-lg font-bold text-neutral-900 tracking-tight leading-snug">
+                    <p className="text-base sm:text-lg font-bold text-neutral-900 tracking-tight leading-snug">
                       Good morning,<br />
                       Here&apos;s what&apos;s happening.
-                    </h3>
+                    </p>
                   </div>
 
                   {/* 3 Metrics Cards */}
@@ -509,13 +506,13 @@ export default function DizzyPage() {
             {/* Left Column: Realistic 3D Laptop Interface */}
             <div className="lg:col-span-7">
               <div className="relative mx-auto rounded-2xl lg:rounded-3xl overflow-hidden border border-neutral-200/90 shadow-[0_20px_50px_rgba(0,0,0,0.08)] bg-neutral-100 group transition-all duration-300 hover:shadow-[0_25px_60px_rgba(0,0,0,0.12)]">
-                <Image
-                  src={dizzyMockup}
-                  alt="Concept illustration of the proposed Dizzy interface next to a Figma canvas"
-                  placeholder="blur"
-                  className="w-full h-auto object-cover block"
-                  priority={true}
-                />
+                <picture>
+                  <source type="image/webp" srcSet="/images/dizzy-concept-640.webp 640w, /images/dizzy-concept-1024.webp 1024w" sizes="(max-width: 767px) 100vw, (max-width: 1023px) 90vw, (max-width: 1440px) 55vw, 760px" />
+                  {/* Preserve the original as a fallback for clients without WebP. */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/images/dizzy-context-mockup.png" alt="Concept illustration of the proposed Dizzy interface next to a Figma canvas"
+                    width={1024} height={580} loading="lazy" decoding="async" className="w-full h-auto object-cover block" />
+                </picture>
               </div>
             </div>
 
@@ -683,28 +680,29 @@ export default function DizzyPage() {
               <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-neutral-500 font-mono block">
                 ENGINEERING SPECIFICATION
               </span>
-              <h3 className="text-2xl font-bold tracking-tight text-neutral-900">
+              <h2 className="text-2xl font-bold tracking-tight text-neutral-900">
                 Explore the proposed architecture
-              </h3>
+              </h2>
               <p className="text-neutral-600 text-sm leading-relaxed max-w-xl">
                 See the proposed document model, local bridge, and example edit messages. The diagrams and traces show intended behavior, not measured benchmarks.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <a
-                href="/dizzy/architecture"
+                href={prefix + '/architecture'}
                 className="px-5 py-3 bg-neutral-950 hover:bg-neutral-800 text-white font-medium text-xs font-mono uppercase tracking-wider rounded-xl transition-all shadow-sm flex items-center gap-2"
               >
                 <span>Architecture Spec</span>
                 <span aria-hidden="true">&rarr;</span>
               </a>
               <a
-                href="/dizzy/docs"
+                href={prefix + '/docs'}
                 className="px-5 py-3 border border-neutral-300 hover:border-neutral-900 text-neutral-800 font-medium text-xs font-mono uppercase tracking-wider rounded-xl transition-all bg-white flex items-center gap-2"
               >
                 <span>System Docs</span>
                 <span aria-hidden="true">&rarr;</span>
               </a>
+              <a href={prefix + '/decisions'} className="px-3 py-3 text-neutral-700 hover:text-neutral-950 underline underline-offset-4 text-xs font-medium">Design decisions</a>
             </div>
           </div>
 

@@ -1,14 +1,13 @@
+import { dizzyMetadata } from '@/lib/dizzy-seo';
 import { ProjectReferenceHeader } from '@/components/ProjectReferenceHeader';
 import { Metadata } from 'next';
 import { ProjectJsonLd } from '@/components/ProjectJsonLd';
 
-export const metadata: Metadata = {
-  title: 'Dizzy Engineering Decisions · Voice Parsing & AST Buffering',
-  description: 'Engineering decisions and trade-offs behind real-time voice parsing, debouncing, and semantic AST buffering.',
-  alternates: {
-    canonical: 'https://dizzy.rounakneema.in/decisions',
-  },
-};
+export const metadata: Metadata = dizzyMetadata(
+  '/decisions',
+  'Dizzy Engineering Decisions · Voice Parsing & AST Buffering',
+  'Engineering decisions and trade-offs behind real-time voice parsing, debouncing, and semantic AST buffering.',
+);
 
 export default function DizzyDecisionsPage() {
   return (

@@ -3,15 +3,15 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 
-export function DizzyNav() {
+export function DizzyNav({ overview }: { overview: string }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
-    { name: 'Product', href: '/#features' },
-    { name: 'Features', href: '/#workflow' },
-    { name: 'Use Cases', href: '/#built-for' },
+    { name: 'Product', href: overview + '#features' },
+    { name: 'Features', href: overview + '#workflow' },
+    { name: 'Use Cases', href: overview + '#built-for' },
     { name: 'Services', href: 'https://rounakneema.in/freelance' },
-    { name: 'Docs', href: '/docs' },
+    { name: 'Docs', href: (overview === '/' ? '' : overview) + '/docs' },
   ];
 
   return (
@@ -20,7 +20,7 @@ export function DizzyNav() {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <div className="flex items-center gap-8">
-            <Link href="/" className="text-xl font-bold tracking-tight text-neutral-900 hover:opacity-80 transition-opacity">
+            <Link href={overview} className="text-xl font-bold tracking-tight text-neutral-900 hover:opacity-80 transition-opacity">
               Dizzy
             </Link>
 
@@ -47,7 +47,7 @@ export function DizzyNav() {
               Contact
             </Link>
             <Link
-              href="/#waitlist"
+              href={overview + '#waitlist'}
               className="bg-neutral-950 hover:bg-neutral-800 text-white font-medium px-4 py-2 rounded-lg text-sm transition-all shadow-sm active:scale-95"
             >
               Join waitlist
@@ -57,7 +57,7 @@ export function DizzyNav() {
           {/* Mobile menu button */}
           <div className="flex md:hidden items-center gap-3">
             <Link
-              href="/#waitlist"
+              href={overview + '#waitlist'}
               className="bg-neutral-950 text-white text-xs font-medium px-3 py-1.5 rounded-lg"
             >
               Join waitlist
@@ -66,6 +66,8 @@ export function DizzyNav() {
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-1.5 text-neutral-600 hover:text-neutral-900 rounded-md"
               aria-label="Toggle menu"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="dizzy-mobile-menu"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 {mobileMenuOpen ? (
@@ -80,7 +82,7 @@ export function DizzyNav() {
 
         {/* Mobile dropdown */}
         {mobileMenuOpen && (
-          <div className="md:hidden py-4 border-t border-neutral-100 space-y-3">
+          <div id="dizzy-mobile-menu" className="md:hidden py-4 border-t border-neutral-100 space-y-3">
             {navItems.map((item) => (
               <Link
                 key={item.name}
@@ -93,7 +95,7 @@ export function DizzyNav() {
             ))}
             <div className="pt-2 border-t border-neutral-100 flex items-center justify-between">
               <Link
-                href="/#waitlist"
+                href={overview + '#waitlist'}
                 className="text-sm font-medium text-neutral-900 hover:text-neutral-600"
               >
                 Join waitlist

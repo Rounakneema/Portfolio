@@ -43,15 +43,15 @@ const navigation: Record<string, ProjectNavigation> = {
     },
 };
 
-export function projectNavigation(slug: string) {
+export function projectNavigation(slug: string, routePrefix = `/${slug}`) {
     const project = navigation[slug];
     if (!project) return null;
 
     // Direct preview paths and canonical subdomains share these route segments.
-    const overview = `/${slug}`;
+    const overview = routePrefix || '/';
     const projectLinks = [
         { label: 'Overview', href: overview },
-        ...project.pages.map(link => ({ ...link, href: overview + link.href })),
+        ...project.pages.map(link => ({ ...link, href: routePrefix + link.href })),
         { label: 'FAQ', href: overview + '#faq' },
     ];
     return {
