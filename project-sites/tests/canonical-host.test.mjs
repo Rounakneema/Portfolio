@@ -22,3 +22,30 @@ test('unknown hosts are not treated as public projects', () => {
     assert.equal(canonicalProjectHost(host), null);
   }
 });
+
+const { dizzyMetadata, dizzyReferencePaths, dizzyRoutePrefix, dizzyUrl } = await import('../src/lib/dizzy-seo.ts');
+const { projectNavigation } = await import('../src/lib/project-navigation.ts');
+
+test('Dizzy uses clean public paths and keeps project-scoped preview links', () => {
+  for (const [host, overview] of [['dizzy.rounakneema.in', '/'], ['dizzy.localhost:3000', '/'], ['project-sites-preview.vercel.app', '/dizzy']]) {
+    const prefix = dizzyRoutePrefix(host);
+    const nav = projectNavigation('dizzy', prefix);
+    assert.equal(nav.overview, overview);
+    assert.deepEqual(nav.projectLinks.map(item => item.href), [
+      overview, ...dizzyReferencePaths.map(path => prefix + '/' + path), overview + '#faq',
+    ]);
+    assert.equal(nav.sections.at(-1).href, overview + '#waitlist');
+  }
+  assert.equal(projectNavigation('osa').overview, '/osa');
+});
+
+test('all four Dizzy pages have a canonical and complete social card metadata', () => {
+  for (const path of ['/', ...dizzyReferencePaths.map(path => '/' + path)]) {
+    const meta = dizzyMetadata(path, 'Dizzy', 'Pre-launch product concept.');
+    assert.equal(meta.alternates.canonical, new URL(path, dizzyUrl).href);
+    assert.equal(meta.openGraph.url, meta.alternates.canonical);
+    assert.equal(meta.openGraph.images[0].width, 1200);
+    assert.equal(meta.openGraph.images[0].height, 630);
+    assert.equal(meta.twitter.card, 'summary_large_image');
+  }
+});

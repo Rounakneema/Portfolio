@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { headers } from 'next/headers';
 import { projects } from '@/lib/projects';
+import { dizzyReferencePaths, dizzyUrl } from '@/lib/dizzy-seo';
 import { canonicalProjectHost } from '@/lib/canonical-host';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -28,12 +29,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   // Define exact valid paths for each project to prevent GSC from indexing 404s
-  const projectPaths: Record<string, string[]> = {
+  const projectPaths: Record<string, readonly string[]> = {
     'revealr': ['architecture', 'benchmarks', 'changelog', 'docs', 'security'],
     'metromind': ['architecture'],
     'axiomos': ['architecture', 'decisions', 'docs'],
     'devcontext': ['architecture', 'decisions', 'docs'],
-    'dizzy': ['architecture', 'decisions', 'docs'],
+    'dizzy': dizzyReferencePaths,
     'osa': ['architecture', 'decisions', 'docs'],
     'pipelineforge': ['architecture', 'decisions', 'docs'],
     'sortmail': ['architecture', 'decisions', 'docs']
@@ -43,7 +44,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const map: MetadataRoute.Sitemap = [
     {
-      url: baseUrl,
+      url: subdomain === 'dizzy' ? dizzyUrl : baseUrl,
       changeFrequency: 'weekly',
       priority: 1,
     }

@@ -9,9 +9,9 @@ const statusLabels = {
     concept: 'Concept',
 };
 
-export function ProjectFooter({ slug }: { slug: string }) {
+export function ProjectFooter({ slug, routePrefix }: { slug: string; routePrefix?: string }) {
     const project = projects.find(item => item.slug === slug);
-    const nav = projectNavigation(slug);
+    const nav = projectNavigation(slug, routePrefix);
     if (!project || !nav) return null;
     const dark = slug === 'revealr' || slug === 'osa';
 

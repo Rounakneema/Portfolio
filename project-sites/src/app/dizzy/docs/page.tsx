@@ -1,14 +1,13 @@
+import { dizzyMetadata } from '@/lib/dizzy-seo';
 import { ProjectReferenceHeader } from '@/components/ProjectReferenceHeader';
 import { Metadata } from 'next';
 import { ProjectJsonLd } from '@/components/ProjectJsonLd';
 
-export const metadata: Metadata = {
-  title: 'Dizzy Protocol Specs · Semantic Buffer & Figma Bridge',
-  description: 'Proposed schemas and example messages for Dizzy’s voice-to-Figma buffer, WebSocket protocol, and plugin bridge.',
-  alternates: {
-    canonical: 'https://dizzy.rounakneema.in/docs',
-  },
-};
+export const metadata: Metadata = dizzyMetadata(
+  '/docs',
+  'Dizzy Protocol Specs · Semantic Buffer & Figma Bridge',
+  'Proposed schemas and example messages for Dizzy’s voice-to-Figma buffer, WebSocket protocol, and plugin bridge.',
+);
 
 export default function DizzyDocsPage() {
   return (
@@ -21,6 +20,19 @@ export default function DizzyDocsPage() {
         <ProjectReferenceHeader slug="dizzy" section="docs" title={"Protocol Specifications"}>
           Draft data models, WebSocket packets, and plugin examples for the pre-launch Dizzy concept. The snippets are illustrative, not a released API.
         </ProjectReferenceHeader>
+
+        <section id="edit-checklist" className="mb-20 max-w-3xl scroll-mt-24" aria-labelledby="edit-checklist-heading">
+          <h2 id="edit-checklist-heading" className="text-2xl font-bold tracking-tight">How to ask for one UI edit without changing the rest</h2>
+          <p className="mt-4 text-neutral-600 leading-relaxed">
+            Select the layer first. Say or type one change, name what should stay the same, and compare the edited canvas with the original before accepting. This checklist works as an editing brief; the example is not a live Dizzy result.
+          </p>
+          <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 rounded-2xl border border-neutral-200 bg-neutral-50 p-5 text-sm">
+            <dt className="font-semibold">Change</dt><dd>Shorten “See what your team has accomplished this week” to “Your team this week.”</dd>
+            <dt className="font-semibold">Keep</dt><dd>The existing text style, color token, and shared button variant.</dd>
+            <dt className="font-semibold">Don’t touch</dt><dd>The sidebar, other frames, or mobile layout settings.</dd>
+            <dt className="font-semibold">Verify</dt><dd>Confirm the headline is editable and inspect desktop and mobile for unintended reflow.</dd>
+          </dl>
+        </section>
 
         {/* Section 01: AST Definition */}
         <section className="mb-24">

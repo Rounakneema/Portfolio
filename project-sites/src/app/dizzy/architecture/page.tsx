@@ -1,15 +1,14 @@
+import { dizzyMetadata } from '@/lib/dizzy-seo';
 import { ProjectReferenceHeader } from '@/components/ProjectReferenceHeader';
 import { Metadata } from 'next';
 import MermaidDiagram from '@/components/Mermaid';
 import { ProjectJsonLd } from '@/components/ProjectJsonLd';
 
-export const metadata: Metadata = {
-  title: 'Dizzy Architecture Spec · Voice-to-Figma Engine',
-  description: 'Proposed topology, WebSocket bridge, and semantic buffer for the Dizzy voice-to-Figma concept.',
-  alternates: {
-    canonical: 'https://dizzy.rounakneema.in/architecture',
-  },
-};
+export const metadata: Metadata = dizzyMetadata(
+  '/architecture',
+  'Dizzy Architecture Spec · Voice-to-Figma Engine',
+  'Proposed topology, WebSocket bridge, and semantic buffer for the Dizzy voice-to-Figma concept.',
+);
 
 export default function DizzyArchitecturePage() {
   return (
@@ -85,6 +84,16 @@ flowchart TD
               </p>
             </div>
           </div>
+        </section>
+
+        <section className="border-t border-neutral-200 pt-10 mt-16 max-w-3xl" aria-labelledby="edit-acceptance">
+          <h2 id="edit-acceptance" className="text-2xl font-bold tracking-tight">What would count as a successful edit?</h2>
+          <p className="mt-4 text-neutral-600 leading-relaxed">
+            For “shorten this headline,” compare the proposed patch with the original document. Only the selected text layer’s content should change. Its text style, parent layout, and nearby button instance should stay the same. Comparing those properties makes it possible to reject an edit even when the resulting screen looks fine.
+          </p>
+          <p className="mt-3 text-neutral-600 leading-relaxed">
+            A narrow patch does not by itself prove the rendered layout is unchanged: different text can still reflow a frame. Inspect the resulting desktop and mobile layout as well as the patch. This describes an acceptance test, not a result we’re claiming.
+          </p>
         </section>
 
         {/* Illustrative Command Trace */}
