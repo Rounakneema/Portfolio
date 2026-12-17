@@ -2,6 +2,7 @@
 
 import { useRef, useState, type FormEvent } from 'react';
 
+const fallbackEmail = 'mailto:rounakneema414@gmail.com?subject=Dizzy%20waitlist%20request&body=I%20would%20like%20to%20receive%20a%20Dizzy%20early-access%20invitation%20and%20related%20launch%20updates%20at%20this%20email%20address.';
 const formUrl = 'https://formsubmit.co/ajax/rounakneema414@gmail.com';
 const useCases = {
   prototype: 'Prototyping a new product',
@@ -39,9 +40,10 @@ export async function submitDizzyWaitlist(
   const response = await send(formUrl, {
     method: 'POST',
     credentials: 'omit',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify(payload),
-    signal: AbortSignal.timeout(12000),
+    headers: { Accept: 'application/json' },
+    body: new URLSearchParams(payload),
+    // FormSubmit can deliver quickly but take over a minute to acknowledge.
+    signal: AbortSignal.timeout(75000),
   });
   const result: { success?: boolean | string; message?: string } | null = await response.json().catch(() => null);
   return response.ok &&
@@ -77,7 +79,7 @@ export function DizzyWaitlist() {
         } catch { /* Analytics must not invalidate an accepted signup. */ }
       }
     } catch {
-      setError('We couldn’t confirm your signup. Please try again.');
+      setError('We couldn’t confirm your signup. To join by email instead, open the draft below and press Send.');
       setState('error');
     } finally {
       submitting.current = false;
@@ -131,8 +133,13 @@ export function DizzyWaitlist() {
           <p role="status" aria-live="polite" className="text-sm font-medium text-emerald-800">
             {state === 'success' ? 'We received your waitlist request. Watch your inbox for early-access updates when they’re available.' : ''}
           </p>
+          {state === 'sending' && <p role="status" className="mt-3 text-sm text-neutral-700">Waiting for confirmation. This can take about a minute; you don’t need to submit again.</p>}
           {state === 'error' && <p role="alert" className="mt-3 text-sm font-medium text-red-800">{error}</p>}
-          <noscript><p className="mt-3 text-sm text-neutral-700">This form needs JavaScript. Use the <a href="https://rounakneema.in/contact" className="underline">contact page</a> to ask about early access instead.</p></noscript>
+          {state !== 'success' && (
+            <p className="mt-3 text-sm text-neutral-700">
+              <a href={fallbackEmail} className="font-medium underline">Join by email instead</a>
+            </p>
+          )}
         </div>
       </div>
     </section>
