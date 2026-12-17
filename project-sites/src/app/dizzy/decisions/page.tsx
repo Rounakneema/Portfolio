@@ -3,8 +3,8 @@ import { Metadata } from 'next';
 import { ProjectJsonLd } from '@/components/ProjectJsonLd';
 
 export const metadata: Metadata = {
-  title: 'Dizzy Engineering Decisions · Voice Parsing & AST Buffering',
-  description: 'Engineering decisions and trade-offs behind real-time voice parsing, debouncing, and semantic AST buffering.',
+  title: 'Dizzy Original Engineering Decisions Notes | Figma Bridge',
+  description: 'Historical notes from the original Figma-connected Dizzy concept, not the standalone editor architecture.',
   alternates: {
     canonical: 'https://dizzy.rounakneema.in/decisions',
   },
@@ -19,7 +19,7 @@ export default function DizzyDecisionsPage() {
         
         {/* Header */}
         <ProjectReferenceHeader slug="dizzy" section="decisions" title={"Trade-offs & Decisions"}>
-          Design options under consideration for streaming speech recognition, incremental edits, and a Figma plugin bridge. The examples are illustrative and do not record tested behavior.
+          Historical notes from Dizzy’s original Figma-connected concept. These examples do not describe the current standalone editor or a released integration.
         </ProjectReferenceHeader>
 
         {/* Section 01: Streaming Intent */}
