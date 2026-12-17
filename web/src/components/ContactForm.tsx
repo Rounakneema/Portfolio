@@ -54,9 +54,10 @@ export function ContactForm() {
             const response = await fetch('https://formsubmit.co/ajax/rounakneema414@gmail.com', {
                 method: 'POST',
                 credentials: 'omit',
-                signal: AbortSignal.timeout(12000),
-                headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-                body: JSON.stringify({
+                // Allow for delayed FormSubmit acknowledgements without waiting indefinitely.
+                signal: AbortSignal.timeout(75000),
+                headers: { Accept: 'application/json' },
+                body: new URLSearchParams({
                     ...form,
                     service: services[form.service],
                     _subject: subject,
@@ -112,6 +113,7 @@ export function ContactForm() {
                 <div><label htmlFor="project-deadline" className={labelClass}>Deadline (optional)</label><input id="project-deadline" name="timeline" className={fieldClass} maxLength={100} placeholder="A date or rough timeframe" value={form.timeline} onChange={e => setForm({ ...form, timeline: e.target.value })} /></div>
                 <div><label htmlFor="project-budget" className={labelClass}>Budget range (optional)</label><input id="project-budget" name="budget" className={fieldClass} maxLength={100} placeholder="Include currency, if known" value={form.budget} onChange={e => setForm({ ...form, budget: e.target.value })} /></div>
             </div>
+            {submitting && <p role="status" className="text-sm text-gray-700">Waiting for confirmation. This can take about a minute; you don’t need to submit again.</p>}
             {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
             <div className="flex flex-wrap items-center gap-4">
                 <button type="submit" disabled={submitting} className="rounded-lg bg-black px-5 py-3 text-sm font-bold text-white disabled:opacity-50">{submitting ? 'Sending…' : 'Send project inquiry'}</button>

@@ -40,9 +40,10 @@ export async function submitDizzyWaitlist(
   const response = await send(formUrl, {
     method: 'POST',
     credentials: 'omit',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify(payload),
-    signal: AbortSignal.timeout(12000),
+    headers: { Accept: 'application/json' },
+    body: new URLSearchParams(payload),
+    // FormSubmit can deliver quickly but take over a minute to acknowledge.
+    signal: AbortSignal.timeout(75000),
   });
   const result: { success?: boolean | string; message?: string } | null = await response.json().catch(() => null);
   return response.ok &&
@@ -132,6 +133,7 @@ export function DizzyWaitlist() {
           <p role="status" aria-live="polite" className="text-sm font-medium text-emerald-800">
             {state === 'success' ? 'We received your waitlist request. Watch your inbox for early-access updates when they’re available.' : ''}
           </p>
+          {state === 'sending' && <p role="status" className="mt-3 text-sm text-neutral-700">Waiting for confirmation. This can take about a minute; you don’t need to submit again.</p>}
           {state === 'error' && <p role="alert" className="mt-3 text-sm font-medium text-red-800">{error}</p>}
           {state !== 'success' && (
             <p className="mt-3 text-sm text-neutral-700">
