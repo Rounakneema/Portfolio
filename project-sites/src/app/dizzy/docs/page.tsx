@@ -3,8 +3,8 @@ import { Metadata } from 'next';
 import { ProjectJsonLd } from '@/components/ProjectJsonLd';
 
 export const metadata: Metadata = {
-  title: 'Dizzy Protocol Specs · Semantic Buffer & Figma Bridge',
-  description: 'Proposed schemas and example messages for Dizzy’s voice-to-Figma buffer, WebSocket protocol, and plugin bridge.',
+  title: 'Dizzy Original Protocol Notes | Figma Bridge',
+  description: 'Historical notes from the original Figma-connected Dizzy concept, not the standalone editor architecture.',
   alternates: {
     canonical: 'https://dizzy.rounakneema.in/docs',
   },
@@ -19,7 +19,7 @@ export default function DizzyDocsPage() {
         
         {/* Header */}
         <ProjectReferenceHeader slug="dizzy" section="docs" title={"Protocol Specifications"}>
-          Draft data models, WebSocket packets, and plugin examples for the pre-launch Dizzy concept. The snippets are illustrative, not a released API.
+          Historical notes from Dizzy’s original Figma-connected concept. These examples do not describe the current standalone editor or a released integration.
         </ProjectReferenceHeader>
 
         {/* Section 01: AST Definition */}

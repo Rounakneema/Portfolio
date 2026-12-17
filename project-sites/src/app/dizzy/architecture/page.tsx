@@ -4,8 +4,8 @@ import MermaidDiagram from '@/components/Mermaid';
 import { ProjectJsonLd } from '@/components/ProjectJsonLd';
 
 export const metadata: Metadata = {
-  title: 'Dizzy Architecture Spec · Voice-to-Figma Engine',
-  description: 'Proposed topology, WebSocket bridge, and semantic buffer for the Dizzy voice-to-Figma concept.',
+  title: 'Dizzy Original Architecture Notes | Figma Bridge',
+  description: 'Historical notes from the original Figma-connected Dizzy concept, not the standalone editor architecture.',
   alternates: {
     canonical: 'https://dizzy.rounakneema.in/architecture',
   },
@@ -20,7 +20,7 @@ export default function DizzyArchitecturePage() {
         
         {/* Header */}
         <ProjectReferenceHeader slug="dizzy" section="architecture" title={"Architecture Spec"}>
-          Proposed voice-to-Figma WebSocket bridge and semantic AST compiler. The diagrams and examples describe a pre-launch concept, not a running service.
+          Historical notes from Dizzy’s original Figma-connected concept. These examples do not describe the current standalone editor or a released integration.
         </ProjectReferenceHeader>
 
         {/* Diagram Section */}

@@ -320,25 +320,25 @@ export const projects: Project[] = [
     },
     {
         slug: 'dizzy',
-        title: 'Dizzy — Voice & Text Editing for Figma',
-        subtitle: 'Spoken or typed edits to existing Figma designs',
+        title: 'Dizzy | Standalone AI Design Editor',
+        subtitle: 'Direct canvas editing and reviewable voice and text revisions',
         status: 'concept',
         category: 'Design Engineering',
         subdomain: 'dizzy.rounakneema.in',
         tags: [
             { text: 'GENERATIVE UI', type: 'purple' },
             { text: 'VOICE + TEXT', type: 'red' },
-            { text: 'FIGMA', type: 'blue' },
+            { text: 'DESIGN EDITOR', type: 'blue' },
         ],
-        tech: ['Web Speech API', 'Figma Plugin API', 'Figma MCP', 'TypeScript', 'WebSockets'],
+        tech: ['OpenPencil', 'TypeScript'],
         challenge:
-            'Most generative design tools output static images or throwaway mockups. Designers need small, editable changes that retain the styles and components they already use.',
+            'A small AI-assisted revision can change the typography, layout, or components you wanted to keep.',
         solution:
-            'A proposed workflow that maps spoken or typed instructions to reviewable edits through the Figma Plugin API.',
+            'A standalone canvas for manual editing, alongside focused AI changes you can review before applying.',
         fullDescription:
-            'Dizzy is an in-development Figma editor that accepts voice and typed prompts. It focuses on targeted, reviewable changes to existing designs. Public access and pricing have not been announced.',
+            'Dizzy is a standalone AI design editor in development. It is being built for direct canvas editing and focused, reviewable changes by voice or text. Editable Figma export is an optional goal and is not yet verified. The free waitlist is open.',
         bullets: [
-            { label: 'Native Figma Output', text: 'Proposed native edits to Auto-Layout frames and design tokens in Figma.' },
+            { label: 'Standalone Canvas', text: 'Editable design documents without requiring Figma.' },
             { label: 'Semantic Command Tree', text: 'Proposed document tree for incremental property edits.' },
             { label: 'Speech Pipeline', text: 'Proposed speech transcription and text input feed into the same intent parser.' },
             { label: 'Design System Alignment', text: 'Goal: resolve color and spacing requests against defined design tokens.' },
@@ -346,9 +346,9 @@ export const projects: Project[] = [
         links: [],
         metrics: [
             { label: 'Input', value: 'Voice or text' },
-            { label: 'Output', value: 'Figma Native' },
-            { label: 'Integration', value: 'Figma Plugin + MCP' },
-            { label: 'State', value: 'AST Buffer' },
+            { label: 'Workspace', value: 'Dizzy canvas' },
+            { label: 'Figma handoff', value: 'Planned' },
+            { label: 'Status', value: 'In development' },
         ],
     },
 ];

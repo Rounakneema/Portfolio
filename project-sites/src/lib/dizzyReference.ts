@@ -1,19 +1,19 @@
-export const dizzyReference = `# Dizzy: Voice and Text Editing for Figma
+export const dizzyReference = `# Dizzy: Standalone AI Design Editor
 
-> Dizzy is an in-development tool for making small, reviewable edits to existing Figma designs. Give instructions by speaking or typing. The free waitlist is open; the editor is not publicly available yet.
+> Dizzy is a standalone AI design editor in development by Rounak Neema. The public site shows concept examples, not a live editor. The free early-access waitlist is open.
 
-## What Dizzy is building
+## Product direction
 
-- Input: a spoken or typed instruction, such as “Shorten this headline. Keep the font and layout.”
-- Intended result: a proposed change to an existing Figma layer you can review and keep editing in Figma.
-- The goal is to preserve unrelated layers, existing typography, colour variables and shared components. Compatibility is still being tested.
-- Typing does not require a microphone. Release date and pricing have not been announced. Design examples are illustrative, not product benchmarks.
+- Work directly on Dizzy's own canvas or ask for a targeted change by voice or text.
+- Review the proposal before applying it. Edited elements should remain editable and unrelated layers should be preserved.
+- Figma is not required for the planned core workflow. Editable Figma export is an optional handoff goal and is not yet verified.
+- No public release date, pricing, or supported export formats have been announced.
 
 ## Official pages
 
-- [Dizzy homepage](https://dizzy.rounakneema.in/): Product overview and examples.
-- [Frequently asked questions](https://dizzy.rounakneema.in/#faq): Inputs, planned editing workflow, integration, and privacy.
+- [Dizzy homepage](https://dizzy.rounakneema.in/): Product direction and concepts.
+- [Frequently asked questions](https://dizzy.rounakneema.in/#faq): Availability, editing, interoperability and privacy.
 - [Free early-access waitlist](https://dizzy.rounakneema.in/#waitlist): No payment or invite code required.
-- [Proposed architecture](https://dizzy.rounakneema.in/architecture): Technical design, not a shipped integration.
+- [Original concept notes](https://dizzy.rounakneema.in/architecture): Historical Figma-connected concept, not the current architecture.
 - [Rounak Neema](https://rounakneema.in/): Creator.
 `;

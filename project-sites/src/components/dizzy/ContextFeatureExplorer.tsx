@@ -34,7 +34,7 @@ const features: FeatureItem[] = [
     id: 'brand',
     title: 'Brand and design system awareness',
     tagline: "Planned: reuse styles and variables from the design file",
-    howItWorks: "The plugin design explores resolving descriptive requests against available variables instead of picking arbitrary colors.",
+    howItWorks: "The editor concept explores resolving descriptive requests against available variables instead of picking arbitrary colors.",
     useCase: "For “make the header feel warmer,” the example resolves a matching accent variable from the project palette.",
     spec: {
       label: 'Token Resolution',
@@ -73,15 +73,16 @@ const features: FeatureItem[] = [
   },
   {
     id: 'figma-native',
-    title: 'Figma native workflow',
-    tagline: "Proposed local bridge to the Figma Desktop plugin",
-    howItWorks: "The planned bridge would pass structured edit messages to a Figma plugin. The sample payload shows the intended protocol shape, not a measured result.",
-    useCase: "The goal is to let designers make a spoken change alongside normal Figma edits.",
+    title: 'Optional Figma handoff',
+    tagline: "Planned: export editable layers when your team needs Figma",
+    howItWorks: "The design document stays in Dizzy. We still need to verify editable export in real Figma files.",
+    useCase: "After handoff, a teammate should be able to edit the title and move an object independently rather than receiving a screenshot.",
     spec: {
-      label: 'Example WebSocket Payload',
-      code: `WS localhost:4040/figma/mcp
--> SEND: { op: "EXECUTE_TRANSACTION", batchSize: 4, txId: "tx_91a0f" }
-<- RECV: { status: "COMMITTED", nodesModified: 3 }`
+      label: 'Proposed export checks',
+      code: `1. Open the exported design in Figma.
+2. Edit the title as a text layer.
+3. Move an object independently.
+4. Record differences from the original.`
     }
   }
 ];
@@ -186,7 +187,7 @@ export function ContextFeatureExplorer() {
         <div>
           <div className="flex items-center justify-between text-[10px] font-mono text-neutral-500 mb-1.5">
             <span>{activeFeature.spec.label}</span>
-            <span>JSON Patch / MCP Protocol</span>
+            <span>Concept example</span>
           </div>
           <pre className="font-mono text-[11px] bg-neutral-950 text-neutral-200 p-3.5 rounded-xl overflow-x-auto leading-relaxed border border-neutral-800 shadow-inner">
             {activeFeature.spec.code}

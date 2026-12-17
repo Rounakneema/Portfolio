@@ -394,7 +394,7 @@ export const projectFaqs: Record<string, FaqItem[]> = {
   dizzy: [
     {
       question: "What is Dizzy?",
-      answer: "Dizzy is an editing tool with voice and text input for existing Figma designs, being built by Rounak Neema. The goal is to say or type what to change, review the proposed edit, and keep working in the same editable Figma file. Dizzy is in development.",
+      answer: "Dizzy is a standalone AI design editor in development by Rounak Neema. Work directly on its canvas or ask for focused changes by voice or text, then review the proposed edits before accepting them.",
       category: "About Dizzy"
     },
     {
@@ -413,18 +413,18 @@ export const projectFaqs: Record<string, FaqItem[]> = {
       category: "Early access"
     },
     {
-      question: "What does voice-to-Figma editing mean?",
-      answer: "It means describing a design revision out loud and getting a proposed change to an existing Figma layer. For example, say “shorten this headline, keep the font and layout,” then review the suggested wording before applying it.",
+      question: "What does voice editing in Dizzy mean?",
+      answer: "It means describing a revision out loud and reviewing a proposed change on the Dizzy canvas. For example, say “shorten this headline, keep the font and layout,” then review the wording before applying it.",
       category: "Voice, text and edits"
     },
     {
       question: "How is Dizzy different from an AI UI generator?",
-      answer: "Dizzy is being designed for small revisions to a screen that already exists. A generator can help explore new layouts; the Dizzy test is whether the requested change lands without replacing unrelated design work.",
+      answer: "Dizzy is being built as a workspace for creating and editing designs. The goal is to make a requested revision without replacing unrelated work, and leave the result editable.",
       category: "About Dizzy"
     },
     {
-      question: "Will Dizzy replace my existing Figma file?",
-      answer: "The planned workflow targets a layer or component in your existing file, rather than replacing the frame or exporting a flat image. Supported edits still need testing.",
+      question: "Can I design from scratch in Dizzy?",
+      answer: "That is the plan. Dizzy is being built around its own canvas, with editable layers, frames, and text. The complete feature list and release date have not been announced.",
       category: "Voice, text and edits"
     },
     {
@@ -454,7 +454,7 @@ export const projectFaqs: Record<string, FaqItem[]> = {
     },
     {
       question: "Will the output be editable in Figma?",
-      answer: "That is the goal. A revised headline should remain an editable text layer, not a screenshot. Figma integration and supported actions are still in development.",
+      answer: "Editable export to Figma is an optional handoff goal. We still need to verify that imported text and objects stay independently editable in real Figma files. Supported export formats have not been announced.",
       category: "Voice, text and edits"
     },
     {
@@ -468,8 +468,8 @@ export const projectFaqs: Record<string, FaqItem[]> = {
       category: "Design systems"
     },
     {
-      question: "Can it use Figma variables instead of hard-coded colours?",
-      answer: "The proposed workflow can look for available variables already used in the file. Keeping a binding is different from copying a matching hex value; compatibility with particular collections and modes is still being tested.",
+      question: "Can Dizzy reuse design tokens instead of hard-coded colours?",
+      answer: "Reusing tokens in a Dizzy document is a design goal. Keeping a token link is different from copying a matching colour value. Compatibility with imported or exported Figma variables has not been confirmed.",
       category: "Design systems"
     },
     {
@@ -484,32 +484,32 @@ export const projectFaqs: Record<string, FaqItem[]> = {
     },
     {
       question: "How is Dizzy different from Figma Make?",
-      answer: "Figma Make is useful for generating functional prototypes and apps, and it already supports dictation. Dizzy is exploring a narrower workflow: a spoken or typed revision to an existing Figma file, with a review of what will change. This is a workflow distinction, not a benchmark.",
+      answer: "Figma Make focuses on generating functional prototypes and apps. Dizzy is being built as an independent design editor where manual edits and reviewable AI changes share a document. This is a difference in product direction, not a benchmark.",
       category: "About Dizzy"
     },
     {
       question: "Is Dizzy the same as Figma’s MCP server?",
-      answer: "No. Figma’s MCP server already supports writing editable content to the canvas. Dizzy is a separate project exploring a voice-and-text workflow for small, reviewable revisions. No specific production MCP integration is being announced here.",
+      answer: "No. Dizzy is an independent editor being built around its own canvas. A production integration with Figma’s MCP server has not been announced.",
       category: "Integration"
     },
     {
-      question: "Do I need Figma Desktop or a plugin?",
-      answer: "The proposed setup targets Figma Desktop and a plugin. Installation steps, supported operating systems, permissions and any microphone requirements for voice input will be confirmed before early access.",
+      question: "Will I need Figma or a plugin to use Dizzy?",
+      answer: "The planned Dizzy editor does not depend on Figma Desktop, a Figma account, or a Figma plugin for its core workflow. Figma is an optional export destination under evaluation.",
       category: "Integration"
     },
     {
       question: "Will Dizzy work in the browser or on mobile?",
-      answer: "Browser and mobile editing support have not been announced. The current concept focuses on editing existing files in Figma Desktop.",
+      answer: "The editor is in development. Supported browsers, devices, and mobile editing capabilities have not been announced.",
       category: "Integration"
     },
     {
       question: "Does Dizzy publish a website or generate production code?",
-      answer: "That is not the current focus. Dizzy is being built around editable Figma changes; a Figma edit is not a published website or deployable app.",
+      answer: "Dizzy is being built for interface design and editing. Exporting an editable design does not publish a website or create a deployable app.",
       category: "About Dizzy"
     },
     {
       question: "Who is Dizzy for?",
-      answer: "It is intended for product designers, design-system teams, and builders who revise existing Figma screens and want to avoid redoing the parts that already work.",
+      answer: "It is intended for product designers, design-system teams, and builders who create and refine interfaces and want to keep the parts that already work.",
       category: "About Dizzy"
     },
     {
@@ -531,6 +531,11 @@ export const projectFaqs: Record<string, FaqItem[]> = {
       question: "How can I remove my email from the waitlist?",
       answer: "Use the contact link beneath the signup form to ask for removal. You do not need to send a design file or give access to your Figma account.",
       category: "Privacy"
+    },
+    {
+      question: "What is on the Dizzy roadmap?",
+      answer: "The goal is a professional editor with canvas tools, typography, responsive layout, components, design tokens, and prototyping. Collaboration, version history, and developer handoff are longer-term goals. This is product direction, not a list of shipped features.",
+      category: "About Dizzy"
     }
   ]
 };

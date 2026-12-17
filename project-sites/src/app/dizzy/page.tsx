@@ -12,8 +12,8 @@ import { DizzyWaitlist } from '@/components/dizzy/DizzyWaitlist';
 import dizzyMockup from '@/assets/dizzy-context-mockup.png';
 
 const dizzyUrl = 'https://dizzy.rounakneema.in/';
-const dizzyTitle = 'Dizzy | Voice & Text Editing for Figma';
-const dizzyDescription = 'Dizzy is an editor in development for existing Figma designs. Speak or type a revision, review the change, and keep working in the same file.';
+const dizzyTitle = 'Dizzy | Standalone AI Design Editor';
+const dizzyDescription = 'Dizzy is a standalone design editor in development. Work on its canvas, request focused edits by voice or text, and review changes before applying them.';
 
 export const metadata: Metadata = {
   title: dizzyTitle,
@@ -41,17 +41,16 @@ export default function DizzyPage() {
           {/* Left Column: Typography & CTAs */}
           <div className="lg:col-span-5 flex flex-col items-start">
             <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-neutral-500 mb-6 font-mono">
-              PRE-LAUNCH · VOICE &amp; TEXT FOR FIGMA
+              IN DEVELOPMENT · AI DESIGN EDITOR
             </span>
 
             <h1 className="text-5xl sm:text-6xl lg:text-[76px] font-bold tracking-tight text-neutral-900 leading-[1.04] mb-8">
-              Design<br />
-              by voice<br />
-              <span className="text-neutral-400 font-bold">or by text.</span>
+              Design in Dizzy.<br />
+              <span className="text-neutral-400 font-bold">Edit your way.</span>
             </h1>
 
             <p className="text-neutral-600 text-base sm:text-lg leading-relaxed max-w-md mb-10">
-              Ask AI to shorten a headline and it can come back with a different font, layout, and look. We’re building Dizzy so you can say or type what to change, keep the design choices that already work, and continue editing in Figma.
+              We’re building a standalone design editor where you can work directly on the canvas or ask for a change by voice or text. Shorten a headline, review the edit, and keep the rest of the screen intact.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
@@ -477,9 +476,9 @@ export default function DizzyPage() {
                 <span className="text-xs font-mono font-bold text-blue-600 block">04 / APPLY</span>
                 <span className="text-[10px] font-mono text-neutral-400">Editable in Figma</span>
               </div>
-              <h3 className="text-xl font-bold tracking-tight text-neutral-900">Keep working in Figma</h3>
+              <h3 className="text-xl font-bold tracking-tight text-neutral-900">Keep working in Dizzy</h3>
               <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">
-                The plan is to update the selected text layer so you can continue editing it normally in Figma.
+                Once you approve the change, the headline should stay editable on the Dizzy canvas. Figma won’t be required for this workflow.
               </p>
               <div className="p-3 bg-white rounded-xl border border-neutral-200/60 text-xs font-mono text-neutral-700">
                 <span className="text-[10px] text-neutral-400 block uppercase mb-1">Illustrative Sync</span>
@@ -511,7 +510,7 @@ export default function DizzyPage() {
               <div className="relative mx-auto rounded-2xl lg:rounded-3xl overflow-hidden border border-neutral-200/90 shadow-[0_20px_50px_rgba(0,0,0,0.08)] bg-neutral-100 group transition-all duration-300 hover:shadow-[0_25px_60px_rgba(0,0,0,0.12)]">
                 <Image
                   src={dizzyMockup}
-                  alt="Concept illustration of the proposed Dizzy interface next to a Figma canvas"
+                  alt="Earlier concept illustration of Dizzy’s contextual editing workflow"
                   placeholder="blur"
                   className="w-full h-auto object-cover block"
                   priority={true}
@@ -562,7 +561,7 @@ export default function DizzyPage() {
             </div>
             <div className="lg:col-span-5 lg:flex lg:justify-end">
               <p className="text-neutral-600 text-base sm:text-lg leading-relaxed max-w-md">
-                We’re looking for people who regularly revise Figma files. These examples show the kinds of instructions we want to test with early users.
+                We want to learn from people who design interfaces, refine screens, and hand work off to a team. These examples show what we want to test.
               </p>
             </div>
           </div>
@@ -579,7 +578,7 @@ export default function DizzyPage() {
                 </div>
                 <h3 className="text-xl font-bold tracking-tight text-neutral-900">Founders &amp; Builders</h3>
                 <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">
-                  Explore how spoken or typed product ideas could become rough Figma layouts for feedback.
+                  Explore how spoken or typed ideas could become rough layouts you can edit on the Dizzy canvas.
                 </p>
               </div>
 
@@ -684,10 +683,10 @@ export default function DizzyPage() {
                 ENGINEERING SPECIFICATION
               </span>
               <h3 className="text-2xl font-bold tracking-tight text-neutral-900">
-                Explore the proposed architecture
+                Read the original concept notes
               </h3>
               <p className="text-neutral-600 text-sm leading-relaxed max-w-xl">
-                See the proposed document model, local bridge, and example edit messages. The diagrams and traces show intended behavior, not measured benchmarks.
+                Dizzy’s current direction is a standalone editor. Editable Figma export is an optional handoff goal that still needs verification. These notes document the earlier Figma-connected concept.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0">
