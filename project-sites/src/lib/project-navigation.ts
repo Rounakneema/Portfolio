@@ -1,3 +1,5 @@
+import { guidesFor } from '../../../shared/product-guides';
+
 const portfolio = 'https://rounakneema.in';
 
 type NavigationLink = { label: string; href: string };
@@ -67,6 +69,7 @@ export function projectNavigation(slug: string, routePrefix = `/${slug}`) {
         { label: 'Overview', href: overview },
         { label: 'Under the Hood', href: overview + '#under-the-hood' },
         ...project.pages.map(link => ({ ...link, href: routePrefix + link.href })),
+        ...(guidesFor(slug).length ? [{ label: 'Guides', href: routePrefix + '/blog' }] : []),
         { label: 'FAQ', href: overview + '#faq' },
     ];
     return {

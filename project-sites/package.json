@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "npm run test:seo && next build",
-    "test:seo": "node --experimental-strip-types --test tests/canonical-host.test.mjs tests/product-copy.test.mjs",
+    "test:seo": "node --experimental-strip-types --test tests/canonical-host.test.mjs tests/product-copy.test.mjs tests/product-guides.test.mjs",
     "start": "next start",
     "lint": "eslint"
   },

@@ -1,3 +1,4 @@
+import { guideCardHref, productGuides } from '../../../shared/product-guides';
 import { ArticleArtwork } from '@/components/ArticleArtwork';
 import Link from 'next/link';
 import { ArrowDown, ArrowRight } from 'lucide-react';
@@ -11,6 +12,7 @@ export const metadata = {
 
 export default function Home() {
   const posts = getAllPosts();
+  const projectPreview = process.env.VERCEL_ENV === 'preview' ? process.env.VERCEL_BRANCH_URL : undefined;
   const featured = posts.find(post => post.slug === 'ast-code-indexing-vs-naive-rag') ?? posts[0];
   const revealr = ['go-raw-packet-scanner', 'go-packet-scanner-vs-nmap-benchmarks']
     .map(slug => posts.find(post => post.slug === slug))
@@ -44,6 +46,23 @@ export default function Home() {
       <section id="articles" className="mt-14" aria-labelledby="articles-title">
         <h2 id="articles-title" className="archive-title">Latest writing</h2>
         <PostList posts={summaries} />
+      </section>
+      <section id="product-guides" className="mt-14 scroll-mt-8" aria-labelledby="product-guides-title">
+        <p className="journal-label">On the project sites</p>
+        <h2 id="product-guides-title" className="archive-title">Product guides and comparisons</h2>
+        <p className="mb-6">Use cases and comparisons for readers deciding whether a project fits their workflow. Each guide opens on its project site.</p>
+        <ul className="editorial-grid">
+          {productGuides.map(guide => (
+            <li key={guide.project + '/' + guide.slug}>
+              <a className="editorial-card" href={guideCardHref(guide, projectPreview)}>
+                <p className="journal-label">{guide.name} · {guide.kind}</p>
+                <h3>{guide.title}</h3>
+                <p>{guide.excerpt}</p>
+                <span className="journal-link">Read on {guide.name} <span aria-hidden="true">↗</span></span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </section>
       {revealr.length === 2 && (
         <section className="journal-series" aria-labelledby="series-title">
