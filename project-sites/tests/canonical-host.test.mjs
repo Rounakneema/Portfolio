@@ -32,7 +32,7 @@ test('Dizzy uses clean public paths and keeps project-scoped preview links', () 
     const nav = projectNavigation('dizzy', prefix);
     assert.equal(nav.overview, overview);
     assert.deepEqual(nav.projectLinks.map(item => item.href), [
-      overview, overview + '#under-the-hood', ...dizzyReferencePaths.map(path => prefix + '/' + path), overview + '#faq',
+      overview, overview + '#under-the-hood', ...dizzyReferencePaths.map(path => prefix + '/' + path), prefix + '/blog', overview + '#faq',
     ]);
     assert.equal(nav.sections.at(-1).href, overview + '#waitlist');
   }
@@ -60,6 +60,8 @@ test('all shared navigation uses clean public paths and scoped preview paths', (
     assert.equal(projectHref(prefix, '/#faq'), '/#faq');
     assert.equal(projectHref(prefix, '/architecture'), '/architecture');
     assert.equal(projectHref('/' + slug, '/#faq'), '/' + slug + '#faq');
-    assert.ok(projectNavigation(slug, prefix).projectLinks.every(l => !l.href.startsWith('/' + slug + '/')));
+    const links = projectNavigation(slug, prefix).projectLinks;
+    assert.ok(links.every(l => !l.href.startsWith('/' + slug + '/')));
+    assert.equal(links.some(l => l.href === '/blog'), !['metromind', 'pipelineforge'].includes(slug));
   }
 });
