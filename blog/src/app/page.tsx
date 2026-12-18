@@ -1,4 +1,4 @@
-import { guideCardHref, productGuides } from '../../../shared/product-guides';
+import { ProductGuideShelf } from '@/components/ProductGuideShelf';
 import { ArticleArtwork } from '@/components/ArticleArtwork';
 import Link from 'next/link';
 import { ArrowDown, ArrowRight } from 'lucide-react';
@@ -38,6 +38,7 @@ export default function Home() {
             <div className="journal-actions">
               <Link className="journal-button" data-blog-action="featured_article_click" href={`/posts/${featured.slug}`}>Read the article <ArrowRight size={17} aria-hidden="true" /></Link>
               <a className="journal-link" href="#articles">Browse articles <ArrowDown size={16} aria-hidden="true" /></a>
+              <a className="journal-link" href="#product-guides">Product guides <ArrowDown size={16} aria-hidden="true" /></a>
             </div>
           </div>
           <ArticleArtwork slug={featured.slug} />
@@ -47,23 +48,7 @@ export default function Home() {
         <h2 id="articles-title" className="archive-title">Latest writing</h2>
         <PostList posts={summaries} />
       </section>
-      <section id="product-guides" className="mt-14 scroll-mt-8" aria-labelledby="product-guides-title">
-        <p className="journal-label">On the project sites</p>
-        <h2 id="product-guides-title" className="archive-title">Product guides and comparisons</h2>
-        <p className="mb-6">Use cases and comparisons for readers deciding whether a project fits their workflow. Each guide opens on its project site.</p>
-        <ul className="editorial-grid">
-          {productGuides.map(guide => (
-            <li key={guide.project + '/' + guide.slug}>
-              <a className="editorial-card" href={guideCardHref(guide, projectPreview)}>
-                <p className="journal-label">{guide.name} · {guide.kind}</p>
-                <h3>{guide.title}</h3>
-                <p>{guide.excerpt}</p>
-                <span className="journal-link">Read on {guide.name} <span aria-hidden="true">↗</span></span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <ProductGuideShelf projectPreview={projectPreview} />
       {revealr.length === 2 && (
         <section className="journal-series" aria-labelledby="series-title">
           <div>
