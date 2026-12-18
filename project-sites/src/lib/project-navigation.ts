@@ -1,4 +1,4 @@
-import { guidesFor } from '../../../shared/product-guides';
+import { guidesFor } from '../../../shared/product-guides.ts';
 
 const portfolio = 'https://rounakneema.in';
 
