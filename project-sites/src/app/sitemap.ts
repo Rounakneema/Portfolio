@@ -1,3 +1,4 @@
+import { guidesFor, guidePath } from '../../../shared/product-guides';
 import { MetadataRoute } from 'next';
 import { headers } from 'next/headers';
 import { projects } from '@/lib/projects';
@@ -58,5 +59,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   });
 
+  const guides = guidesFor(subdomain);
+  if (guides.length) {
+    map.push({ url: baseUrl + '/blog' });
+    for (const guide of guides) map.push({ url: baseUrl + guidePath(guide) });
+  }
   return map;
 }

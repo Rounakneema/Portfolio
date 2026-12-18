@@ -1,3 +1,4 @@
+import { ProductGuideShelf } from '@/components/ProductGuideShelf';
 import { ArticleArtwork } from '@/components/ArticleArtwork';
 import Link from 'next/link';
 import { ArrowDown, ArrowRight } from 'lucide-react';
@@ -11,6 +12,7 @@ export const metadata = {
 
 export default function Home() {
   const posts = getAllPosts();
+  const projectPreview = process.env.VERCEL_ENV === 'preview' ? process.env.VERCEL_BRANCH_URL : undefined;
   const featured = posts.find(post => post.slug === 'ast-code-indexing-vs-naive-rag') ?? posts[0];
   const revealr = ['go-raw-packet-scanner', 'go-packet-scanner-vs-nmap-benchmarks']
     .map(slug => posts.find(post => post.slug === slug))
@@ -36,6 +38,7 @@ export default function Home() {
             <div className="journal-actions">
               <Link className="journal-button" data-blog-action="featured_article_click" href={`/posts/${featured.slug}`}>Read the article <ArrowRight size={17} aria-hidden="true" /></Link>
               <a className="journal-link" href="#articles">Browse articles <ArrowDown size={16} aria-hidden="true" /></a>
+              <a className="journal-link" href="#product-guides">Product guides <ArrowDown size={16} aria-hidden="true" /></a>
             </div>
           </div>
           <ArticleArtwork slug={featured.slug} />
@@ -45,6 +48,7 @@ export default function Home() {
         <h2 id="articles-title" className="archive-title">Latest writing</h2>
         <PostList posts={summaries} />
       </section>
+      <ProductGuideShelf projectPreview={projectPreview} />
       {revealr.length === 2 && (
         <section className="journal-series" aria-labelledby="series-title">
           <div>
