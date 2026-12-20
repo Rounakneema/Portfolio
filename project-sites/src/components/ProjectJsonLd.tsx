@@ -1,43 +1,28 @@
 import React from 'react';
 import { projects } from '@/lib/projects';
 import { projectFaqs } from '@/lib/projectFaqs';
-import { productCopy, type ProductSlug } from '@/lib/product-copy';
+import { person, personId, projectEntity, projectEntityId, projectUrl, projectWebsiteId } from '../../../shared/seo-identity';
 
 export function ProjectJsonLd({ slug, pageType, pageTitle, pageDescription }: { slug: string, pageType?: 'Architecture' | 'Docs' | 'Security' | 'Benchmarks' | 'Changelog' | 'Decisions' | 'Forensics', pageTitle?: string, pageDescription?: string }) {
     const project = projects.find(p => p.slug === slug);
     if (!project) return null;
 
-    const baseUrl = `https://${project.subdomain}`;
+    const baseUrl = projectUrl(slug).slice(0, -1);
     const isDizzy = slug === 'dizzy';
-    const copy = productCopy[slug as ProductSlug];
-    
-    // Core Entity (SoftwareApplication)
-    const softwareApp = {
-        '@context': 'https://schema.org',
-        '@type': 'SoftwareApplication',
-        '@id': `${baseUrl}/#software`,
-        'name': copy?.name ?? project.title,
-        'url': `${baseUrl}/`,
-        'description': copy?.desc ?? project.subtitle,
-        'applicationCategory': isDizzy ? 'MultimediaApplication' : 'SoftwareApplication',
-        'author': {
-            '@id': 'https://rounakneema.in/#person'
-        }
-    };
-
-    const jsonLd: any[] = [];
+    const softwareApp = projectEntity(slug);
+    const jsonLd: Record<string, unknown>[] = [person];
 
     if (!pageType) {
         // Root Page emits the full WebSite, SoftwareApplication, and complete FAQPage
-        jsonLd.push(softwareApp);
+        if (softwareApp) jsonLd.push(softwareApp);
         jsonLd.push({
-            '@context': 'https://schema.org',
             '@type': 'WebSite',
-            '@id': `${baseUrl}/#website`,
-            'name': isDizzy ? 'Dizzy' : project.title,
-            'url': isDizzy ? `${baseUrl}/` : baseUrl,
+            '@id': projectWebsiteId(slug),
+            'name': softwareApp?.name ?? project.title,
+            'url': projectUrl(slug),
+            'about': { '@id': projectEntityId(slug) },
             'publisher': {
-                '@id': 'https://rounakneema.in/#person'
+                '@id': personId
             }
         });
 
@@ -63,16 +48,14 @@ export function ProjectJsonLd({ slug, pageType, pageTitle, pageDescription }: { 
             ];
 
         jsonLd.push({
-            '@context': 'https://schema.org',
             '@type': 'FAQPage',
-            ...(isDizzy ? { '@id': `${baseUrl}/#faq`, url: `${baseUrl}/`, about: { '@id': `${baseUrl}/#software` } } : {}),
+            ...(isDizzy ? { '@id': `${baseUrl}/#faq`, url: `${baseUrl}/`, about: { '@id': projectEntityId(slug) } } : {}),
             'mainEntity': faqEntities
         });
     } else {
         // Subpage emits a TechArticle or highly scoped WebPage referencing the software
         const currentUrl = `${baseUrl}/${pageType.toLowerCase()}`;
         jsonLd.push({
-            '@context': 'https://schema.org',
             '@type': 'TechArticle',
             '@id': `${currentUrl}/#article`,
             'name': pageTitle || `${project.title} | ${pageType}`,
@@ -80,13 +63,13 @@ export function ProjectJsonLd({ slug, pageType, pageTitle, pageDescription }: { 
             'description': pageDescription || `Technical documentation and ${pageType.toLowerCase()} details for ${project.title}.`,
             'url': currentUrl,
             'about': {
-                '@id': `${baseUrl}/#software`
+                '@id': projectEntityId(slug)
             },
             'isPartOf': {
-                '@id': `${baseUrl}/#website`
+                '@id': projectWebsiteId(slug)
             },
             'author': {
-                '@id': 'https://rounakneema.in/#person'
+                '@id': personId
             }
         });
     }
@@ -94,7 +77,7 @@ export function ProjectJsonLd({ slug, pageType, pageTitle, pageDescription }: { 
     return (
         <script
             type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@graph': jsonLd.map(({ '@context': _context, ...node }) => node) }).replace(/</g, '\\u003c') }}
+            dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@graph': jsonLd }).replace(/</g, '\\u003c') }}
         />
     );
 }

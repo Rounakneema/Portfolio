@@ -1,3 +1,4 @@
+import { projectIdentities } from '../../../shared/seo-identity';
 import { projects } from '@/lib/projects';
 import { projectNavigation } from '@/lib/project-navigation';
 import { ProjectEmailIntake } from '@/components/ProjectEmailIntake';
@@ -13,6 +14,7 @@ export function ProjectFooter({ slug, routePrefix }: { slug: string; routePrefix
     const project = projects.find(item => item.slug === slug);
     const nav = projectNavigation(slug, routePrefix);
     if (!project || !nav) return null;
+    const listing = projectIdentities[slug]?.listing;
     const dark = slug === 'revealr' || slug === 'osa';
 
     return (
@@ -32,6 +34,7 @@ export function ProjectFooter({ slug, routePrefix }: { slug: string; routePrefix
                         <ul>
                             <li><a href={nav.caseStudy}>Case study</a></li>
                             {nav.projectLinks.map(item => <li key={item.href}><a href={item.href}>{item.label}</a></li>)}
+                            {listing && <li><a href={listing}>Project on Devpost</a></li>}
                             {project.github && <li><a href={project.github}>Source on GitHub</a></li>}
                         </ul>
                     </nav>

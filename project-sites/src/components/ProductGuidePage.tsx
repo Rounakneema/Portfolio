@@ -3,7 +3,8 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import styles from './ProductGuidePage.module.css';
 import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
-import { guidesFor, guidePath, guideUrl } from '../../../shared/product-guides';
+import { guidesFor, guidePath, guideUrl, relatedGuide } from '../../../shared/product-guides';
+import { authorProfile, person, personId, projectCaseStudy, projectEntityId, projectWebsiteId } from '../../../shared/seo-identity';
 import { guideCopy } from '@/lib/product-guide-copy';
 import { projectHref, projectRoutePrefix } from '@/lib/project-navigation';
 import { canonicalProjectHost } from '@/lib/canonical-host';
@@ -67,7 +68,16 @@ export function createProductGuidePage(project: string) {
       );
     }
     const canonical = guideUrl(current);
-    const jsonLd = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: current.title, description: current.excerpt, mainEntityOfPage: canonical, url: canonical, inLanguage: 'en-IN', author: { '@type': 'Person', name: 'Rounak Neema', url: 'https://rounakneema.in/' } };
+    const related = relatedGuide(current);
+    const jsonLd = {
+      '@context': 'https://schema.org',
+      '@graph': [person, {
+        '@type': 'BlogPosting', '@id': canonical + '#article',
+        headline: current.title, description: current.excerpt, mainEntityOfPage: canonical,
+        url: canonical, inLanguage: 'en-IN', author: { '@id': personId },
+        about: { '@id': projectEntityId(project) }, isPartOf: { '@id': projectWebsiteId(project) },
+      }],
+    };
     return (
       <main className={styles.page} data-guide-theme={project}>
         <article className={styles.article} aria-labelledby="product-guide-title">
@@ -77,7 +87,7 @@ export function createProductGuidePage(project: string) {
             <p className={styles.kicker}>{name} / {current.kind}</p>
             <h1 id="product-guide-title" className={styles.title}>{current.title}</h1>
             <p className={styles.intro}>{current.excerpt}</p>
-            <p className={styles.byline}>By <a className={linkStyle} href="https://rounakneema.in/">Rounak Neema</a></p>
+            <p className={styles.byline}>By <a className={linkStyle} href={authorProfile}>Rounak Neema</a></p>
           </header>
           {copy.sections.map(([heading, body]) => (
             <section key={heading} className={styles.copy}>
@@ -93,6 +103,13 @@ export function createProductGuidePage(project: string) {
               </ul>
             </section>
           )}
+          <section className={styles.references} aria-labelledby="related-project-reading">
+            <h2 id="related-project-reading">Keep exploring</h2>
+            <ul className="mt-3 list-disc pl-5">
+              <li><a className={linkStyle} href={projectCaseStudy(project)}>{name} engineering case study</a></li>
+              {related && <li><a className={linkStyle} href={prefix ? '/' + related.project + guidePath(related) : guideUrl(related)}>{related.title}</a></li>}
+            </ul>
+          </section>
           <footer className={styles.end}>
             <a className={styles.button} href={projectHref(prefix, copy.cta)}>{copy.ctaText} <ArrowRight size={17} aria-hidden="true" /></a>
             <a className={linkStyle} href="https://rounakneema.in/blog#product-guides">Engineering Notes</a>
