@@ -67,3 +67,13 @@ export function guideCardHref(guide: ProductGuide, branchUrl?: string) {
   }
   return guideUrl(guide);
 }
+
+const relatedGuideProject: Record<ProductGuide['project'], ProductGuide['project']> = {
+  dizzy: 'devcontext', devcontext: 'dizzy',
+  sortmail: 'axiomos', axiomos: 'sortmail',
+  osa: 'revealr', revealr: 'osa',
+};
+
+export function relatedGuide(guide: ProductGuide) {
+  return productGuides.find(candidate => candidate.project === relatedGuideProject[guide.project]);
+}

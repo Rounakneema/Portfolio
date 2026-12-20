@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import { guidesFor, guideUrl } from '../../../shared/product-guides';
 import type { Project } from '@/lib/projects';
 import type { CaseStudyStory } from '@/lib/case-study-stories';
 import { CaseStudyQuestions } from './CaseStudyQuestions';
@@ -20,6 +21,7 @@ function reviewLinks(project: Project, story: CaseStudyStory) {
     for (const link of project.links) {
         if (link.url && link.url !== '#') links.set(link.url, link.label);
     }
+    for (const guide of guidesFor(project.slug)) links.set(guideUrl(guide), guide.title);
     if (project.subdomain) {
         for (const path of paths) {
             links.set(`https://${project.subdomain}/${path}`, path[0].toUpperCase() + path.slice(1));
