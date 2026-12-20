@@ -562,12 +562,12 @@ export const productCopy: Record<ProductSlug, ProductCopy> = {
   },
   "dizzy": {
     "name": "Dizzy",
-    "title": "Dizzy | AI-Native Design Editor With Voice & Text Editing",
-    "desc": "Explore Dizzy, an AI-native design editor in development. Describe changes by voice or text, review targeted edits and protect your design intent.",
+    "title": "Dizzy | AI Design Editor for Targeted UI Edits",
+    "desc": "Dizzy is a standalone AI design editor in development. Request targeted UI edits by voice or text, then review what changed and what stayed the same.",
     "headline": "Describe the change. Keep the design.",
-    "intro": "Dizzy is being developed as a standalone AI-native professional design workspace. The goal is to let you create and edit designs using both conventional design controls and voice or text instructions, without rebuilding everything to make a small change.",
+    "intro": "Dizzy is being built as a standalone design editor. Work directly on its canvas or ask for a specific change by voice or text. The aim is to show exactly what would change so you can keep the parts you already approved.",
     "status": "Pre-launch product in active development. The interface illustrates the intended experience; full editor capability and editable Figma interoperability are not yet independently qualified.",
-    "problem": "Generative tools can produce attractive mockups, but a small revision can unexpectedly change layout, fonts or components. Designers need the ability to change precisely what they asked for and review what remains untouched.",
+    "problem": "Ask for a shorter headline and you can end up fixing a new font, shifted spacing, or a button you already liked. Dizzy starts with a different question: what needs to change, and what needs to stay?",
     "features": [
       [
         "Edit with natural language",
@@ -609,9 +609,9 @@ export const productCopy: Record<ProductSlug, ProductCopy> = {
       ]
     ],
     "outcomes": [
-      "A reviewable design-edit workflow",
-      "A user-controlled approach to protecting existing design context",
-      "An editable design platform direction with early-access updates"
+      "See the proposed edit before accepting it",
+      "Keep approved type, colors, components, and layout in view",
+      "Continue working on an editable canvas instead of a flattened image"
     ],
     "audiences": [
       [

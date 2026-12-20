@@ -87,10 +87,10 @@ export function DizzyWaitlist() {
   }
 
   return (
-    <section id="waitlist" aria-labelledby="dizzy-waitlist-title" className="scroll-mt-20 max-w-[1400px] mx-auto px-6 md:px-10 pb-16">
-      <div className="rounded-2xl border border-neutral-200 bg-neutral-50 p-6 sm:p-9 grid gap-8 lg:grid-cols-2">
+    <section id="waitlist" aria-labelledby="dizzy-waitlist-title" className="scroll-mt-20 max-w-[1400px] mx-auto px-6 md:px-10 pt-10 md:pt-12 pb-16">
+      <div className="rounded-2xl border border-[#ead2dd] bg-[#fff2f5] p-6 sm:p-9 grid gap-8 lg:grid-cols-2">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-blue-800 mb-3">Early access</p>
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#9c214d] mb-3">Early access</p>
           <h2 id="dizzy-waitlist-title" className="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-950">
             Join the Dizzy waitlist
           </h2>
@@ -103,14 +103,14 @@ export function DizzyWaitlist() {
             <div>
               <label htmlFor="dizzy-email" className="block text-sm font-semibold text-neutral-950 mb-1.5">Email address</label>
               <input id="dizzy-email" name="email" type="email" autoComplete="email" required maxLength={254}
-                className="w-full rounded-lg border border-neutral-400 bg-white px-3 py-2.5 text-neutral-950 focus-visible:outline-2 focus-visible:outline-blue-700" />
+                className="w-full rounded-lg border border-neutral-400 bg-white px-3 py-2.5 text-neutral-950 focus-visible:outline-2 focus-visible:outline-[#a42050]" />
             </div>
             <div>
               <label htmlFor="dizzy-use-case" className="block text-sm font-semibold text-neutral-950 mb-1.5">
                 What would you try first? <span className="font-normal text-neutral-600">(optional)</span>
               </label>
               <select id="dizzy-use-case" name="use_case" defaultValue=""
-                className="w-full rounded-lg border border-neutral-400 bg-white px-3 py-2.5 text-neutral-950 focus-visible:outline-2 focus-visible:outline-blue-700">
+                className="w-full rounded-lg border border-neutral-400 bg-white px-3 py-2.5 text-neutral-950 focus-visible:outline-2 focus-visible:outline-[#a42050]">
                 <option value="">Select a use case</option>
                 {Object.entries(useCases).map(([value, label]) => <option value={value} key={value}>{label}</option>)}
               </select>
@@ -120,13 +120,13 @@ export function DizzyWaitlist() {
               <input id="dizzy-company-url" name="_honey" tabIndex={-1} autoComplete="off" maxLength={80} />
             </div>
             <label className="flex items-start gap-2.5 text-sm text-neutral-900">
-              <input name="consent" value="yes" type="checkbox" required className="mt-0.5 h-4 w-4 shrink-0 accent-blue-700" />
+              <input name="consent" value="yes" type="checkbox" required className="mt-0.5 h-4 w-4 shrink-0 accent-[#a42050]" />
               <span>Email me a Dizzy early-access invitation and related launch updates.</span>
             </label>
             <p className="text-xs leading-relaxed text-neutral-700">
               FormSubmit processes your signup. To remove your email from the list, use the <a href="https://rounakneema.in/contact" className="underline">contact page</a>.
             </p>
-            <button type="submit" disabled={state === 'sending'} className="w-full sm:w-auto rounded-lg bg-neutral-950 px-5 py-2.5 text-sm font-semibold text-white hover:bg-neutral-800 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
+            <button type="submit" disabled={state === 'sending'} className="w-full sm:w-auto rounded-lg bg-[#a42050] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#881740] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a42050]">
               {state === 'sending' ? 'Submitting…' : 'Join the waitlist'}
             </button>
           </form>
