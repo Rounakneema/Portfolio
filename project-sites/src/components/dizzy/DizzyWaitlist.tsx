@@ -75,7 +75,7 @@ export function DizzyWaitlist() {
       setState('success');
       if (window.location.hostname === 'dizzy.rounakneema.in' && typeof window.gtag === 'function') {
         try {
-          window.gtag('event', 'project_interest_submit', { project_slug: 'dizzy', contact_method: 'waitlist' });
+          window.gtag('event', 'dizzy_waitlist_signup', { project_slug: 'dizzy', contact_method: 'waitlist' });
         } catch { /* Analytics must not invalidate an accepted signup. */ }
       }
     } catch {
