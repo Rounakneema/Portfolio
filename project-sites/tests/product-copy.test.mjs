@@ -31,7 +31,7 @@ test('DevContext is explicitly positioned for project-based technical interview 
 test('all showcase heroes describe their search intent', () => {
   const matches = { devcontext: /interview preparation/i, revealr: /network security scanning/i,
     metromind: /AI document search/i, osa: /offline security auditing/i, sortmail: /AI email summaries/i,
-    pipelineforge: /automated CI\/CD/i, axiomos: /local-first AI/i, dizzy: /AI design editor/i };
+    pipelineforge: /automated CI\/CD/i, axiomos: /local-first AI/i, dizzy: /Change one thing\.[\s\S]*Keep the rest\./i };
   for (const slug of expected) {
     const file = slug === 'devcontext' ? '../src/components/devcontext/DevContextHero.tsx' : '../src/app/' + slug + '/page.tsx';
     const src = readFileSync(new URL(file, import.meta.url), 'utf8');
@@ -39,4 +39,13 @@ test('all showcase heroes describe their search intent', () => {
     assert.equal(heads.length, 1, slug);
     assert.match(heads[0][1], matches[slug], slug);
   }
+});
+
+test('Dizzy shows the intended workflow without suggesting the editor is already live', () => {
+  const page = readFileSync(new URL('../src/app/dizzy/page.tsx', import.meta.url), 'utf8');
+  assert.match(productCopy.dizzy.desc, /in development.*voice or text/i);
+  assert.match(page, /Dashboard concept · not a live editor/);
+  assert.match(page, /Shorten the greeting\. Keep the font, spacing, and charts\./);
+  assert.match(page, /href="#edit-example"/);
+  assert.match(page, /id="edit-example"/);
 });

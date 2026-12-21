@@ -8,55 +8,57 @@ export const metadata = productMetadata('dizzy');
 export default function DizzyPage() {
 
   return (
-    <div className="w-full min-h-screen bg-white text-neutral-900 font-sans selection:bg-neutral-900 selection:text-white">
+    <div className="w-full min-h-screen bg-white text-neutral-900 font-sans selection:bg-[#f7d4e1] selection:text-neutral-900">
       <ProjectJsonLd slug="dizzy" />
 
       {/* ========================================================= */}
       {/* HERO SECTION                                              */}
       {/* ========================================================= */}
-      <section className="max-w-[1400px] mx-auto px-6 md:px-10 pt-14 lg:pt-20 pb-20">
+      <section className="border-b border-[#f4e1e9] bg-[linear-gradient(155deg,#fff2f5_0%,#fffafd_44%,#ffffff_76%)]">
+        <div className="max-w-[1400px] mx-auto px-6 md:px-10 pt-12 sm:pt-16 lg:pt-20 pb-12 md:pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           
           {/* Left Column: Typography & CTAs */}
           <div className="lg:col-span-5 flex flex-col items-start">
-            <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-neutral-500 mb-6 font-mono">
-              PRE-LAUNCH · AI-NATIVE DESIGN EDITOR
+            <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#9c214d] mb-5 font-mono">
+              PRE-LAUNCH · AI DESIGN EDITOR
             </span>
 
-            <h1 className="text-5xl sm:text-6xl lg:text-[76px] font-bold tracking-tight text-neutral-900 leading-[1.04] mb-8">
-              AI design editor<br />
-              <span className="text-neutral-400 font-bold">by voice or text.</span>
+            <h1 className="text-5xl sm:text-6xl lg:text-[clamp(3.75rem,5vw,4.75rem)] font-bold tracking-tight text-neutral-900 leading-[1.04] mb-5">
+              Change one thing.{' '}
+              <span className="block text-[#a42050]">Keep the rest.</span>
             </h1>
 
-            <p className="text-neutral-600 text-base sm:text-lg leading-relaxed max-w-md mb-10">
-              Dizzy is being developed as a standalone AI-native design workspace. Speak or type a targeted change, review the proposed edit, and continue designing while protecting the choices that already work.
+            <p className="text-neutral-700 text-base sm:text-lg leading-relaxed max-w-md mb-7">
+              Dizzy is a standalone design editor in development. Say or type what you want to change, review the proposed edit, and keep the fonts, colors, and components you already chose.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
               <a
                 href="#waitlist"
-                className="px-6 py-3.5 bg-neutral-950 hover:bg-neutral-800 text-white font-medium text-sm rounded-xl transition-all shadow-sm active:scale-95 text-center flex-1 sm:flex-none"
+                className="px-6 py-3.5 bg-[#a42050] hover:bg-[#881740] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a42050] text-white font-semibold text-sm rounded-xl transition-all shadow-sm active:scale-95 text-center flex-1 sm:flex-none"
               >
                 Join the free waitlist
               </a>
               <a
-                href="#workflow"
-                className="px-6 py-3.5 bg-white hover:bg-neutral-50 text-neutral-800 border border-neutral-300 font-medium text-sm rounded-xl transition-all text-center flex-1 sm:flex-none"
+                href="#edit-example"
+                className="px-6 py-3.5 bg-white hover:bg-[#fff2f5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a42050] text-neutral-900 border border-[#ead2dd] font-medium text-sm rounded-xl transition-all text-center flex-1 sm:flex-none"
               >
-                Explore the planned workflow
+                See an example edit
               </a>
             </div>
+            <p className="mt-3 text-sm text-neutral-600">Free to join. No payment or design file needed.</p>
           </div>
 
           {/* Right Column: Hero Canvas Mockup */}
-          <div className="lg:col-span-7">
-            <p className="mb-2 text-xs font-semibold text-neutral-700">Concept preview · not a live editor</p>
-            <div className="rounded-2xl border border-neutral-200/90 shadow-[0_20px_50px_rgba(0,0,0,0.06)] bg-white overflow-hidden text-neutral-900 text-xs select-none">
+          <div id="edit-example" className="lg:col-span-7 min-w-0 scroll-mt-24">
+            <p className="mb-2 text-xs font-semibold text-neutral-700">Dashboard concept · not a live editor</p>
+            <div className="rounded-2xl border border-[#ead2dd] shadow-[0_20px_50px_rgba(91,19,48,0.08)] bg-white overflow-hidden text-neutral-900 text-xs select-none">
               
               {/* App Top Bar */}
               <div className="h-11 border-b border-neutral-200/80 px-3 bg-white flex items-center justify-between text-xs">
                 <div className="flex items-center gap-3">
-                  <div className="w-6 h-6 rounded bg-neutral-900 text-white flex items-center justify-center font-bold text-[11px]">
+                  <div className="w-6 h-6 rounded bg-[#a42050] text-white flex items-center justify-center font-bold text-[11px]">
                     D
                   </div>
                   <div className="flex items-center gap-1 px-2.5 py-1 bg-neutral-50 border border-neutral-200 rounded text-[11px] font-medium text-neutral-700">
@@ -290,7 +292,7 @@ export default function DizzyPage() {
                 </div>
 
                 {/* Right Inspector Panel */}
-                <div className="w-48 bg-neutral-50/70 border-l border-neutral-200/80 p-3 hidden md:flex flex-col gap-3 shrink-0 text-xs">
+                <div className="w-48 bg-neutral-50/70 border-l border-neutral-200/80 p-3 hidden min-[1400px]:flex flex-col gap-3 shrink-0 text-xs">
                   {/* Tabs */}
                   <div className="flex items-center gap-3 border-b border-neutral-200 pb-1.5 text-[11px]">
                     <span className="font-semibold text-neutral-900 border-b-2 border-neutral-900 pb-1 -mb-2">Design</span>
@@ -365,8 +367,12 @@ export default function DizzyPage() {
 
               </div>
             </div>
+            <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-xl border border-[#ead2dd] bg-white px-4 py-3 text-sm">
+              <span className="text-xs font-semibold uppercase tracking-wide text-[#9c214d]">Example brief</span>
+              <p className="m-0 text-neutral-800">“Shorten the greeting. Keep the font, spacing, and charts.”</p>
+            </div>
           </div>
-
+        </div>
         </div>
       </section>
 
@@ -377,7 +383,7 @@ export default function DizzyPage() {
             <source type="image/webp" srcSet="/images/dizzy-concept-640.webp 640w, /images/dizzy-concept-1024.webp 1024w" sizes="(max-width: 1023px) 90vw, 50vw" />
             <img src="/images/dizzy-context-mockup.png" alt="Earlier Dizzy interface concept showing contextual design editing" width={1024} height={580} loading="lazy" decoding="async" className="w-full h-auto" />
           </picture>
-          <div><h2 className="text-3xl sm:text-4xl font-bold tracking-tight">Your context, in the design loop.</h2><p className="mt-4 text-neutral-700 leading-relaxed">This earlier concept illustrates targeted edits alongside an editable design. The current direction is a standalone design workspace with optional Figma interchange; the image is not a live integration demonstration.</p></div>
+          <div><h2 className="text-3xl sm:text-4xl font-bold tracking-tight">What should a small edit leave alone?</h2><p className="mt-4 text-neutral-700 leading-relaxed">Picture changing a greeting without rebuilding its frame. Dizzy is being built to use the styles and components already in your project and show what an edit would change before you accept it. This is an earlier concept, not a live integration demo.</p></div>
         </div>
       </section>
       <ProductShowcase slug="dizzy" />
