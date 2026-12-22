@@ -47,6 +47,7 @@ export function projectEntity(slug: string) {
     subjectOf: { '@type': 'WebPage', url: projectCaseStudy(slug) },
     ...credit,
     ...(listing ? { sameAs: [listing] } : {}),
+    ...(slug === 'dizzy' ? { applicationSubCategory: 'AI UI design editor', potentialAction: { '@type': 'RegisterAction', name: 'Join the free early-access waitlist', target: projectUrl(slug) + '#waitlist' } } : {}),
   };
 }
 

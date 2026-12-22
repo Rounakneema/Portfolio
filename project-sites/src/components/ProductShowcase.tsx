@@ -76,7 +76,12 @@ export function ProductShowcase({ slug, afterWorkflow }: { slug: ProductSlug; af
               </a>
             ))}
           </div>
-          <a href={origin + '/blog'} className="mt-5 inline-block text-sm font-semibold text-[#a42050] underline underline-offset-4">Explore all Dizzy guides</a>
+          <nav aria-label="Dizzy topics" className="mt-5 flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold text-[#a42050] underline underline-offset-4">
+            <a href={origin + '/features'}>Explore planned features</a>
+            <a href={origin + '/compare'}>Compare AI design tools</a>
+            <a href={origin + '/use-cases'}>Explore team workflows</a>
+            <a href={origin + '/blog'}>All Dizzy guides</a>
+          </nav>
         </div>
       </section>}
       <section id="under-the-hood" className={`border-t ${border} py-16 md:py-20 scroll-mt-24`}>
