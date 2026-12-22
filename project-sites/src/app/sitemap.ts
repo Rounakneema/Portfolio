@@ -46,6 +46,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const map: MetadataRoute.Sitemap = [
     {
       url: subdomain === 'dizzy' ? dizzyUrl : baseUrl + '/',
+      ...(subdomain === 'dizzy' ? { lastModified: '2026-12-22' } : {}),
       changeFrequency: 'weekly',
       priority: 1,
     }
@@ -62,7 +63,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const guides = guidesFor(subdomain);
   if (guides.length) {
     map.push({ url: baseUrl + '/blog' });
-    for (const guide of guides) map.push({ url: baseUrl + guidePath(guide) });
+    for (const guide of guides) map.push({ url: baseUrl + guidePath(guide), ...('published' in guide ? { lastModified: guide.published } : guide.slug === 'edit-existing-design-with-ai' ? { lastModified: '2026-12-22' } : {}) });
   }
   return map;
 }

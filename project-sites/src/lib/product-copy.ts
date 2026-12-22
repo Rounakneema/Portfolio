@@ -564,10 +564,10 @@ export const productCopy: Record<ProductSlug, ProductCopy> = {
     "name": "Dizzy",
     "title": "Dizzy | AI Design Editor for Targeted UI Edits",
     "desc": "Dizzy is a standalone AI design editor in development. Request targeted UI edits by voice or text, then review what changed and what stayed the same.",
-    "headline": "Describe the change. Keep the design.",
+    "headline": "Change one thing. Keep the rest.",
     "intro": "Dizzy is being built as a standalone design editor. Work directly on its canvas or ask for a specific change by voice or text. The aim is to show exactly what would change so you can keep the parts you already approved.",
     "status": "Pre-launch product in active development. The interface illustrates the intended experience; full editor capability and editable Figma interoperability are not yet independently qualified.",
-    "problem": "Ask for a shorter headline and you can end up fixing a new font, shifted spacing, or a button you already liked. Dizzy starts with a different question: what needs to change, and what needs to stay?",
+    "problem": "Changing an existing UI should not mean regenerating the whole screen. Dizzy is being built to isolate requested revisions, preserve your layout and design system, and show a reviewable diff before you accept.",
     "features": [
       [
         "Edit with natural language",
@@ -583,7 +583,7 @@ export const productCopy: Record<ProductSlug, ProductCopy> = {
       ],
       [
         "Review before accepting",
-        "Inspect proposed changes and keep control of the document."
+        "Compare the proposed edit with the original design before accepting or rejecting it."
       ],
       [
         "Keep designs editable",
@@ -635,6 +635,18 @@ export const productCopy: Record<ProductSlug, ProductCopy> = {
       [
         "Can I use Dizzy today?",
         "Dizzy is in development. You can explore the planned workflow and join the free waitlist; full public access has not been announced."
+      ],
+      [
+        "Can I edit an existing UI with AI without regenerating the whole screen?",
+        "That is Dizzy’s intended workflow: ask for a specific edit by voice or text, review the proposal against the original layout, and accept only the changes you want. The standalone editor is in development."
+      ],
+      [
+        "How will Dizzy help prevent AI edits from breaking my layout?",
+        "Dizzy aims to protect existing typography, spacing, components and brand rules while proposing a targeted revision. A before-and-after review is part of the planned workflow; the homepage illustration is not proof of a live editor."
+      ],
+      [
+        "How does Dizzy compare with Figma for iterative AI UI editing?",
+        "Dizzy is being developed as a standalone design editor focused on targeted, reviewable AI-assisted edits. Figma remains an optional editable interchange goal, which still needs independent validation."
       ],
       [
         "Does joining the waitlist require a design file or microphone?",

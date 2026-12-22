@@ -74,7 +74,7 @@ export function createProductGuidePage(project: string) {
       '@graph': [person, {
         '@type': 'BlogPosting', '@id': canonical + '#article',
         headline: current.title, description: current.excerpt, mainEntityOfPage: canonical,
-        url: canonical, inLanguage: 'en-IN', author: { '@id': personId },
+        url: canonical, inLanguage: 'en-IN', ...('published' in current ? { datePublished: current.published } : {}), author: { '@id': personId },
         about: { '@id': projectEntityId(project) }, isPartOf: { '@id': projectWebsiteId(project) },
       }],
     };
@@ -107,6 +107,7 @@ export function createProductGuidePage(project: string) {
             <h2 id="related-project-reading">Keep exploring</h2>
             <ul className="mt-3 list-disc pl-5">
               <li><a className={linkStyle} href={projectCaseStudy(project)}>{name} engineering case study</a></li>
+              {guides.filter(guide => guide.slug !== current.slug).map(guide => <li key={guide.slug}><a className={linkStyle} href={projectHref(prefix, guidePath(guide))}>{guide.title}</a></li>)}
               {related && <li><a className={linkStyle} href={prefix ? '/' + related.project + guidePath(related) : guideUrl(related)}>{related.title}</a></li>}
             </ul>
           </section>

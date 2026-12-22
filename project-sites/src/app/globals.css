@@ -245,3 +245,9 @@ body {
 .hljs-strong {
   font-weight: bold;
 }
+/* Dizzy's waitlist and example anchors should scroll naturally without affecting other projects. */
+@media (prefers-reduced-motion: no-preference) {
+  html:has([data-project="dizzy"]) {
+    scroll-behavior: smooth;
+  }
+}

@@ -25,3 +25,13 @@ test('journal cards use canonical links in production and matching project previ
       'https://project-sites-git-product-notes-rnks23s-projects.vercel.app/' + guide.project + guidePath(guide));
   }
 });
+
+test('Dizzy guides cover distinct intent clusters and remain explicitly pre-launch', () => {
+  const guides = guidesFor('dizzy');
+  assert.equal(guides.length, 7);
+  for (const guide of guides) {
+    assert.ok(guide.seo.length <= 60, guide.slug);
+    const text = guideCopy[guide.slug].sections.flat().join(' ');
+    assert.match(text, /in development|pre-launch|not a confirmed release feature/i);
+  }
+});

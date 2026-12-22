@@ -44,8 +44,16 @@ test('all showcase heroes describe their search intent', () => {
 test('Dizzy shows the intended workflow without suggesting the editor is already live', () => {
   const page = readFileSync(new URL('../src/app/dizzy/page.tsx', import.meta.url), 'utf8');
   assert.match(productCopy.dizzy.desc, /in development.*voice or text/i);
-  assert.match(page, /Dashboard concept · not a live editor/);
-  assert.match(page, /Shorten the greeting\. Keep the font, spacing, and charts\./);
+  const preview = readFileSync(new URL('../src/components/dizzy/DizzyDiffPreview.tsx', import.meta.url), 'utf8');
+  const showcase = readFileSync(new URL('../src/components/ProductShowcase.tsx', import.meta.url), 'utf8');
+  assert.match(preview, /Dashboard concept · not a live editor/);
+  assert.match(preview, /Change the chart bars to warm slate\. Keep everything else the same\./);
+  assert.match(preview, /<DashboardSnapshot \/>[\s\S]*<DashboardSnapshot proposed \/>/);
+  assert.match(preview, /Layout, typography and data unchanged/);
+  assert.match(page, /afterWorkflow=\{<DizzyWaitlist \/>\}/);
+  assert.ok(showcase.indexOf('{afterWorkflow}') > showcase.indexOf('How you would use it'));
+  assert.ok(showcase.indexOf('{afterWorkflow}') < showcase.indexOf('id="intelligence"'));
+  assert.match(page, /WAITLIST OPEN · IN DEVELOPMENT/);
   assert.match(page, /href="#edit-example"/);
-  assert.match(page, /id="edit-example"/);
+  assert.match(preview, /id="edit-example"/);
 });

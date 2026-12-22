@@ -1,3 +1,5 @@
+import { guidesFor, guideUrl } from '../../../shared/product-guides';
+import type { ReactNode } from 'react';
 import { productCopy, productOrigin, engineeringPaths, type ProductSlug } from '@/lib/product-copy';
 import { projectFaqs } from '@/lib/projectFaqs';
 import { SearchableFaq } from '@/components/shared/SearchableFaq';
@@ -7,7 +9,7 @@ const color: Record<ProductSlug,string> = {
   revealr: 'text-lime-300', osa: 'text-amber-300', metromind: 'text-teal-800', sortmail: 'text-blue-700',
   pipelineforge: 'text-orange-700', devcontext: 'text-blue-700', axiomos: 'text-green-800', dizzy: 'text-neutral-700',
 };
-export function ProductShowcase({ slug }: { slug: ProductSlug }) {
+export function ProductShowcase({ slug, afterWorkflow }: { slug: ProductSlug; afterWorkflow?: ReactNode }) {
   const p = productCopy[slug];
   const dark = slug === 'revealr' || slug === 'osa';
   const heading = dark ? 'text-white' : 'text-neutral-950';
@@ -21,7 +23,7 @@ export function ProductShowcase({ slug }: { slug: ProductSlug }) {
   const audienceId = slug === 'metromind' ? 'teams' : 'built-for';
   return (
     <div className={`relative ${body}`}>
-      <section className={`border-t ${border} py-16 md:py-24`}>
+      {slug !== 'dizzy' && <section className={`border-t ${border} py-16 md:py-24`}>
         <div className="max-w-6xl mx-auto px-6 md:px-10 grid md:grid-cols-2 gap-8 md:gap-16">
           <div>
             <h2 className={`text-3xl md:text-4xl font-bold tracking-tight ${heading}`}>What is {p.name}?</h2>
@@ -32,10 +34,11 @@ export function ProductShowcase({ slug }: { slug: ProductSlug }) {
             <p className="mt-3 text-base leading-relaxed">{p.problem}</p>
           </div>
         </div>
-      </section>
+      </section>}
       <section id={featureId} className={`border-t ${border} py-16 md:py-24 scroll-mt-24`}>
         <div className="max-w-6xl mx-auto px-6 md:px-10">
-          <h2 className={`text-3xl md:text-4xl font-bold tracking-tight ${heading}`}>What you can do with {p.name}</h2>
+          <h2 className={`text-3xl md:text-4xl font-bold tracking-tight ${heading}`}>{slug === 'dizzy' ? 'A small edit should stay small.' : <>What you can do with {p.name}</>}</h2>
+          {slug === 'dizzy' && <p className="mt-4 max-w-3xl text-base leading-relaxed">{p.problem}</p>}
           <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {p.features.map(([name, detail]) => <article key={name} className={`rounded-2xl border ${border} ${card} p-6`}><h3 className={`text-lg font-semibold ${heading}`}>{name}</h3><p className="mt-3 text-sm leading-relaxed">{detail}</p></article>)}
           </div>
@@ -49,6 +52,7 @@ export function ProductShowcase({ slug }: { slug: ProductSlug }) {
           </ol>
         </div>
       </section>
+      {afterWorkflow}
       <section id="intelligence" className={`border-t ${border} py-16 md:py-24 scroll-mt-24`}>
         <div className="max-w-6xl mx-auto px-6 md:px-10 grid md:grid-cols-2 gap-8 md:gap-16 items-start">
           <div><h2 className={`text-3xl md:text-4xl font-bold tracking-tight ${heading}`}>What you get</h2><ul className="mt-6 space-y-3">{p.outcomes.map(item => <li key={item} className="flex gap-3 text-base"><span aria-hidden="true" className={accent}>✓</span>{item}</li>)}</ul></div>
@@ -61,6 +65,20 @@ export function ProductShowcase({ slug }: { slug: ProductSlug }) {
           <div className="mt-8 grid md:grid-cols-3 gap-6">{p.audiences.map(([name, detail]) => <article key={name} className={`border-t ${border} pt-5`}><h3 className={`text-lg font-semibold ${heading}`}>{name}</h3><p className="mt-3 text-sm leading-relaxed">{detail}</p></article>)}</div>
         </div>
       </section>
+      {slug === 'dizzy' && <section id="guides" className="border-t border-[#ead2dd] py-14 md:py-20 scroll-mt-24">
+        <div className="max-w-6xl mx-auto px-6 md:px-10">
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-neutral-950">Guides for better AI design revisions</h2>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {guidesFor('dizzy').filter(guide => ['edit-existing-design-with-ai', 'ai-ui-design-tools-comparison', 'voice-and-text-ui-design'].includes(guide.slug)).map(guide => (
+              <a key={guide.slug} href={guideUrl(guide)} className="rounded-xl border border-[#ead2dd] p-5 hover:bg-[#fff2f5] focus-visible:outline-2 focus-visible:outline-[#a42050]">
+                <h3 className="font-semibold text-neutral-900">{guide.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-neutral-700">{guide.excerpt}</p>
+              </a>
+            ))}
+          </div>
+          <a href={origin + '/blog'} className="mt-5 inline-block text-sm font-semibold text-[#a42050] underline underline-offset-4">Explore all Dizzy guides</a>
+        </div>
+      </section>}
       <section id="under-the-hood" className={`border-t ${border} py-16 md:py-20 scroll-mt-24`}>
         <div className={`max-w-6xl mx-auto px-6 md:px-10`}>
           <div className={`rounded-2xl border ${border} ${card} p-6 md:p-10`}>
