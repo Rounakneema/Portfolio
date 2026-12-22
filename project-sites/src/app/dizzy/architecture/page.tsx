@@ -6,8 +6,8 @@ import { ProjectJsonLd } from '@/components/ProjectJsonLd';
 
 export const metadata: Metadata = dizzyMetadata(
   '/architecture',
-  'Dizzy Architecture Spec · Voice-to-Figma Engine',
-  'Proposed topology, WebSocket bridge, and semantic buffer for the Dizzy voice-to-Figma concept.',
+  'Dizzy Architecture Archive | Earlier Figma Bridge',
+  'Earlier Figma bridge research; see the standalone editor’s current design direction and semantic diff qualification.',
 );
 
 export default function DizzyArchitecturePage() {
@@ -19,8 +19,13 @@ export default function DizzyArchitecturePage() {
         
         {/* Header */}
         <ProjectReferenceHeader slug="dizzy" section="architecture" title={"Architecture Spec"}>
-          Proposed voice-to-Figma WebSocket bridge and semantic AST compiler. The diagrams and examples describe a pre-launch concept, not a running service.
+          This is an archive of the earlier Figma-focused exploration, not the current standalone editor architecture. Diagrams and examples are illustrative, not a running service.
         </ProjectReferenceHeader>
+        <nav className="mb-10 flex flex-wrap gap-4 text-sm font-semibold text-[#a42050] underline underline-offset-4" aria-label="Current standalone editor research">
+          <a href="https://dizzy.rounakneema.in/docs/ast-ui-diffing">Semantic UI diffing</a>
+          <a href="https://dizzy.rounakneema.in/docs/project-context-memory">Project context memory</a>
+          <a href="https://dizzy.rounakneema.in/">Current product direction</a>
+        </nav>
 
         {/* Diagram Section */}
         <section className="mb-24">

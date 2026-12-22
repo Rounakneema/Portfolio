@@ -5,8 +5,8 @@ import { ProjectJsonLd } from '@/components/ProjectJsonLd';
 
 export const metadata: Metadata = dizzyMetadata(
   '/docs',
-  'Dizzy Protocol Specs · Semantic Buffer & Figma Bridge',
-  'Proposed schemas and example messages for Dizzy’s voice-to-Figma buffer, WebSocket protocol, and plugin bridge.',
+  'Dizzy Protocol Archive & Editing Checklist',
+  'Earlier bridge protocol examples and targeted edit checklist; explore current standalone editor research separately.',
 );
 
 export default function DizzyDocsPage() {
@@ -18,8 +18,13 @@ export default function DizzyDocsPage() {
         
         {/* Header */}
         <ProjectReferenceHeader slug="dizzy" section="docs" title={"Protocol Specifications"}>
-          Draft data models, WebSocket packets, and plugin examples for the pre-launch Dizzy concept. The snippets are illustrative, not a released API.
+          Historical draft data models and plugin examples from the earlier Figma-focused exploration. They are not the standalone editor API.
         </ProjectReferenceHeader>
+        <nav className="mb-10 flex flex-wrap gap-4 text-sm font-semibold text-[#a42050] underline underline-offset-4" aria-label="Current standalone editor research">
+          <a href="https://dizzy.rounakneema.in/docs/ast-ui-diffing">Semantic UI diffing</a>
+          <a href="https://dizzy.rounakneema.in/docs/project-context-memory">Project context memory</a>
+          <a href="https://dizzy.rounakneema.in/">Current product direction</a>
+        </nav>
 
         <section id="edit-checklist" className="mb-20 max-w-3xl scroll-mt-24" aria-labelledby="edit-checklist-heading">
           <h2 id="edit-checklist-heading" className="text-2xl font-bold tracking-tight">How to ask for one UI edit without changing the rest</h2>

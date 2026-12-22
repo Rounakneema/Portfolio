@@ -1,3 +1,4 @@
+import { dizzyHub, hubPath } from '@/lib/dizzy-hub';
 import { guidesFor, guidePath } from '../../../shared/product-guides';
 import { MetadataRoute } from 'next';
 import { headers } from 'next/headers';
@@ -64,6 +65,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (guides.length) {
     map.push({ url: baseUrl + '/blog' });
     for (const guide of guides) map.push({ url: baseUrl + guidePath(guide), ...('published' in guide ? { lastModified: guide.published } : guide.slug === 'edit-existing-design-with-ai' ? { lastModified: '2026-12-22' } : {}) });
+  }
+  if (subdomain === 'dizzy') {
+    for (const section of ['features', 'compare', 'use-cases']) map.push({ url: baseUrl + '/' + section, lastModified: '2026-12-22' });
+    for (const page of dizzyHub) map.push({ url: baseUrl + hubPath(page), lastModified: '2026-12-22' });
   }
   return map;
 }

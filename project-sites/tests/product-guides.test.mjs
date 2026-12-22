@@ -35,3 +35,17 @@ test('Dizzy guides cover distinct intent clusters and remain explicitly pre-laun
     assert.match(text, /in development|pre-launch|not a confirmed release feature/i);
   }
 });
+
+test('Dizzy dedicated pages are distinct, substantive and link to real route wrappers', async () => {
+  const { dizzyHub, hubPath } = await import('../src/lib/dizzy-hub.ts');
+  const known = new Set([...dizzyHub.map(hubPath), ...guidesFor('dizzy').map(guidePath), '/architecture']);
+  assert.equal(dizzyHub.length, 11);
+  assert.equal(new Set(dizzyHub.map(hubPath)).size, dizzyHub.length);
+  for (const page of dizzyHub) {
+    assert.ok(page.sections.length >= 3);
+    assert.ok(page.seo.length <= 65);
+    assert.ok(page.links.every(path => known.has(path)));
+    assert.ok(existsSync(new URL('../src/app/dizzy/' + page.section + '/[topic]/page.tsx', import.meta.url)));
+    if (page.comparison) assert.ok(page.comparison.source.startsWith('https://'));
+  }
+});
