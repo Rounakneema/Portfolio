@@ -71,8 +71,28 @@ export function ProjectFooter({ slug, routePrefix }: { slug: string; routePrefix
                 </div>
 
                 <div className="project-site-footer-bottom">
-                    <small>© {new Date().getFullYear()} Rounak Neema</small>
-                    <a href="#project-content">Back to content ↑</a>
+                    <small className={slug === 'dizzy' ? 'self-center' : undefined}>© {new Date().getFullYear()} Rounak Neema</small>
+                    {slug === 'dizzy' ? (
+                        <div className="ml-auto flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
+                            <a href="#project-content">Back to content ↑</a>
+                            <a
+                                href="https://startupbase.io/products/dizzy?utm_source=startupbase&utm_medium=badge&utm_campaign=launch-badge-light"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex shrink-0 rounded focus-visible:outline-2 focus-visible:outline-offset-2"
+                            >
+                                <img
+                                    src="https://statics.startupbase.io/site/badges/launched-on-sb.svg"
+                                    alt="Launched on StartupBase"
+                                    height={38}
+                                    className="block h-[38px] w-auto"
+                                    decoding="async"
+                                />
+                            </a>
+                        </div>
+                    ) : (
+                        <a href="#project-content">Back to content ↑</a>
+                    )}
                 </div>
             </div>
         </footer>
