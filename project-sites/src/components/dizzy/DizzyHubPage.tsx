@@ -39,21 +39,22 @@ export function createHubPage(section: HubSection) {
     const jsonLd = { '@context': 'https://schema.org', '@type': section === 'docs' ? 'TechArticle' : 'WebPage',
       '@id': url + '#page', name: page.title, description: page.description, url,
       about: { '@id': projectEntityId('dizzy') }, isPartOf: { '@id': projectWebsiteId('dizzy') },
-      author: { '@id': personId }, datePublished: '2026-12-22' };
+      author: { '@id': personId }, datePublished: '2026-12-22', ...(page.slug === 'google-stitch-vs-dizzy' ? { dateModified: '2026-12-24' } : {}) };
+    const breadcrumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Dizzy', item: dizzyOrigin + '/' }, { '@type': 'ListItem', position: 2, name: hubGroups[section], item: dizzyOrigin + '/' + section }, { '@type': 'ListItem', position: 3, name: page.title, item: url }] };
     return <main className="bg-white text-neutral-900">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd, breadcrumbs]).replace(/</g, '\\u003c') }} />
       <article className="mx-auto max-w-4xl px-5 py-12 sm:px-8 md:py-20">
         <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap gap-2 text-sm text-neutral-600">
           <a href={prefix || '/'} className="text-[#a42050] underline">Dizzy</a><span>/</span>
           <a href={prefix + '/' + section} className="underline">{hubGroups[section]}</a>
         </nav>
-        <p className="mb-4 text-sm font-semibold text-[#a42050]">In development · Early-access waitlist</p>
+        <p className="mb-4 text-sm font-semibold text-[#a42050]">Early-access waitlist</p>
         <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">{page.title}</h1>
         <p className="mt-5 text-lg leading-relaxed text-neutral-700">{page.description}</p>
         <div className="mt-6 rounded-xl border border-[#ead2dd] bg-[#fff2f5] p-4 text-sm text-neutral-800">Dizzy is a standalone AI design editor in development. Its homepage shows the intended workflow, not a released editor or independently verified comparison benchmark.</div>
         {page.comparison && <section className="mt-10">
           <h2 className="text-2xl font-semibold">Workflow comparison</h2>
-          <p className="mt-2 text-sm text-neutral-700">Documented {page.comparison.name} capabilities vs. Dizzy’s planned workflow. Verify current features and test the same fixture before choosing.</p>
+          <p className="mt-2 text-sm text-neutral-700">Compare documented {page.comparison.name} capabilities with Dizzy’s intended workflow.</p>
           <div className="mt-4 overflow-x-auto rounded-xl border border-[#ead2dd]">
             <table className="w-full min-w-[450px] text-left text-sm">
               <thead className="bg-[#fff2f5]"><tr><th scope="col" className="p-3">Criteria</th><th scope="col" className="p-3">{page.comparison.name}</th><th scope="col" className="p-3">Dizzy (pre-launch)</th></tr></thead>
@@ -67,6 +68,7 @@ export function createHubPage(section: HubSection) {
         </section>)}
         <section className="mt-12 border-t border-[#ead2dd] pt-8">
           <h2 className="text-xl font-semibold">Related guides</h2>
+          <nav aria-label="Explore Dizzy resources" className="mt-3 flex flex-wrap gap-4 text-sm">{(['features', 'compare', 'use-cases', 'docs'] as HubSection[]).map(group => <a key={group} href={prefix + '/' + group} className="text-[#a42050] underline">{hubGroups[group]}</a>)}</nav>
           <ul className="mt-3 space-y-3">{page.links.map(path => <li key={path}><a href={prefix + path} className="text-[#a42050] underline underline-offset-4">{linkTitle(path)}</a></li>)}</ul>
         </section>
         <section className="mt-10 flex flex-wrap items-center gap-4 rounded-xl border border-[#ead2dd] bg-[#fff2f5] p-5">
