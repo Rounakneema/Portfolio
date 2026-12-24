@@ -194,23 +194,16 @@ Technologies: Go, Python, Java, SQLite, Ollama, local LLMs, browser integration,
 
 [Project](https://dizzy.rounakneema.in)
 
-Voice-to-Figma generative UI system exploring natural-language design creation and modification through Figma MCP.
+Dizzy is a standalone AI design editor in development, starting with targeted revisions to existing dashboards by voice or text. The goal is to preserve approved design context, review the change and keep the result editable.
 
-Conceptual workflow:
+Dizzy is built around the revision stage of the UI prompt workflow: after a dashboard direction is approved, specify the change and what must stay, review the proposed edit, then continue with an editable design. This is the initial use case for a broader standalone professional editor.
 
-Voice → speech/agent reasoning → design intent → structured design operations → Figma MCP → native Figma design.
+Conceptual workflow: select an editable dashboard, describe a bounded change and protected context, compare the proposed native edit, accept or reject, continue editing.
 
-Key areas:
-- Voice-driven UI generation
-- Natural-language design commands
-- Incremental design modification
-- Design-state management
-- Figma MCP
-- Agentic UI generation
+Status: Pre-launch; full editor capabilities and Figma interchange are not independently qualified. Earlier Figma bridge research is historical, not the current delivery model.
 
-Status: In development.
+[Compare Google Stitch and Dizzy](https://dizzy.rounakneema.in/compare/google-stitch-vs-dizzy)
 
-Technologies: voice AI, LLM agents, Figma MCP, generative UI, structured design operations.
 
 ## Technical Focus
 
