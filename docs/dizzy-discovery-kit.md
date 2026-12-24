@@ -6,7 +6,7 @@ Use this positioning consistently on the product site, founder profiles and appr
 
 - Name: Dizzy
 - Tagline: Change one thing. Keep the rest.
-- Short description: Dizzy is a standalone AI design editor in development for targeted, reviewable UI edits by voice or text.
+- Short description: Dizzy is a standalone AI design editor in development, starting with targeted revisions to existing dashboards by voice or text. The goal is to preserve approved design context, review the change and keep the result editable.
 - Website: https://dizzy.rounakneema.in/
 - Stage: In development; free waitlist open. No public editor release or shipping date promised.
 - Category: AI-assisted UI design and iterative prototyping.
@@ -15,7 +15,7 @@ Use this positioning consistently on the product site, founder profiles and appr
 
 ## Long description
 
-Dizzy is being built for the everyday design changes that should not require starting over. Instead of generating another entire screen, the intended workflow is to select a design context, describe a targeted revision using voice or text, inspect a proposed change, and decide whether to accept it. The goal is to help teams preserve approved layouts, typography, components and design-system context while iterating on the part that actually needs attention.
+Dizzy is built around the revision stage of the UI prompt workflow: after a dashboard direction is approved, specify the change and what must stay, review the proposed edit, then continue with an editable design. This is the initial use case for a broader standalone professional editor. Instead of generating another entire screen, the intended workflow is to select a design context, describe a targeted revision using voice or text, inspect a proposed change, and decide whether to accept it. The goal is to help teams preserve approved layouts, typography, components and design-system context while iterating on the part that actually needs attention.
 
 The standalone design editor is in development. The public site explains the planned workflow, including proposal review, protected design context and optional editable design handoff. Its illustrative before-and-after dashboard demonstrates the product direction rather than a released feature. Designers, product teams and solo founders can join the free waitlist to hear about progress and potential early access.
 
