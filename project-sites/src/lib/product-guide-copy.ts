@@ -28,7 +28,7 @@ export const guideCopy = {
       ],
       [
         "Where Dizzy is headed",
-        "Dizzy is being built as a standalone, all-in-one AI design workspace for UI/UX, graphics, presentations and brand assets. Start from a brief, generate editable elements, refine individual objects by voice, text or direct editing, and prepare the final design for handoff. Element-level generation and protected edits are development goals, not released capabilities."
+        "Dizzy is being built as a standalone, all-in-one AI design workspace for UI/UX, graphics, presentations and brand assets. Start from a brief, generate editable elements, refine individual objects by voice, text or direct editing, and prepare the final design for handoff. Dizzy is pre-launch and in development; element-level generation and protected edits are goals, not released capabilities."
       ]
     ],
     "sources": [
@@ -64,7 +64,7 @@ export const guideCopy = {
       ],
       [
         "Where Dizzy is headed",
-        "Dizzy is being built as a standalone, all-in-one AI design workspace for UI/UX, graphics, presentations and brand assets. Start from a brief, generate editable elements, refine individual objects by voice, text or direct editing, and prepare the final design for handoff. Element-level generation and protected edits are development goals, not released capabilities."
+        "Dizzy is being built as a standalone, all-in-one AI design workspace for UI/UX, graphics, presentations and brand assets. Start from a brief, generate editable elements, refine individual objects by voice, text or direct editing, and prepare the final design for handoff. Dizzy is pre-launch and in development; element-level generation and protected edits are goals, not released capabilities."
       ]
     ],
     "sources": [],
@@ -95,7 +95,7 @@ export const guideCopy = {
       ],
       [
         "Where Dizzy is headed",
-        "Dizzy is being built as a standalone, all-in-one AI design workspace for UI/UX, graphics, presentations and brand assets. Start from a brief, generate editable elements, refine individual objects by voice, text or direct editing, and prepare the final design for handoff. Element-level generation and protected edits are development goals, not released capabilities."
+        "Dizzy is being built as a standalone, all-in-one AI design workspace for UI/UX, graphics, presentations and brand assets. Start from a brief, generate editable elements, refine individual objects by voice, text or direct editing, and prepare the final design for handoff. Dizzy is pre-launch and in development; element-level generation and protected edits are goals, not released capabilities."
       ]
     ],
     "sources": [],
@@ -126,7 +126,7 @@ export const guideCopy = {
       ],
       [
         "Where Dizzy is headed",
-        "Dizzy is being built as a standalone, all-in-one AI design workspace for UI/UX, graphics, presentations and brand assets. Start from a brief, generate editable elements, refine individual objects by voice, text or direct editing, and prepare the final design for handoff. Element-level generation and protected edits are development goals, not released capabilities."
+        "Dizzy is being built as a standalone, all-in-one AI design workspace for UI/UX, graphics, presentations and brand assets. Start from a brief, generate editable elements, refine individual objects by voice, text or direct editing, and prepare the final design for handoff. Dizzy is pre-launch and in development; element-level generation and protected edits are goals, not released capabilities."
       ]
     ],
     "sources": [
@@ -210,7 +210,7 @@ export const guideCopy = {
       ],
       [
         "Where Dizzy is headed",
-        "Dizzy is being built as a standalone, all-in-one AI design workspace for UI/UX, graphics, presentations and brand assets. Start from a brief, generate editable elements, refine individual objects by voice, text or direct editing, and prepare the final design for handoff. Element-level generation and protected edits are development goals, not released capabilities."
+        "Dizzy is being built as a standalone, all-in-one AI design workspace for UI/UX, graphics, presentations and brand assets. Start from a brief, generate editable elements, refine individual objects by voice, text or direct editing, and prepare the final design for handoff. Dizzy is pre-launch and in development; element-level generation and protected edits are goals, not released capabilities."
       ]
     ],
     "sources": [],
@@ -241,7 +241,7 @@ export const guideCopy = {
       ],
       [
         "Where Dizzy is headed",
-        "Dizzy is being built as a standalone, all-in-one AI design workspace for UI/UX, graphics, presentations and brand assets. Start from a brief, generate editable elements, refine individual objects by voice, text or direct editing, and prepare the final design for handoff. Element-level generation and protected edits are development goals, not released capabilities."
+        "Dizzy is being built as a standalone, all-in-one AI design workspace for UI/UX, graphics, presentations and brand assets. Start from a brief, generate editable elements, refine individual objects by voice, text or direct editing, and prepare the final design for handoff. Dizzy is pre-launch and in development; element-level generation and protected edits are goals, not released capabilities."
       ]
     ],
     "sources": [],
@@ -272,7 +272,7 @@ export const guideCopy = {
       ],
       [
         "Where Dizzy is headed",
-        "Dizzy is being built as a standalone, all-in-one AI design workspace for UI/UX, graphics, presentations and brand assets. Start from a brief, generate editable elements, refine individual objects by voice, text or direct editing, and prepare the final design for handoff. Element-level generation and protected edits are development goals, not released capabilities."
+        "Dizzy is being built as a standalone, all-in-one AI design workspace for UI/UX, graphics, presentations and brand assets. Start from a brief, generate editable elements, refine individual objects by voice, text or direct editing, and prepare the final design for handoff. Dizzy is pre-launch and in development; element-level generation and protected edits are goals, not released capabilities."
       ]
     ],
     "sources": [],
@@ -424,7 +424,7 @@ export const guideCopy = {
       ],
       [
         "Where Dizzy is headed",
-        "Dizzy is being built as a standalone, all-in-one AI design workspace for UI/UX, graphics, presentations and brand assets. Start from a brief, generate editable elements, refine individual objects by voice, text or direct editing, and prepare the final design for handoff. Element-level generation and protected edits are development goals, not released capabilities."
+        "Dizzy is being built as a standalone, all-in-one AI design workspace for UI/UX, graphics, presentations and brand assets. Start from a brief, generate editable elements, refine individual objects by voice, text or direct editing, and prepare the final design for handoff. Dizzy is pre-launch and in development; element-level generation and protected edits are goals, not released capabilities."
       ]
     ],
     "sources": [],
@@ -451,7 +451,7 @@ export const guideCopy = {
       ],
       [
         "Where Dizzy is headed",
-        "Dizzy is being built as a standalone, all-in-one AI design workspace for UI/UX, graphics, presentations and brand assets. Start from a brief, generate editable elements, refine individual objects by voice, text or direct editing, and prepare the final design for handoff. Element-level generation and protected edits are development goals, not released capabilities."
+        "Dizzy is being built as a standalone, all-in-one AI design workspace for UI/UX, graphics, presentations and brand assets. Start from a brief, generate editable elements, refine individual objects by voice, text or direct editing, and prepare the final design for handoff. Dizzy is pre-launch and in development; element-level generation and protected edits are goals, not released capabilities."
       ]
     ],
     "sources": [],
@@ -478,7 +478,7 @@ export const guideCopy = {
       ],
       [
         "Where Dizzy is headed",
-        "Dizzy is being built as a standalone, all-in-one AI design workspace for UI/UX, graphics, presentations and brand assets. Start from a brief, generate editable elements, refine individual objects by voice, text or direct editing, and prepare the final design for handoff. Element-level generation and protected edits are development goals, not released capabilities."
+        "Dizzy is being built as a standalone, all-in-one AI design workspace for UI/UX, graphics, presentations and brand assets. Start from a brief, generate editable elements, refine individual objects by voice, text or direct editing, and prepare the final design for handoff. Dizzy is pre-launch and in development; element-level generation and protected edits are goals, not released capabilities."
       ]
     ],
     "sources": [],
