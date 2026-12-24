@@ -562,12 +562,12 @@ export const productCopy: Record<ProductSlug, ProductCopy> = {
   },
   "dizzy": {
     "name": "Dizzy",
-    "title": "Dizzy | AI Design Editor for Targeted UI Edits",
-    "desc": "Dizzy is a standalone AI design editor in development. Request targeted UI edits by voice or text, then review what changed and what stayed the same.",
+    "title": "Dizzy | AI Design Editor for Targeted Dashboard Revisions",
+    "desc": "Dizzy is a standalone AI design editor in development, starting with targeted revisions to existing dashboards by voice or text. The goal is to preserve approved design context, review the change and keep the result editable.",
     "headline": "Change one thing. Keep the rest.",
-    "intro": "Dizzy is being built as a standalone design editor. Work directly on its canvas or ask for a specific change by voice or text. The aim is to show exactly what would change so you can keep the parts you already approved.",
+    "intro": "Dizzy is built around the revision stage of the UI prompt workflow: after a dashboard direction is approved, specify the change and what must stay, review the proposed edit, then continue with an editable design. This is the initial use case for a broader standalone professional editor.",
     "status": "Pre-launch product in active development. The interface illustrates the intended experience; full editor capability and editable Figma interoperability are not yet independently qualified.",
-    "problem": "Changing an existing UI should not mean regenerating the whole screen. Dizzy is being built to isolate requested revisions, preserve your layout and design system, and show a reviewable diff before you accept.",
+    "problem": "A polished first draft is not the same as a safe revision. Once a dashboard has approved layout, type and reusable components, a small requested change should not silently replace them. Dizzy is being developed to make the change visible before acceptance.",
     "features": [
       [
         "Edit with natural language",
@@ -592,8 +592,8 @@ export const productCopy: Record<ProductSlug, ProductCopy> = {
     ],
     "steps": [
       [
-        "Open or create a design",
-        "Start from an editable project in the intended standalone workspace."
+        "Open an existing dashboard",
+        "Start from an editable design in the intended standalone workspace; new design creation remains part of the broader roadmap."
       ],
       [
         "Describe the revision",
@@ -647,6 +647,10 @@ export const productCopy: Record<ProductSlug, ProductCopy> = {
       [
         "How does Dizzy compare with Figma for iterative AI UI editing?",
         "Dizzy is being developed as a standalone design editor focused on targeted, reviewable AI-assisted edits. Figma remains an optional editable interchange goal, which still needs independent validation."
+      ],
+      [
+        "How is Dizzy different from Google Stitch?",
+        "Stitch is an AI-native canvas for exploring, creating and refining designs and moving them toward handoff. Dizzy starts with targeted revisions to approved dashboards, where editable output, protected context and explicit review are the success criteria. Both can use natural language; Dizzy is pre-launch and no head-to-head benchmark establishes superiority."
       ],
       [
         "Does joining the waitlist require a design file or microphone?",
