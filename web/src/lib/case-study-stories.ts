@@ -160,8 +160,8 @@ const stories: Record<string, CaseStudyStory> = {
     },
     dizzy: {
         title: 'Dizzy',
-        pitch: 'A standalone AI design editor in development for targeted, reviewable edits by voice or text.',
-        audience: 'Designers, founders and product teams refining existing editable UI designs.',
+        pitch: 'Dizzy is a standalone AI design editor in development, starting with targeted revisions to existing dashboards by voice or text. The goal is to preserve approved design context, review the change and keep the result editable.',
+        audience: 'Designers, founders and product teams refining approved SaaS dashboards and existing editable interfaces.',
         problem: 'A localized AI edit can unintentionally alter approved layout, typography, reusable components or colors.',
         example: 'Change a dashboard chart color while keeping its data, spacing, layout and typography unchanged.',
         built: 'The intended workflow separates a proposed change from the accepted design. Voice and text describe a scoped revision, then the designer compares the proposed result against the approved baseline.',
