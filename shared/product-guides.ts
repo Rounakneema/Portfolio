@@ -36,7 +36,7 @@ export const productGuides = [
     "slug": "ai-ui-design-tools-comparison",
     "title": "AI UI design tools compared: small revisions vs. full generation",
     "seo": "AI UI Design Tools Compared | Dizzy",
-    "excerpt": "Compare Figma Make, Google Stitch, Flowstep, UXMagic, Uizard, UX Pilot, v0, Lovable, Bolt and Framer by the work you need to complete.",
+    "excerpt": "Compare AI design tools by workflow stage: explore and generate, revise an existing dashboard, prototype interactions, or hand off working code.",
     "published": "2026-12-22"
   },
   {
