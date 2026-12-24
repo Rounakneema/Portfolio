@@ -27,7 +27,7 @@ export const projectIdentities: Record<string, ProjectIdentity> = {
   sortmail: { name: "SortMail", description: "An email triage project for identifying follow-ups and messages that need attention.", applicationCategory: 'BusinessApplication' },
   devcontext: { name: "DevContext", description: "A repository analysis and interview preparation project that links explanations back to code.", applicationCategory: 'DeveloperApplication', listing: 'https://devpost.com/software/devcontext-ai', collaborative: true },
   axiomos: { name: "AXIOM OS", description: "A local-first desktop assistant concept for recovering work context.", applicationCategory: 'BusinessApplication' },
-  dizzy: { name: "Dizzy", description: "A standalone AI design editor in development for targeted, reviewable edits by voice or text.", applicationCategory: 'MultimediaApplication', listing: 'https://devpost.com/software/dizzy-sgq386' },
+  dizzy: { name: "Dizzy", description: "Dizzy is a standalone AI design editor in development for UI/UX, graphics, presentations and brands, with element-level AI generation and editing.", applicationCategory: 'MultimediaApplication', listing: 'https://devpost.com/software/dizzy-sgq386' },
 };
 
 export const projectUrl = (slug: string) => 'https://' + slug + '.rounakneema.in/';
@@ -47,7 +47,7 @@ export function projectEntity(slug: string) {
     subjectOf: { '@type': 'WebPage', url: projectCaseStudy(slug) },
     ...credit,
     ...(listing ? { sameAs: [listing] } : {}),
-    ...(slug === 'dizzy' ? { applicationSubCategory: 'AI UI design editor', potentialAction: { '@type': 'RegisterAction', name: 'Join the free early-access waitlist', target: projectUrl(slug) + '#waitlist' } } : {}),
+    ...(slug === 'dizzy' ? { applicationSubCategory: 'All-in-one AI design editor for element-level creation and editing', potentialAction: { '@type': 'RegisterAction', name: 'Join the free early-access waitlist', target: projectUrl(slug) + '#waitlist' } } : {}),
   };
 }
 

@@ -268,8 +268,8 @@ export const projects: Project[] = [
     },
     {
         slug: 'dizzy',
-        title: 'Dizzy | AI Design Editor for Targeted UI Edits',
-        subtitle: 'Standalone AI UI design editor in development. Change one thing. Keep the rest.',
+        title: 'Dizzy | All-in-One AI Design Editor',
+        subtitle: 'All-in-one AI design workspace in development. Design anything. Control everything.',
         status: 'wip',
         category: 'Design Engineering',
         subdomain: 'dizzy.rounakneema.in',
@@ -279,9 +279,9 @@ export const projects: Project[] = [
             { text: 'REVIEWABLE EDITS', type: 'blue' },
         ],
         tech: ['TypeScript', 'Native design document', 'Voice and text intent', 'Semantic diff'],
-        challenge: 'Small AI-generated revisions can introduce unrelated layout, typography and component changes.',
-        solution: 'An in-development standalone editable design canvas for targeted voice or text revisions, with a review step before acceptance.',
-        fullDescription: 'Dizzy is a standalone AI design editor in development for targeted, reviewable edits by voice or text. Its planned workflow protects approved design context; Figma is an optional editable interchange goal rather than the required workspace.',
+        challenge: 'Generating a polished design is only the beginning; designers also need editable elements, consistent brand context and precise control through final delivery.',
+        solution: 'Dizzy is being built as an all-in-one AI design workspace for UI/UX, graphics, presentations and brand assets. Start with a brief or an existing canvas, generate editable design elements, refine individual objects with voice, text or direct edits, review changes and prepare the final design for delivery. Element-level generation and precision editing are the central product goals; the editor is pre-launch.',
+        fullDescription: 'Dizzy is a standalone AI design editor in development for UI/UX, graphics, presentations and brands, with element-level AI generation and editing. Figma is an optional interchange goal, not a required workspace.',
         bullets: [
             { label: 'Native canvas', text: 'Intended standalone editable document and conventional design controls.' },
             { label: 'Revision review', text: 'Compare candidate edits with the approved baseline before acceptance.' },

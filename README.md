@@ -27,7 +27,7 @@ The source for my engineering portfolio, writing, browser tools, and eight proje
 | SortMail | Inbox triage, summaries, and follow-up | [Read](https://rounakneema.in/projects/sortmail) | [Explore](https://sortmail.rounakneema.in/) |
 | DevContext | Evidence-backed context for code and engineering review | [Read](https://rounakneema.in/projects/devcontext) | [Explore](https://devcontext.rounakneema.in/) |
 | AXIOM OS | A local-first desktop assistant concept | [Read](https://rounakneema.in/projects/axiomos) | [Explore](https://axiomos.rounakneema.in/) |
-| Dizzy | A desktop workflow assistant concept | [Read](https://rounakneema.in/projects/dizzy) | [Explore](https://dizzy.rounakneema.in/) |
+| Dizzy | All-in-one AI design workspace with element-level generation and editing (in development) | [Read](https://rounakneema.in/projects/dizzy) | [Explore](https://dizzy.rounakneema.in/) |
 
 </details>
 

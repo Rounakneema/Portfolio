@@ -7,7 +7,7 @@ import { personId, projectEntityId, projectWebsiteId } from '../../../../shared/
 import type { Metadata } from 'next';
 
 type Props = { params: Promise<{ topic: string }> };
-const description = 'Explore Dizzy’s intended revision-first AI design workflow. Dizzy is pre-launch and in development.';
+const description = 'Dizzy is a standalone AI design editor in development for UI/UX, graphics, presentations and brands, with element-level AI generation and editing.';
 const linkTitle = (path: string) => dizzyHub.find(item => hubPath(item) === path)?.title
   ?? guidesFor('dizzy').find(guide => guidePath(guide) === path)?.title
   ?? 'Earlier architecture research';
@@ -39,7 +39,7 @@ export function createHubPage(section: HubSection) {
     const jsonLd = { '@context': 'https://schema.org', '@type': section === 'docs' ? 'TechArticle' : 'WebPage',
       '@id': url + '#page', name: page.title, description: page.description, url,
       about: { '@id': projectEntityId('dizzy') }, isPartOf: { '@id': projectWebsiteId('dizzy') },
-      author: { '@id': personId }, datePublished: '2026-12-22', ...(page.slug === 'google-stitch-vs-dizzy' ? { dateModified: '2026-12-24' } : {}) };
+      author: { '@id': personId }, datePublished: '2026-12-22', dateModified: '2026-12-24' };
     const breadcrumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Dizzy', item: dizzyOrigin + '/' }, { '@type': 'ListItem', position: 2, name: hubGroups[section], item: dizzyOrigin + '/' + section }, { '@type': 'ListItem', position: 3, name: page.title, item: url }] };
     return <main className="bg-white text-neutral-900">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd, breadcrumbs]).replace(/</g, '\\u003c') }} />
@@ -51,7 +51,7 @@ export function createHubPage(section: HubSection) {
         <p className="mb-4 text-sm font-semibold text-[#a42050]">Early-access waitlist</p>
         <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">{page.title}</h1>
         <p className="mt-5 text-lg leading-relaxed text-neutral-700">{page.description}</p>
-        <div className="mt-6 rounded-xl border border-[#ead2dd] bg-[#fff2f5] p-4 text-sm text-neutral-800">Dizzy is a standalone AI design editor in development. Its homepage shows the intended workflow, not a released editor or independently verified comparison benchmark.</div>
+        <div className="mt-6 rounded-xl border border-[#ead2dd] bg-[#fff2f5] p-4 text-sm text-neutral-800">Dizzy is an all-in-one AI design workspace in development. The intended workflow spans creation, element-level refinement and final delivery across UI/UX, graphics, presentations and branding. Illustrations are concepts, not released capabilities or independent benchmarks.</div>
         {page.slug === 'google-stitch-vs-dizzy' && <figure className="mt-8"><img src="/images/dizzy-targeted-edit.svg" width={1200} height={630} alt="Two dashboard designs with identical navigation and layout; only the chart fill changes from pink to slate." className="h-auto w-full rounded-xl border border-[#ead2dd]" /><figcaption className="mt-2 text-sm text-neutral-600">Illustrative design fixture, not a screenshot or measured competitor result.</figcaption></figure>}
         {page.comparison && <section className="mt-10">
           <h2 className="text-2xl font-semibold">Workflow comparison</h2>
@@ -62,7 +62,7 @@ export function createHubPage(section: HubSection) {
               <tbody>{page.comparison.rows.map(([criterion, competitor, dizzy]) => <tr key={criterion} className="border-t border-[#ead2dd]"><th scope="row" className="p-3 font-semibold">{criterion}</th><td className="p-3">{competitor}</td><td className="p-3">{dizzy}</td></tr>)}</tbody>
             </table>
           </div>
-          <p className="mt-3 text-sm"><a className="underline text-[#a42050]" href={page.comparison.source}>Official {page.comparison.name} reference</a>{page.slug === 'figma-make-alternative' && <> · <a className="underline text-[#a42050]" href="https://help.figma.com/hc/en-us/articles/31304485164695-Create-a-Figma-Make-file">Figma Make file creation guide</a></>}</p>
+          <p className="mt-3 text-sm"><a className="underline text-[#a42050]" href={page.comparison.source}>Official {page.comparison.name} reference</a>{page.slug === 'google-stitch-vs-dizzy' && <> · <a className="underline text-[#a42050]" href="https://blog.google/innovation-and-ai/models-and-research/google-labs/stitch-updates/">Real-time design updates</a> · <a className="underline text-[#a42050]" href="https://blog.google/innovation-and-ai/products/io-2025-tools-to-try-globally/">Original Figma and code handoff announcement</a></>}{page.slug === 'figma-make-alternative' && <> · <a className="underline text-[#a42050]" href="https://help.figma.com/hc/en-us/articles/31304485164695-Create-a-Figma-Make-file">Figma Make file creation guide</a></>}</p>
         </section>}
         {page.sections.map(([heading, body]) => <section key={heading} className="mt-10">
           <h2 className="text-2xl font-semibold tracking-tight">{heading}</h2><p className="mt-3 leading-relaxed text-neutral-700">{body}</p>

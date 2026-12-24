@@ -31,7 +31,7 @@ test('DevContext is explicitly positioned for project-based technical interview 
 test('all showcase heroes describe their search intent', () => {
   const matches = { devcontext: /interview preparation/i, revealr: /network security scanning/i,
     metromind: /AI document search/i, osa: /offline security auditing/i, sortmail: /AI email summaries/i,
-    pipelineforge: /automated CI\/CD/i, axiomos: /local-first AI/i, dizzy: /Change one thing\.[\s\S]*Keep the rest\./i };
+    pipelineforge: /automated CI\/CD/i, axiomos: /local-first AI/i, dizzy: /Design anything\.[\s\S]*Control everything\./i };
   for (const slug of expected) {
     const file = slug === 'devcontext' ? '../src/components/devcontext/DevContextHero.tsx' : '../src/app/' + slug + '/page.tsx';
     const src = readFileSync(new URL(file, import.meta.url), 'utf8');
@@ -43,7 +43,7 @@ test('all showcase heroes describe their search intent', () => {
 
 test('Dizzy shows the intended workflow without suggesting the editor is already live', () => {
   const page = readFileSync(new URL('../src/app/dizzy/page.tsx', import.meta.url), 'utf8');
-  assert.match(productCopy.dizzy.desc, /in development.*voice or text/i);
+  assert.match(productCopy.dizzy.desc, /in development.*UI\/UX.*graphics.*presentations.*brands.*element-level/i);
   const preview = readFileSync(new URL('../src/components/dizzy/DizzyDiffPreview.tsx', import.meta.url), 'utf8');
   const showcase = readFileSync(new URL('../src/components/ProductShowcase.tsx', import.meta.url), 'utf8');
   assert.match(preview, /Dashboard concept · not a live editor/);
@@ -54,6 +54,8 @@ test('Dizzy shows the intended workflow without suggesting the editor is already
   assert.ok(showcase.indexOf('{afterWorkflow}') > showcase.indexOf('How you would use it'));
   assert.ok(showcase.indexOf('{afterWorkflow}') < showcase.indexOf('id="intelligence"'));
   assert.match(page, /WAITLIST OPEN · IN DEVELOPMENT/);
+  assert.match(page, /Generate the whole design\. Edit one element\./);
+  assert.match(page, /id="design-types"/);
   assert.match(page, /href="#edit-example"/);
   assert.match(preview, /id="edit-example"/);
 });

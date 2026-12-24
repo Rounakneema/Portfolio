@@ -47,7 +47,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const map: MetadataRoute.Sitemap = [
     {
       url: subdomain === 'dizzy' ? dizzyUrl : baseUrl + '/',
-      ...(subdomain === 'dizzy' ? { lastModified: '2026-12-22' } : {}),
+      ...(subdomain === 'dizzy' ? { lastModified: '2026-12-24' } : {}),
       changeFrequency: 'weekly',
       priority: 1,
     }
@@ -64,11 +64,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const guides = guidesFor(subdomain);
   if (guides.length) {
     map.push({ url: baseUrl + '/blog' });
-    for (const guide of guides) map.push({ url: baseUrl + guidePath(guide), ...('published' in guide ? { lastModified: guide.published } : guide.slug === 'edit-existing-design-with-ai' ? { lastModified: '2026-12-22' } : {}) });
+    for (const guide of guides) map.push({ url: baseUrl + guidePath(guide), ...(subdomain === 'dizzy' ? { lastModified: '2026-12-24' } : 'published' in guide ? { lastModified: guide.published } : {}) });
   }
   if (subdomain === 'dizzy') {
-    for (const section of ['features', 'compare', 'use-cases']) map.push({ url: baseUrl + '/' + section, lastModified: '2026-12-22' });
-    for (const page of dizzyHub) map.push({ url: baseUrl + hubPath(page), lastModified: '2026-12-22' });
+    for (const section of ['features', 'compare', 'use-cases']) map.push({ url: baseUrl + '/' + section, lastModified: '2026-12-24' });
+    for (const page of dizzyHub) map.push({ url: baseUrl + hubPath(page), lastModified: '2026-12-24' });
   }
   return map;
 }

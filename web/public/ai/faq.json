@@ -636,11 +636,11 @@
     },
     {
       "@type": "Question",
-      "name": "What is Dizzy and how does it turn voice into UI designs?",
+      "name": "What is Dizzy?",
       "category": "About the Project",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Dizzy is an interface design agent that translates natural speech into native, editable Figma Auto-Layout components. Instead of clicking through menus or drawing frames manually, you speak your layout requirements. The AST parser compiles your phrases into structured node trees and applies them directly to your active Figma canvas."
+        "text": "Dizzy is a standalone AI design editor in development for UI/UX, graphics, presentations and brands, with element-level AI generation and editing."
       }
     },
     {
@@ -649,7 +649,7 @@
       "category": "Benefits & Differentiation",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Screenshot-to-code tools generate flat code from images, while image generators produce non-editable bitmaps. Dizzy works bidirectionally inside Figma. It manipulates native Auto-Layout frames, binds published design system tokens, and preserves component variant hierarchies without detaching instances."
+        "text": "Dizzy aims to generate structured, separately editable design elements and refine them throughout the design lifecycle rather than constrain output to a flattened image or code. This remains a development goal."
       }
     },
     {
@@ -658,52 +658,52 @@
       "category": "Features & Use Cases",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Dizzy inspects your active document's Figma Variables, Styles, and published team libraries. When generating or editing UI elements, it binds colors, typography scales, border radii, and spacing tokens from your existing design system, preventing rogue hex codes."
+        "text": "Preservation of components, styles and token bindings is an engineering goal; specific support is not yet independently qualified."
       }
     },
     {
       "@type": "Question",
-      "name": "How does Dizzy connect to Figma with sub-180ms latency?",
+      "name": "Does Dizzy require Figma?",
       "category": "How It Works",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Dizzy connects to Figma via a local WebSocket bridge using the Figma Plugin API. Voice activity detection processes the speech stream locally, the semantic command buffer generates numeric JSON diffs, and the WebSocket server pushes the mutation to the Figma canvas in real time."
+        "text": "No. The intended workspace is a standalone editor. Earlier Figma bridge work is historical; editable Figma interchange remains unqualified."
       }
     },
     {
       "@type": "Question",
-      "name": "How does Dizzy maintain context memory across iterative voice prompts?",
+      "name": "How will Dizzy maintain context memory?",
       "category": "How It Works",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Dizzy maintains an in-memory document state buffer that tracks previously edited frames, brand colors, component aliases, and active design decisions. You can say 'make the secondary button larger' or 'revert the navbar padding' and Dizzy correctly resolves the contextual reference."
+        "text": "The planned workflow uses current native document context and explicit preservation boundaries, with revision-scoped proposals. Reliability is under qualification."
       }
     },
     {
       "@type": "Question",
-      "name": "Does Dizzy send private Figma canvas data to external cloud servers?",
+      "name": "Does Dizzy send private design data to external servers?",
       "category": "Trust & Security",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Dizzy runs its document synchronization bridge locally over localhost WebSockets. Your proprietary design files, layer trees, and brand tokens remain inside your local environment and active Figma session."
+        "text": "The production data-processing model has not been published. Do not upload sensitive design files based on the historical local Figma bridge."
       }
     },
     {
       "@type": "Question",
-      "name": "What are the technical requirements for running Dizzy with Figma?",
+      "name": "What are the technical requirements for Dizzy?",
       "category": "Trust & Security",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Dizzy requires the desktop version of Figma with the local Dizzy plugin manifest installed, alongside the lightweight local Python speech daemon running on macOS or Windows with microphone permissions enabled."
+        "text": "The standalone editor is pre-launch; supported environments and requirements are not announced."
       }
     },
     {
       "@type": "Question",
-      "name": "Is Dizzy a commercial SaaS product or an engineering showcase?",
+      "name": "Is Dizzy available commercially?",
       "category": "Access & Showcase Status",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Dizzy is an engineering showcase project created by Rounak Neema to demonstrate advanced voice-to-canvas AST compilation and real-time Figma MCP tooling. It is not a commercial SaaS product looking for retail subscribers."
+        "text": "Dizzy is an engineering project in development. The free early-access waitlist is open; editor release and pricing are not announced."
       }
     },
     {
@@ -721,7 +721,7 @@
       "category": "Target Audience",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Product designers, design systems engineers, and frontend developers who want to eliminate repetitive Auto-Layout clicking and prototype complex interface layouts at the speed of speech."
+        "text": "Designers, product teams, founders, marketers and creators making interfaces, graphics, presentations and brand assets."
       }
     }
   ]

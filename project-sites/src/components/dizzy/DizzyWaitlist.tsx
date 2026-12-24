@@ -5,6 +5,10 @@ import { useRef, useState, type FormEvent } from 'react';
 const fallbackEmail = 'mailto:rounakneema414@gmail.com?subject=Dizzy%20waitlist%20request&body=I%20would%20like%20to%20receive%20a%20Dizzy%20early-access%20invitation%20and%20related%20launch%20updates%20at%20this%20email%20address.';
 const formUrl = 'https://formsubmit.co/ajax/rounakneema414@gmail.com';
 const useCases = {
+  ui_ux: 'Designing websites and apps',
+  graphics: 'Creating posters and graphics',
+  presentations: 'Creating presentations and pitch decks',
+  brand: 'Building a brand identity',
   prototype: 'Prototyping a new product',
   design_system: 'Working with a design system',
   client_work: 'Designing for clients',

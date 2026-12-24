@@ -24,7 +24,7 @@ export default function DizzyArchitecturePage() {
         <nav className="mb-10 flex flex-wrap gap-4 text-sm font-semibold text-[#a42050] underline underline-offset-4" aria-label="Current standalone editor research">
           <a href="https://dizzy.rounakneema.in/docs/ast-ui-diffing">Semantic UI diffing</a>
           <a href="https://dizzy.rounakneema.in/docs/project-context-memory">Project context memory</a>
-          <a href="https://dizzy.rounakneema.in/">Current product direction</a>
+          <a href="https://dizzy.rounakneema.in/">Current product direction: all-in-one AI design</a>
         </nav>
 
         {/* Diagram Section */}

@@ -7,7 +7,7 @@ export const productGuides = [
     "slug": "edit-existing-design-with-ai",
     "title": "How to edit an existing design with AI without changing the rest",
     "seo": "Edit an Existing Design with AI | Dizzy",
-    "excerpt": "A practical test for targeted UI editing: ask for one change, protect approved components and brand styles, and inspect the result."
+    "excerpt": "Learn how to preserve editable elements across screens, posters, slides and branding while changing one selected object."
   },
   {
     "project": "dizzy",
@@ -16,7 +16,7 @@ export const productGuides = [
     "slug": "choose-ai-ui-design-editor",
     "title": "How to choose an AI UI design editor in 2026",
     "seo": "How to Choose an AI UI Design Editor | Dizzy",
-    "excerpt": "Compare standalone design canvases, wireframe generators, and app builders by editable output, project context, and the cost of making a small change.",
+    "excerpt": "Evaluate AI design tools from blank-canvas generation to editable layers, iteration, design systems and final handoff.",
     "published": "2026-12-22"
   },
   {
@@ -24,9 +24,9 @@ export const productGuides = [
     "name": "Dizzy",
     "kind": "Workflow",
     "slug": "voice-and-text-ui-design",
-    "title": "Voice and text UI design: how to speak a precise edit",
-    "seo": "Voice and Text UI Design Workflows | Dizzy",
-    "excerpt": "Use natural language to describe the target, requested change, and what should stay untouched in an editable interface.",
+    "title": "Voice and text AI design: from creative brief to precise edit",
+    "seo": "Voice and Text AI Design Workflows | Dizzy",
+    "excerpt": "Use voice or text to create a design from scratch, then select and edit individual elements without disturbing the rest.",
     "published": "2026-12-22"
   },
   {
@@ -34,9 +34,9 @@ export const productGuides = [
     "name": "Dizzy",
     "kind": "Comparison",
     "slug": "ai-ui-design-tools-comparison",
-    "title": "AI UI design tools compared: small revisions vs. full generation",
-    "seo": "AI UI Design Tools Compared | Dizzy",
-    "excerpt": "Compare Figma Make, Google Stitch, Flowstep, UXMagic, Uizard, UX Pilot, v0, Lovable, Bolt and Framer by the work you need to complete.",
+    "title": "AI design tools compared: generation, editing and handoff",
+    "seo": "AI Design Tools Compared | Dizzy",
+    "excerpt": "Compare design workflows from initial creation through element-level refinement, prototyping and final delivery.",
     "published": "2026-12-22"
   },
   {
@@ -44,9 +44,9 @@ export const productGuides = [
     "name": "Dizzy",
     "kind": "Use case",
     "slug": "rapid-ui-iteration-product-teams",
-    "title": "Rapid UI iteration for designers, founders and product managers",
+    "title": "From idea to handoff: AI design for product teams",
     "seo": "Rapid UI Iteration for Product Teams | Dizzy",
-    "excerpt": "Turn design feedback into clear revisions for dashboards, wireframes, app screens and pitch-ready mockups without unnecessary redesign.",
+    "excerpt": "Create new product concepts, refine existing screens, and prepare launch graphics or pitch slides with consistent editable elements.",
     "published": "2026-12-22"
   },
   {
@@ -54,9 +54,9 @@ export const productGuides = [
     "name": "Dizzy",
     "kind": "Guide",
     "slug": "design-system-aware-ai-ui-editing",
-    "title": "How to keep design tokens and components consistent with AI",
+    "title": "How to keep design tokens and brand elements consistent with AI",
     "seo": "Design System-Aware AI Editing | Dizzy",
-    "excerpt": "Learn what to check when AI revises a UI that already uses brand guidelines, typography, spacing tokens and reusable components.",
+    "excerpt": "Test whether generated interfaces, graphics and presentations preserve shared typography, colors, spacing and reusable components.",
     "published": "2026-12-22"
   },
   {
@@ -64,10 +64,40 @@ export const productGuides = [
     "name": "Dizzy",
     "kind": "Technical guide",
     "slug": "semantic-ui-diff-review",
-    "title": "Semantic UI diffs vs. screen regeneration: reviewing AI edits",
-    "seo": "Semantic UI Diff Review | Dizzy",
-    "excerpt": "Understand how a reviewable AI edit can be evaluated by changed properties, protected layout, editable layers and safe acceptance.",
+    "title": "Semantic design diffs: reviewing individual AI-generated edits",
+    "seo": "Semantic Design Diff Review | Dizzy",
+    "excerpt": "Understand how element-level changes can be evaluated by changed properties, protected content, editable layers and safe acceptance.",
     "published": "2026-12-22"
+  },
+  {
+    "project": "dizzy",
+    "name": "Dizzy",
+    "kind": "Guide",
+    "slug": "ai-poster-and-graphic-design",
+    "title": "AI poster and graphic design with editable elements",
+    "seo": "AI Poster & Graphic Design | Dizzy",
+    "excerpt": "From concept and typography to individual image and layout edits.",
+    "published": "2026-12-24"
+  },
+  {
+    "project": "dizzy",
+    "name": "Dizzy",
+    "kind": "Guide",
+    "slug": "ai-presentation-design",
+    "title": "AI presentation design from outline to editable slides",
+    "seo": "AI Presentation Design | Dizzy",
+    "excerpt": "Create a cohesive deck and refine individual slide elements.",
+    "published": "2026-12-24"
+  },
+  {
+    "project": "dizzy",
+    "name": "Dizzy",
+    "kind": "Guide",
+    "slug": "ai-brand-design-workflow",
+    "title": "AI brand design: from identity to consistent assets",
+    "seo": "AI Brand Design Workflow | Dizzy",
+    "excerpt": "Use a shared identity across UI, posters, decks and marketing graphics.",
+    "published": "2026-12-24"
   },
   {
     "project": "devcontext",

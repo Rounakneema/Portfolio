@@ -23,8 +23,12 @@ export const guideCopy = {
         "Compare the proposed screen to the original and ask what changed. Prefer a workflow that shows the difference, lets you reject it, and preserves the approved baseline. If you rely on undo or version history, verify a round trip before trusting the tool with a production design."
       ],
       [
+        "Apply the same test across design formats",
+        "On a poster, change the headline without shifting the image or footer. On a slide, change one chart label without altering the data. Start with editable layers and inspect the unchanged objects after accepting the proposal."
+      ],
+      [
         "Where Dizzy is headed",
-        "Dizzy is being built as a standalone design editor that accepts voice and text. The goal is to show the requested change and protect the parts of the design you named. Editable Figma interchange is a goal, not a confirmed release feature. This example is an acceptance test, not a benchmark or a live demo."
+        "Dizzy is being built as a standalone, all-in-one AI design workspace for UI/UX, graphics, presentations and brand assets. Start from a brief, generate editable elements, refine individual objects by voice, text or direct editing, and prepare the final design for handoff. Dizzy is pre-launch and in development; element-level generation and protected edits are goals, not released capabilities."
       ]
     ],
     "sources": [
@@ -55,8 +59,12 @@ export const guideCopy = {
         "An export to editable layers is different from exporting HTML or React. Open the exported file, inspect text, spacing and component structure, and make a small edit. Test code output by building it, checking accessibility, and reviewing changes in Git. Ask whether the tool supports the artifact that your team actually needs."
       ],
       [
-        "Where Dizzy fits",
-        "Dizzy is a standalone AI UI design editor in development for revisions by voice or text. Its planned workflow centers on a reviewable proposed edit and protected design context. Join the free waitlist if this workflow matters to you; do not treat the concept as an available free UI generator, a fastest-tool benchmark, or verified code/Figma export."
+        "Evaluate the complete design lifecycle",
+        "Ask each tool to generate several screens from a brief, refine a selected element, reuse a component, and export the final result. Record the amount of manual correction and the supported handoff format."
+      ],
+      [
+        "Where Dizzy is headed",
+        "Dizzy is being built as a standalone, all-in-one AI design workspace for UI/UX, graphics, presentations and brand assets. Start from a brief, generate editable elements, refine individual objects by voice, text or direct editing, and prepare the final design for handoff. Dizzy is pre-launch and in development; element-level generation and protected edits are goals, not released capabilities."
       ]
     ],
     "sources": [],
@@ -82,8 +90,12 @@ export const guideCopy = {
         "Read the proposed change, compare it with the original design, and reject unexpected changes before they reach the approved version. If a tool supports undo or version history, verify that an undo restores the previous state. Voice and text should lead to the same review process."
       ],
       [
-        "Dizzy’s planned conversational workflow",
-        "Dizzy is in development as a standalone editable canvas that accepts both voice and text. It aims to make specific changes rather than turn spoken commands into an unreviewed redesign. The public site shows a concept and invites early-access interest; an operational hands-free editor has not been released."
+        "Use a broad prompt followed by a bounded prompt",
+        "Start with “Create a launch poster with an editorial layout, warm palette and bold headline.” After reviewing the result, select the headline and ask for shorter copy without changing the background or image position."
+      ],
+      [
+        "Where Dizzy is headed",
+        "Dizzy is being built as a standalone, all-in-one AI design workspace for UI/UX, graphics, presentations and brand assets. Start from a brief, generate editable elements, refine individual objects by voice, text or direct editing, and prepare the final design for handoff. Dizzy is pre-launch and in development; element-level generation and protected edits are goals, not released capabilities."
       ]
     ],
     "sources": [],
@@ -92,10 +104,6 @@ export const guideCopy = {
   },
   "ai-ui-design-tools-comparison": {
     "sections": [
-      [
-        "Figma Make vs Google Stitch vs Dizzy",
-        "Figma Make is documented as a prompt-driven way to turn ideas and existing designs into interactive apps, including direct preview and code edits. Google Stitch is described as an AI-native canvas for creating and iterating on high-fidelity interfaces. Dizzy's intended focus is a standalone canvas with bounded revisions and explicit review before acceptance. Dizzy remains pre-launch; this comparison is about documented workflows, not measured superiority."
-      ],
       [
         "Flowstep, UXMagic, Uizard and UX Pilot",
         "Flowstep documents generating and refining screens on its canvas and exporting to Figma or code. UXMagic describes editable screens, project-level theme tokens, and Figma and code export. Uizard's Autodesigner supports component-level prompt edits and editable prototypes. UX Pilot offers generated wireframes and screens, design-system support, and Figma/code handoff. These tools already address parts of the iterative workflow, so test the actual preservation of your chosen components rather than assuming any competitor always regenerates an entire screen."
@@ -110,7 +118,15 @@ export const guideCopy = {
       ],
       [
         "Which alternative should you choose?",
-        "Choose a UI generation tool for exploring multiple directions; a design canvas for editing approved layouts; or an application builder when working code is the deliverable. Dizzy intends to serve the second workflow, without requiring Figma as its primary workspace. Its promised native editing and optional editable interchange still require qualification. There is no independent basis yet to rank Dizzy the best or fastest of these products."
+        "Choose a UI generation tool for exploring multiple directions; a design canvas for editing approved layouts; or an application builder when working code is the deliverable. Dizzy aims to support the full creation-to-handoff workflow. Its promised native editing and optional editable interchange still require qualification. There is no independent basis yet to rank Dizzy the best or fastest of these products."
+      ],
+      [
+        "Compare across creative formats",
+        "Google Stitch focuses on UI design, Figma Design offers professional editable design tools, Canva supports graphic and presentation creation, and Gamma focuses on presentations and documents. Use the same output brief and inspect editing control, brand consistency and export options rather than assuming any tool cannot edit elements."
+      ],
+      [
+        "Where Dizzy is headed",
+        "Dizzy is being built as a standalone, all-in-one AI design workspace for UI/UX, graphics, presentations and brand assets. Start from a brief, generate editable elements, refine individual objects by voice, text or direct editing, and prepare the final design for handoff. Dizzy is pre-launch and in development; element-level generation and protected edits are goals, not released capabilities."
       ]
     ],
     "sources": [
@@ -153,6 +169,18 @@ export const guideCopy = {
       [
         "Framer AI",
         "https://www.framer.com/ai/"
+      ],
+      [
+        "Figma Design",
+        "https://www.figma.com/design/"
+      ],
+      [
+        "Canva Magic Design",
+        "https://www.canva.com/magic-design/"
+      ],
+      [
+        "Gamma presentations",
+        "https://gamma.app/products/presentations"
       ]
     ],
     "cta": "/#waitlist",
@@ -177,8 +205,12 @@ export const guideCopy = {
         "Identify affected components and responsive constraints, then check the change at mobile and desktop widths. When code is the next step, include a description of the design delta and confirm token usage before migrating it. Avoid promising production-ready code when your tool only produces design layers."
       ],
       [
+        "Extend the product design beyond the screen",
+        "Generate an onboarding flow, then reuse its brand colors and typography in a launch poster and a pitch deck. Treat each artifact as independently editable; verify component reuse and export formats."
+      ],
+      [
         "Where Dizzy is headed",
-        "Dizzy is in development as an editable AI canvas for this revision-first workflow across voice and text requests. Its free waitlist is for early-access updates, not immediate access to a collaborative production editor. Try the before-and-after illustration on the homepage to understand the planned interaction."
+        "Dizzy is being built as a standalone, all-in-one AI design workspace for UI/UX, graphics, presentations and brand assets. Start from a brief, generate editable elements, refine individual objects by voice, text or direct editing, and prepare the final design for handoff. Dizzy is pre-launch and in development; element-level generation and protected edits are goals, not released capabilities."
       ]
     ],
     "sources": [],
@@ -204,8 +236,12 @@ export const guideCopy = {
         "Use a before-and-after comparison to identify changed properties and inspect protected items. A visual comparison catches obvious drift; native layer structure and variable bindings need additional checks. Reopen exported artifacts before relying on Figma import or code handoff."
       ],
       [
-        "Dizzy's design system direction",
-        "Dizzy aims to preserve layout, brand styles, components and design context while proposing localized edits. It is still in development; the full professional editor, native identity preservation, and editable Figma interoperability have not yet been independently qualified. This is a candidate validation checklist, not a feature guarantee."
+        "Carry the brand across formats",
+        "Use a palette, type scale and logo treatment to create a website concept, poster and deck. Check that each output follows the same rules, and verify that changing one element does not unexpectedly override the others."
+      ],
+      [
+        "Where Dizzy is headed",
+        "Dizzy is being built as a standalone, all-in-one AI design workspace for UI/UX, graphics, presentations and brand assets. Start from a brief, generate editable elements, refine individual objects by voice, text or direct editing, and prepare the final design for handoff. Dizzy is pre-launch and in development; element-level generation and protected edits are goals, not released capabilities."
       ]
     ],
     "sources": [],
@@ -231,8 +267,12 @@ export const guideCopy = {
         "Create two frames with a shared master component, local overrides, a text node, design variables and an image. Request a localized change and check the intended object, untouched siblings, protected world positions, component bindings, and render output. Reopen the accepted native file and verify the result. Repeat the test for reject, undo and redo."
       ],
       [
-        "Dizzy’s research direction",
-        "The intended editor accepts voice or text and aims for targeted, reviewable edits. The engineering work is still in development, including qualification of native object identity and editable export. This guide describes evaluation principles and acceptance criteria, not an assertion that the production editor already implements them."
+        "Use diffs after generation as well as revision",
+        "A blank canvas needs new objects; a revision needs scoped changes to existing objects. Review the object additions, deletions and property updates separately. For slides and graphics, apply the same distinction to text, images, shapes and charts."
+      ],
+      [
+        "Where Dizzy is headed",
+        "Dizzy is being built as a standalone, all-in-one AI design workspace for UI/UX, graphics, presentations and brand assets. Start from a brief, generate editable elements, refine individual objects by voice, text or direct editing, and prepare the final design for handoff. Dizzy is pre-launch and in development; element-level generation and protected edits are goals, not released capabilities."
       ]
     ],
     "sources": [],
@@ -363,5 +403,86 @@ export const guideCopy = {
     "sources": [],
     "cta": "/",
     "ctaText": "Explore Revealr"
+  },
+  "ai-poster-and-graphic-design": {
+    "sections": [
+      [
+        "Start with a poster brief",
+        "Specify audience, format, hierarchy, dimensions, colors and required copy. Generate a design direction, not a finished image you cannot change."
+      ],
+      [
+        "Inspect the generated elements",
+        "Check whether the headline, photo, logo, supporting copy and shapes are individually selectable, movable and editable."
+      ],
+      [
+        "Refine one thing at a time",
+        "Replace a supporting image, then adjust the headline. Verify that the footer, logo placement and color palette stay as approved."
+      ],
+      [
+        "Prepare final delivery",
+        "Check the print dimensions, legibility, contrast and appropriate export format. A social graphic and print poster require different delivery checks."
+      ],
+      [
+        "Where Dizzy is headed",
+        "Dizzy is being built as a standalone, all-in-one AI design workspace for UI/UX, graphics, presentations and brand assets. Start from a brief, generate editable elements, refine individual objects by voice, text or direct editing, and prepare the final design for handoff. Dizzy is pre-launch and in development; element-level generation and protected edits are goals, not released capabilities."
+      ]
+    ],
+    "sources": [],
+    "cta": "/#waitlist",
+    "ctaText": "Join the free waitlist"
+  },
+  "ai-presentation-design": {
+    "sections": [
+      [
+        "Define the story",
+        "Specify audience, purpose, key arguments and slide sequence before generating slides."
+      ],
+      [
+        "Generate editable slide elements",
+        "Inspect text, shapes, charts and imagery separately. Every slide should remain usable for further refinement."
+      ],
+      [
+        "Refine an individual slide",
+        "Select a title or chart and change only that element. Check other slides and shared theme styles."
+      ],
+      [
+        "Review and export",
+        "Check reading order, evidence, accessibility and whether the required editable or presentation format is supported."
+      ],
+      [
+        "Where Dizzy is headed",
+        "Dizzy is being built as a standalone, all-in-one AI design workspace for UI/UX, graphics, presentations and brand assets. Start from a brief, generate editable elements, refine individual objects by voice, text or direct editing, and prepare the final design for handoff. Dizzy is pre-launch and in development; element-level generation and protected edits are goals, not released capabilities."
+      ]
+    ],
+    "sources": [],
+    "cta": "/#waitlist",
+    "ctaText": "Join the free waitlist"
+  },
+  "ai-brand-design-workflow": {
+    "sections": [
+      [
+        "Define the identity",
+        "Specify audience, positioning, palette, typography and logo treatment. Establish usage constraints before generation."
+      ],
+      [
+        "Create a family of assets",
+        "Use the same identity to create a website, launch graphic and presentation. Keep elements editable rather than treating each as an unrelated image."
+      ],
+      [
+        "Control individual changes",
+        "Adjust a social campaign headline while retaining the logo, palette and typography. Review shared style changes separately."
+      ],
+      [
+        "Prepare final assets",
+        "Check readable typography, dimensions, brand consistency and file-format requirements before delivery."
+      ],
+      [
+        "Where Dizzy is headed",
+        "Dizzy is being built as a standalone, all-in-one AI design workspace for UI/UX, graphics, presentations and brand assets. Start from a brief, generate editable elements, refine individual objects by voice, text or direct editing, and prepare the final design for handoff. Dizzy is pre-launch and in development; element-level generation and protected edits are goals, not released capabilities."
+      ]
+    ],
+    "sources": [],
+    "cta": "/#waitlist",
+    "ctaText": "Join the free waitlist"
   }
 } as const;

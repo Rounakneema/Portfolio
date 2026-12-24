@@ -32,7 +32,7 @@ test('Dizzy uses clean public paths and keeps project-scoped preview links', () 
     const nav = projectNavigation('dizzy', prefix);
     assert.equal(nav.overview, overview);
     assert.deepEqual(nav.projectLinks.map(item => item.href), [
-      overview, overview + '#under-the-hood', ...dizzyReferencePaths.map(path => prefix + '/' + path), prefix + '/blog', overview + '#faq',
+      overview, overview + '#under-the-hood', ...dizzyReferencePaths.map(path => prefix + '/' + path), prefix + '/compare', prefix + '/use-cases', prefix + '/blog', overview + '#faq',
     ]);
     assert.equal(nav.sections.at(-1).href, overview + '#waitlist');
   }
