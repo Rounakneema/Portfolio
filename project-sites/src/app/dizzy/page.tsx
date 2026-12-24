@@ -54,7 +54,42 @@ export default async function DizzyPage() {
             <p className="mt-3 text-sm text-neutral-600">Early access only. Free to join; no payment or design file needed.</p>
           </div>
 
-          <DizzyDiffPreview />
+          <div className="lg:col-span-7 rounded-2xl border border-[#ead2dd] bg-white p-4 sm:p-6 shadow-sm">
+            <div className="flex items-center justify-between border-b border-neutral-200 pb-3 mb-4">
+              <span className="text-sm font-semibold">One design workspace</span>
+              <span className="text-xs text-neutral-500">Concept illustration</span>
+            </div>
+            <div className="grid grid-cols-2 gap-3 sm:gap-4">
+              <div className="rounded-xl bg-[#f3effa] p-3 sm:p-4">
+                <div className="rounded-lg bg-white shadow-sm p-3">
+                  <div className="h-2 w-1/3 rounded bg-violet-800"/>
+                  <div className="mt-3 h-3 w-3/4 rounded bg-neutral-800"/>
+                  <div className="mt-2 h-8 rounded bg-violet-100"/>
+                  <div className="mt-2 flex gap-1"><div className="h-6 flex-1 rounded bg-violet-200"/><div className="h-6 flex-1 rounded bg-violet-100"/></div>
+                </div>
+                <p className="mt-2 text-xs font-medium text-neutral-700">Interface</p>
+              </div>
+              <div className="rounded-xl bg-[#fae9df] p-3 sm:p-4">
+                <div className="mx-auto w-3/4 bg-[#df4b30] p-3 shadow-sm text-white min-h-28">
+                  <div className="text-[10px] font-medium">FORM &amp; FIELD</div>
+                  <div className="mt-3 text-lg sm:text-2xl font-black leading-none ring-2 ring-white ring-offset-2 ring-offset-[#df4b30]">MAKE IT<br/>LOUD.</div>
+                </div>
+                <p className="mt-2 text-xs font-medium text-neutral-700">Poster</p>
+              </div>
+              <div className="rounded-xl bg-[#e6f0e9] p-3 sm:p-4">
+                <div className="bg-[#21463b] text-white rounded-md p-3 shadow-sm">
+                  <p className="text-sm sm:text-lg font-bold leading-tight">The next<br/>chapter.</p>
+                  <div className="mt-2 h-1 w-1/2 bg-emerald-300"/>
+                </div>
+                <p className="mt-2 text-xs font-medium text-neutral-700">Presentation</p>
+              </div>
+              <div className="rounded-xl bg-[#f4e8ef] p-3 sm:p-4">
+                <div className="bg-white rounded-md p-3 shadow-sm"><div className="text-xl sm:text-2xl font-black text-[#a42050]">Forma.</div><div className="mt-2 flex gap-1"><span className="h-5 w-5 rounded-full bg-[#a42050]"/><span className="h-5 w-5 rounded-full bg-[#e6a5c0]"/><span className="h-5 w-5 rounded-full bg-[#34313a]"/></div></div>
+                <p className="mt-2 text-xs font-medium text-neutral-700">Brand identity</p>
+              </div>
+            </div>
+            <p className="mt-4 text-sm text-neutral-600">The selected headline illustrates the intended element-level editing model. Not a released editor screenshot.</p>
+          </div>
         </div>
         </div>
       </section>
@@ -87,6 +122,7 @@ export default async function DizzyPage() {
           <a href={prefix + '/features/element-level-ai-design'} className="mt-4 inline-block font-semibold text-[#a42050] underline">Explore element-level AI design</a>
         </div>
       </section>
+      <section aria-label="Element-level editing example" className="mx-auto max-w-[1400px] px-6 md:px-10 pb-12"><div className="grid gap-8 lg:grid-cols-12 items-center"><div className="lg:col-span-5"><h2 className="text-3xl md:text-4xl font-bold tracking-tight">Change one thing. Keep the rest.</h2><p className="mt-4 text-neutral-700 max-w-md">A dashboard chart is one example of the same precision editing goal for interfaces, posters, slides and brands.</p></div><DizzyDiffPreview /></div></section>
       <ProductShowcase slug="dizzy" afterWorkflow={<DizzyWaitlist />} />
     </div>
   );
