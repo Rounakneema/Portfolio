@@ -31,7 +31,7 @@ export default function DizzyPage() {
             </h1>
 
             <p className="text-neutral-700 text-base sm:text-lg leading-relaxed max-w-md mb-7">
-              Dizzy is a standalone AI design editor in development. Request targeted UI edits by voice or text, review the proposal, and keep the parts of your design you already approved.
+              Already have a dashboard design? Tell Dizzy what to change by voice or text, review the proposal, and keep the approved layout, components and styles intact. Dizzy is a standalone design editor in development.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
@@ -56,6 +56,15 @@ export default function DizzyPage() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-[1400px] px-6 md:px-10 py-12 border-b border-[#ead2dd]">
+        <h2 className="text-3xl font-bold tracking-tight">From the first idea to the approved edit</h2>
+        <div className="mt-6 grid gap-6 md:grid-cols-3">
+          <div><h3 className="font-semibold">Explore</h3><p className="mt-2 text-neutral-700">Generate directions, compare layouts and prototype flows with a design canvas such as Google Stitch.</p></div>
+          <div className="rounded-xl border border-[#ead2dd] bg-[#fff2f5] p-5"><h3 className="font-semibold text-[#a42050]">Revise with Dizzy (pre-launch)</h3><p className="mt-2 text-neutral-700">Start from an existing dashboard. Specify one change and what must stay. Review the proposed delta and check that the result remains editable.</p></div>
+          <div><h3 className="font-semibold">Hand off</h3><p className="mt-2 text-neutral-700">Use the approved design as the basis for implementation. Check the actual export format and editable structure before handoff.</p></div>
+        </div>
+        <a className="mt-6 inline-block font-semibold text-[#a42050] underline" href="https://dizzy.rounakneema.in/compare/google-stitch-vs-dizzy">Compare Google Stitch and Dizzy by workflow stage</a>
+      </section>
       <ProductShowcase slug="dizzy" afterWorkflow={<DizzyWaitlist />} />
     </div>
   );
