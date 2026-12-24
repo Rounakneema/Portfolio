@@ -12,7 +12,7 @@ That’s a small request when you’re sitting next to the designer. Give it to 
 *Disclosure: I’m building Dizzy. This piece compares the documented workflows of Figma Make, Google Stitch, and v0 with the workflow I want to test in Dizzy. It’s not a hands-on benchmark. Dizzy is pre-launch.*
 
 - **Figma Make:** For a working prototype. If the handoff is a Figma Design file, check how the copied layers fit the existing file.
-- **Google Stitch:** For exploring and revising directions on a design canvas. Check whether the chosen direction preserves the structure you need.
+- **Google Stitch:** For exploring and refining designs, connected prototypes, design-system context and handoff. Check whether the chosen direction preserves the structure you need.
 - **v0:** For a working web app and its code. Test the flow and review what changed.
 - **Dizzy (pre-launch):** For testing spoken revisions on existing dashboards. The test is whether the result stays editable and the parts you asked to keep stay intact.
 
@@ -22,7 +22,7 @@ Does someone find Billing inside Settings, open an invoice, and get back to thei
 
 ## Google Stitch: when I’m still deciding what to design
 
-[Google Stitch](https://blog.google/innovation-and-ai/models-and-research/google-labs/stitch-updates/) supports text and voice input and can work from existing design context. If the team isn’t sure Billing belongs in Settings at all, I’d use a design canvas to put several directions side by side and compare how quickly users can find it. That’s a different job from the one in the opening brief, where the decision is made and the rest of the screen should stay put.
+[Google Stitch](https://blog.google/innovation-and-ai/models-and-research/google-labs/stitch-updates/) supports text and speech, images and existing code or design context. Google’s [March announcement](https://blog.google/innovation-and-ai/models-and-research/google-labs/stitch-ai-ui-design/) describes connected screens, DESIGN.md and MCP integration; its [original launch](https://blog.google/innovation-and-ai/products/io-2025-tools-to-try-globally/) documented Figma and HTML/CSS exports. Assess actual user journeys, editable structure and current access terms rather than visual polish alone. If the team isn’t sure Billing belongs in Settings at all, I’d use a design canvas to put several directions side by side and compare how quickly users can find it. That’s a different job from the one in the opening brief, where the decision is made and the rest of the screen should stay put.
 
 ## v0: when the next handoff is code
 
