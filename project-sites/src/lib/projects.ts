@@ -298,7 +298,7 @@ export const projects: Project[] = [
     {
         slug: 'dizzy',
         title: "Dizzy",
-        subtitle: "Dizzy is an in-development AI-native design editor. Describe design changes by voice or text, review targeted edits, and preserve design intent and brand context.",
+        subtitle: "Dizzy is a standalone AI design editor in development, starting with targeted revisions to existing dashboards by voice or text. The goal is to preserve approved design context, review the change and keep the result editable.",
         status: 'wip',
         category: 'Design Engineering',
         subdomain: 'dizzy.rounakneema.in',
@@ -309,8 +309,8 @@ export const projects: Project[] = [
         ],
         tech: ['TypeScript', 'Native design document', 'Semantic diff', 'Voice and text intent'],
         challenge: "Generative tools can produce attractive mockups, but a small revision can unexpectedly change layout, fonts or components. Designers need the ability to change precisely what they asked for and review what remains untouched.",
-        solution: "Dizzy is being developed as a standalone AI-native professional design workspace. The goal is to let you create and edit designs using both conventional design controls and voice or text instructions, without rebuilding everything to make a small change.",
-        fullDescription: "Dizzy is being developed as a standalone AI-native professional design workspace. The goal is to let you create and edit designs using both conventional design controls and voice or text instructions, without rebuilding everything to make a small change.",
+        solution: "Dizzy is built around the revision stage of the UI prompt workflow: after a dashboard direction is approved, specify the change and what must stay, review the proposed edit, then continue with an editable design. This is the initial use case for a broader standalone professional editor.",
+        fullDescription: "Dizzy is built around the revision stage of the UI prompt workflow: after a dashboard direction is approved, specify the change and what must stay, review the proposed edit, then continue with an editable design. This is the initial use case for a broader standalone professional editor.",
         bullets: [
             { label: 'Native Editable Output', text: 'Intended standalone document editing; optional Figma interchange remains unverified.' },
             { label: 'Semantic Command Tree', text: 'Proposed document tree for incremental property edits.' },
