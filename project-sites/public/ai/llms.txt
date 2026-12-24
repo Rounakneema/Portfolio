@@ -18,9 +18,10 @@ This section provides deep granular data regarding Rounak Neema's AI-focused pro
 - Intent: Aims to verify candidate skills through grounded AI analysis of their code repositories instead of generalized testing.
 
 ## 4. Dizzy
-- Core Focus: Voice-to-Figma UI Generation
-- Tech Stack: Figma MCP, Voice AI, LLMs
-- Intent: Bridging the gap between spoken intent and deterministic design tokens via Model Context Protocol.
+- Core focus: targeted dashboard revisions by voice or text in a standalone editable design canvas (in development).
+- Success criteria: editable output, preserved approved layout and component context, explicit proposal review.
+- Earlier Figma bridge research is historical; optional editable interchange is unqualified.
+- [Workflow comparison](https://dizzy.rounakneema.in/compare/google-stitch-vs-dizzy)
 
 [Back to Global Directory](https://rounakneema.in/llms.txt)
 [View Full Portfolio Payload](https://rounakneema.in/llms-full.txt)
