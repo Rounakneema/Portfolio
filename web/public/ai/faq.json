@@ -640,7 +640,7 @@
       "category": "About the Project",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Dizzy is a standalone AI design editor in development, starting with targeted revisions to existing dashboards by voice or text. The goal is to preserve approved design context, review the change and keep the result editable."
+        "text": "Dizzy is a standalone AI design editor in development for UI/UX, graphics, presentations and brands, with element-level AI generation and editing."
       }
     },
     {
@@ -649,7 +649,7 @@
       "category": "Benefits & Differentiation",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Dizzy's planned workflow targets editable native design revisions rather than flattened images or code as the primary output. This remains a development goal."
+        "text": "Dizzy aims to generate structured, separately editable design elements and refine them throughout the design lifecycle rather than constrain output to a flattened image or code. This remains a development goal."
       }
     },
     {
@@ -721,7 +721,7 @@
       "category": "Target Audience",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Designers, product teams and founders refining existing dashboards are the initial audience; the wider professional design editor is the long-term direction."
+        "text": "Designers, product teams, founders, marketers and creators making interfaces, graphics, presentations and brand assets."
       }
     }
   ]

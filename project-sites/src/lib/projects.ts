@@ -298,7 +298,7 @@ export const projects: Project[] = [
     {
         slug: 'dizzy',
         title: "Dizzy",
-        subtitle: "Dizzy is a standalone AI design editor in development, starting with targeted revisions to existing dashboards by voice or text. The goal is to preserve approved design context, review the change and keep the result editable.",
+        subtitle: "Dizzy is a standalone AI design editor in development for UI/UX, graphics, presentations and brands, with element-level AI generation and editing.",
         status: 'wip',
         category: 'Design Engineering',
         subdomain: 'dizzy.rounakneema.in',
@@ -309,8 +309,8 @@ export const projects: Project[] = [
         ],
         tech: ['TypeScript', 'Native design document', 'Semantic diff', 'Voice and text intent'],
         challenge: "Generative tools can produce attractive mockups, but a small revision can unexpectedly change layout, fonts or components. Designers need the ability to change precisely what they asked for and review what remains untouched.",
-        solution: "Dizzy is built around the revision stage of the UI prompt workflow: after a dashboard direction is approved, specify the change and what must stay, review the proposed edit, then continue with an editable design. This is the initial use case for a broader standalone professional editor.",
-        fullDescription: "Dizzy is built around the revision stage of the UI prompt workflow: after a dashboard direction is approved, specify the change and what must stay, review the proposed edit, then continue with an editable design. This is the initial use case for a broader standalone professional editor.",
+        solution: "Dizzy is being built as an all-in-one AI design workspace for UI/UX, graphics, presentations and brand assets. Start with a brief or an existing canvas, generate editable design elements, refine individual objects with voice, text or direct edits, review changes and prepare the final design for delivery. Element-level generation and precision editing are the central product goals; the editor is pre-launch.",
+        fullDescription: "Dizzy is being built as an all-in-one AI design workspace for UI/UX, graphics, presentations and brand assets. Start with a brief or an existing canvas, generate editable design elements, refine individual objects with voice, text or direct edits, review changes and prepare the final design for delivery. Element-level generation and precision editing are the central product goals; the editor is pre-launch.",
         bullets: [
             { label: 'Native Editable Output', text: 'Intended standalone document editing; optional Figma interchange remains unverified.' },
             { label: 'Semantic Command Tree', text: 'Proposed document tree for incremental property edits.' },

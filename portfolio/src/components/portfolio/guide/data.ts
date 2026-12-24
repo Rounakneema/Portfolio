@@ -82,9 +82,9 @@ export const work = [
     name: "Dizzy",
     slug: "dizzy",
     group: "Applied AI",
-    tech: "Voice · Figma",
+    tech: "AI · Editable design",
     summary:
-      "A concept for translating spoken UI requests into native Figma designs.",
+      "An all-in-one AI design workspace in development for interfaces, graphics, decks and brands with editable individual elements.",
   },
 ] as const;
 

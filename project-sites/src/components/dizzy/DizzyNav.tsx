@@ -7,10 +7,11 @@ export function DizzyNav({ overview }: { overview: string }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
-    { name: 'Product', href: overview + '#features' },
-    { name: 'Features', href: overview + '#workflow' },
-    { name: 'Use Cases', href: overview + '#built-for' },
-    { name: 'Services', href: 'https://rounakneema.in/freelance' },
+    { name: 'Design', href: overview + '#design-types' },
+    { name: 'Features', href: overview + '#features' },
+    { name: 'Use Cases', href: (overview === '/' ? '' : overview) + '/use-cases' },
+    { name: 'Compare', href: (overview === '/' ? '' : overview) + '/compare' },
+    { name: 'Guides', href: (overview === '/' ? '' : overview) + '/blog' },
     { name: 'Docs', href: (overview === '/' ? '' : overview) + '/docs' },
   ];
 

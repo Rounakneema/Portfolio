@@ -13,7 +13,7 @@ export function dizzyRoutePrefix(host: string): '' | '/dizzy' {
 export function dizzyMetadata(path: DizzyPath, title: string, description: string): Metadata {
     const url = dizzyOrigin + path;
     const image = dizzyOrigin + '/images/dizzy-share.jpg';
-    const alt = 'Dizzy: make the edit, keep the design. Concept preview.';
+    const alt = 'Dizzy concept preview: a precise element edit, one example of its all-in-one design vision.';
     return {
         title,
         description,

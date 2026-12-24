@@ -37,7 +37,7 @@ export function ProductShowcase({ slug, afterWorkflow }: { slug: ProductSlug; af
       </section>}
       <section id={featureId} className={`border-t ${border} py-16 md:py-24 scroll-mt-24`}>
         <div className="max-w-6xl mx-auto px-6 md:px-10">
-          <h2 className={`text-3xl md:text-4xl font-bold tracking-tight ${heading}`}>{slug === 'dizzy' ? 'A small edit should stay small.' : <>What you can do with {p.name}</>}</h2>
+          <h2 className={`text-3xl md:text-4xl font-bold tracking-tight ${heading}`}>{slug === 'dizzy' ? 'Create freely. Refine precisely.' : <>What you can do with {p.name}</>}</h2>
           {slug === 'dizzy' && <p className="mt-4 max-w-3xl text-base leading-relaxed">{p.problem}</p>}
           <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {p.features.map(([name, detail]) => <article key={name} className={`rounded-2xl border ${border} ${card} p-6`}><h3 className={`text-lg font-semibold ${heading}`}>{name}</h3><p className="mt-3 text-sm leading-relaxed">{detail}</p></article>)}
@@ -67,9 +67,9 @@ export function ProductShowcase({ slug, afterWorkflow }: { slug: ProductSlug; af
       </section>
       {slug === 'dizzy' && <section id="guides" className="border-t border-[#ead2dd] py-14 md:py-20 scroll-mt-24">
         <div className="max-w-6xl mx-auto px-6 md:px-10">
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-neutral-950">Guides for better AI design revisions</h2>
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-neutral-950">Guides for AI design, from idea to delivery</h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {guidesFor('dizzy').filter(guide => ['edit-existing-design-with-ai', 'ai-ui-design-tools-comparison', 'voice-and-text-ui-design'].includes(guide.slug)).map(guide => (
+            {guidesFor('dizzy').filter(guide => ['edit-existing-design-with-ai', 'ai-ui-design-tools-comparison', 'ai-poster-and-graphic-design', 'ai-presentation-design', 'ai-brand-design-workflow', 'voice-and-text-ui-design'].includes(guide.slug)).map(guide => (
               <a key={guide.slug} href={guideUrl(guide)} className="rounded-xl border border-[#ead2dd] p-5 hover:bg-[#fff2f5] focus-visible:outline-2 focus-visible:outline-[#a42050]">
                 <h3 className="font-semibold text-neutral-900">{guide.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-neutral-700">{guide.excerpt}</p>

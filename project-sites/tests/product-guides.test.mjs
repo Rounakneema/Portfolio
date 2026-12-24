@@ -28,7 +28,7 @@ test('journal cards use canonical links in production and matching project previ
 
 test('Dizzy guides cover distinct intent clusters and remain explicitly pre-launch', () => {
   const guides = guidesFor('dizzy');
-  assert.equal(guides.length, 7);
+  assert.equal(guides.length, 10);
   for (const guide of guides) {
     assert.ok(guide.seo.length <= 60, guide.slug);
     const text = guideCopy[guide.slug].sections.flat().join(' ');
@@ -39,7 +39,7 @@ test('Dizzy guides cover distinct intent clusters and remain explicitly pre-laun
 test('Dizzy dedicated pages are distinct, substantive and link to real route wrappers', async () => {
   const { dizzyHub, hubPath } = await import('../src/lib/dizzy-hub.ts');
   const known = new Set([...dizzyHub.map(hubPath), ...guidesFor('dizzy').map(guidePath), '/architecture']);
-  assert.equal(dizzyHub.length, 11);
+  assert.equal(dizzyHub.length, 19);
   assert.equal(new Set(dizzyHub.map(hubPath)).size, dizzyHub.length);
   for (const page of dizzyHub) {
     assert.ok(page.sections.length >= 3);

@@ -160,11 +160,11 @@ const stories: Record<string, CaseStudyStory> = {
     },
     dizzy: {
         title: 'Dizzy',
-        pitch: 'Dizzy is a standalone AI design editor in development, starting with targeted revisions to existing dashboards by voice or text. The goal is to preserve approved design context, review the change and keep the result editable.',
-        audience: 'Designers, founders and product teams refining approved SaaS dashboards and existing editable interfaces.',
+        pitch: 'Dizzy is a standalone AI design editor in development for UI/UX, graphics, presentations and brands, with element-level AI generation and editing.',
+        audience: 'Designers, founders, product teams, marketers and creators working across UI/UX, graphics, slides and brands.',
         problem: 'A localized AI edit can unintentionally alter approved layout, typography, reusable components or colors.',
-        example: 'Change a dashboard chart color while keeping its data, spacing, layout and typography unchanged.',
-        built: 'The intended workflow separates a proposed change from the accepted design. Voice and text describe a scoped revision, then the designer compares the proposed result against the approved baseline.',
+        example: 'Generate an interface, poster or presentation from a brief, then change one chart color, headline or graphic without disturbing the rest.',
+        built: 'Dizzy is being built as an all-in-one AI design workspace for UI/UX, graphics, presentations and brand assets. Start with a brief or an existing canvas, generate editable design elements, refine individual objects with voice, text or direct edits, review changes and prepare the final design for delivery. Element-level generation and precision editing are the central product goals; the editor is pre-launch.',
         otherUses: [
             { title: 'Refine an existing component', text: 'Ask for a label or spacing change without recreating the full screen.' },
             { title: 'Preserve a design system', text: 'Evaluate whether component references, brand styles and layout constraints remain intact.' },

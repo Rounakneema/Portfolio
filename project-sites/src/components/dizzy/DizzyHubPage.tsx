@@ -7,7 +7,7 @@ import { personId, projectEntityId, projectWebsiteId } from '../../../../shared/
 import type { Metadata } from 'next';
 
 type Props = { params: Promise<{ topic: string }> };
-const description = 'Dizzy is a standalone AI design editor in development, starting with targeted revisions to existing dashboards by voice or text. The goal is to preserve approved design context, review the change and keep the result editable.';
+const description = 'Dizzy is a standalone AI design editor in development for UI/UX, graphics, presentations and brands, with element-level AI generation and editing.';
 const linkTitle = (path: string) => dizzyHub.find(item => hubPath(item) === path)?.title
   ?? guidesFor('dizzy').find(guide => guidePath(guide) === path)?.title
   ?? 'Earlier architecture research';
@@ -51,7 +51,7 @@ export function createHubPage(section: HubSection) {
         <p className="mb-4 text-sm font-semibold text-[#a42050]">Early-access waitlist</p>
         <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">{page.title}</h1>
         <p className="mt-5 text-lg leading-relaxed text-neutral-700">{page.description}</p>
-        <div className="mt-6 rounded-xl border border-[#ead2dd] bg-[#fff2f5] p-4 text-sm text-neutral-800">Dizzy starts with targeted edits to existing dashboards by voice or text. The broader standalone editor is in development; the workflow and illustrations are not a released product or independently verified benchmark.</div>
+        <div className="mt-6 rounded-xl border border-[#ead2dd] bg-[#fff2f5] p-4 text-sm text-neutral-800">Dizzy is an all-in-one AI design workspace in development. The intended workflow spans creation, element-level refinement and final delivery across UI/UX, graphics, presentations and branding. Illustrations are concepts, not released capabilities or independent benchmarks.</div>
         {page.slug === 'google-stitch-vs-dizzy' && <figure className="mt-8"><img src="/images/dizzy-targeted-edit.svg" width={1200} height={630} alt="Two dashboard designs with identical navigation and layout; only the chart fill changes from pink to slate." className="h-auto w-full rounded-xl border border-[#ead2dd]" /><figcaption className="mt-2 text-sm text-neutral-600">Illustrative design fixture, not a screenshot or measured competitor result.</figcaption></figure>}
         {page.comparison && <section className="mt-10">
           <h2 className="text-2xl font-semibold">Workflow comparison</h2>

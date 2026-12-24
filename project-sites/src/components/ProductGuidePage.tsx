@@ -23,7 +23,7 @@ export function createGuideMetadata(project: string) {
   return async ({ params }: RouteProps): Promise<Metadata> => {
     const { guides, current, name } = selection(project, (await params).article);
     const title = current?.seo ?? name + ' guides and comparisons';
-    const description = current?.excerpt ?? 'See who ' + name + ' is for and how its workflow compares with other approaches.';
+    const description = current?.excerpt ?? (project === 'dizzy' ? 'Explore AI design from first brief to final delivery: UI/UX, posters, presentations, branding and precise element-level editing.' : 'See who ' + name + ' is for and how its workflow compares with other approaches.');
     const canonical = current ? guideUrl(current) : 'https://' + guides[0].project + '.rounakneema.in/blog';
     const isCanonicalHost = canonicalProjectHost((await headers()).get('host') ?? '')?.slug === project;
     return {
@@ -49,7 +49,7 @@ export function createProductGuidePage(project: string) {
             <header className={styles.hero}>
               <p className={styles.kicker}>The {name} guidebook</p>
               <h1 className={styles.title}>{name} guides and comparisons</h1>
-              <p className={styles.intro}>See what {name} is for, how you might use it, and when another approach is a better fit.</p>
+              <p className={styles.intro}>{project === 'dizzy' ? 'From first brief to final delivery, explore AI design across UI/UX, posters, presentations and branding, with control of individual elements.' : `See what ${name} is for, how you might use it, and when another approach is a better fit.`}</p>
             </header>
             <ul className={styles.cards}>
               {guides.map(guide => (
@@ -75,7 +75,7 @@ export function createProductGuidePage(project: string) {
         '@type': 'BlogPosting', '@id': canonical + '#article',
         headline: current.title, description: current.excerpt, mainEntityOfPage: canonical,
         url: canonical, inLanguage: 'en-IN', ...('published' in current ? { datePublished: current.published } : {}), author: { '@id': personId },
-        about: { '@id': projectEntityId(project) }, isPartOf: { '@id': projectWebsiteId(project) },
+        ...(project === 'dizzy' ? { dateModified: '2026-12-24' } : {}), about: { '@id': projectEntityId(project) }, isPartOf: { '@id': projectWebsiteId(project) },
       }],
     };
     return (

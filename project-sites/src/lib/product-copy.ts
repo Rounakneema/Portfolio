@@ -562,99 +562,119 @@ export const productCopy: Record<ProductSlug, ProductCopy> = {
   },
   "dizzy": {
     "name": "Dizzy",
-    "title": "Dizzy | AI Design Editor for Targeted Dashboard Revisions",
-    "desc": "Dizzy is a standalone AI design editor in development for targeted dashboard revisions by voice or text, with editable output and design preservation.",
-    "headline": "Change one thing. Keep the rest.",
-    "intro": "Dizzy is built around the revision stage of the UI prompt workflow: after a dashboard direction is approved, specify the change and what must stay, review the proposed edit, then continue with an editable design. This is the initial use case for a broader standalone professional editor.",
-    "status": "Pre-launch product in active development. The interface illustrates the intended experience; full editor capability and editable Figma interoperability are not yet independently qualified.",
-    "problem": "A polished first draft is not the same as a safe revision. Once a dashboard has approved layout, type and reusable components, a small requested change should not silently replace them. Dizzy is being developed to make the change visible before acceptance.",
+    "title": "Dizzy | All-in-One AI Design Workspace",
+    "desc": "Dizzy is a standalone AI design editor in development for UI/UX, graphics, presentations and brands, with element-level AI generation and editing.",
+    "headline": "Design anything. Control everything.",
+    "intro": "Dizzy is being built as an all-in-one AI design workspace for the entire creative process, from a blank canvas and an idea to a finished design. The intended workflow combines professional manual design tools with AI that creates structured, individually editable elements and changes only the elements you ask it to change.",
+    "status": "Pre-launch and in development. UI, graphic, presentation and brand workflows describe the product vision; full editor capability, native identity preservation and export interoperability remain under qualification.",
+    "problem": "AI should help you create from scratch without giving up professional control. A generated design should remain a structured, editable document: change one element, explore a whole new direction, or carry a brand across multiple formats without unnecessary regeneration.",
     "features": [
       [
-        "Edit with natural language",
-        "Describe a targeted revision in your own words, by voice or text."
+        "Generate complete designs",
+        "Start from a brief, reference or blank canvas. The goal is to generate complete compositions across UI, graphics, presentations and brand assets."
       ],
       [
-        "Work in a design canvas",
-        "The product direction is a standalone professional design editor, not a Figma-only add-on."
+        "Edit every element",
+        "Select text, images, shapes, components or layout and change them independently. AI generation should produce a structured design when possible, not just a flattened picture."
       ],
       [
-        "Preserve design context",
-        "The goal is to respect existing layout, styles, components and brand rules during revisions."
+        "Design by voice, text or hand",
+        "Describe a new design or exact edit by voice or text, or use conventional canvas controls."
       ],
       [
-        "Review before accepting",
-        "Compare the proposed edit with the original design before accepting or rejecting it."
+        "Keep the design system in context",
+        "The intended workspace reuses typography, color tokens, layouts and components across designs."
       ],
       [
-        "Keep designs editable",
-        "Native editing and optional editable interchange are intended; real Figma import remains to be validated."
+        "Review the change",
+        "Compare an AI proposal against the approved document. Change one thing. Keep the rest."
+      ],
+      [
+        "Finish and hand off",
+        "Continue editing in the native workspace and deliver in the appropriate format. Export and interoperability remain development goals."
       ]
     ],
     "steps": [
       [
-        "Open an existing dashboard",
-        "Start from an editable design in the intended standalone workspace; new design creation remains part of the broader roadmap."
+        "Start from an idea",
+        "Describe your objective, audience, content and visual direction or open an existing design."
       ],
       [
-        "Describe the revision",
-        "Say or type the change you want."
+        "Generate and compose",
+        "Use AI to propose a complete editable design or build it manually on the canvas."
       ],
       [
-        "Review the proposal",
-        "Inspect the change and make sure protected design details are retained."
+        "Refine individual elements",
+        "Select what to change, use voice, text or manual tools, and review the proposed change."
       ],
       [
-        "Accept and continue designing",
-        "Continue in Dizzy; optional Figma interchange is a development goal."
+        "Finalize and deliver",
+        "Approve the result, continue editing and choose the appropriate handoff format when qualified."
       ]
     ],
     "outcomes": [
-      "See the proposed edit before accepting it",
-      "Keep approved type, colors, components, and layout in view",
-      "Continue working on an editable canvas instead of a flattened image"
+      "One workspace for the full design lifecycle",
+      "Structured, independently editable design elements rather than flattened compositions",
+      "Reviewable changes with protected context and consistent brand rules"
     ],
     "audiences": [
       [
-        "Designers and design engineers",
-        "Explore precise revisions within an editable professional canvas."
+        "UI/UX designers and design engineers",
+        "Create interfaces, flows and components from scratch and refine them with precise control."
       ],
       [
-        "Founders and product teams",
-        "Communicate and review design changes without losing design intent."
+        "Graphic designers and creators",
+        "Compose posters, social visuals, banners and illustrations, then edit the layout, type and images individually."
       ],
       [
-        "Teams with design systems",
-        "Explore brand rules and protected context for AI-assisted edits."
+        "Founders and presenters",
+        "Design pitch decks, product mockups and reports within the same proposed workspace."
+      ],
+      [
+        "Marketers and brand teams",
+        "Create brand-consistent assets across many formats and evaluate local versus global edits."
       ]
     ],
     "extra": [
       [
+        "What is Dizzy?",
+        "Dizzy is an all-in-one AI design workspace in development for UI/UX, graphics, posters, presentations and brand design. It is intended to support the complete design process from idea to editable deliverable."
+      ],
+      [
+        "What makes Dizzy different?",
+        "Element-level AI generation and editing is the central design goal: generate complete editable compositions, select individual objects and control what changes or stays. This is a proposed differentiator, not a measured claim that competitors cannot edit elements."
+      ],
+      [
+        "Can Dizzy generate designs from scratch?",
+        "Full-design generation from a brief or reference is part of the roadmap, alongside manual design and precise AI revisions. It is not yet a qualified public feature."
+      ],
+      [
+        "Can Dizzy create posters and presentations?",
+        "Posters, marketing graphics, pitch decks and presentations are part of the all-in-one product vision. Format support and editable presentation export must be qualified before release."
+      ],
+      [
         "Is Dizzy only a Figma plugin?",
-        "No. The current product direction is a standalone design editor. Figma is an optional editable interchange target, not a required workspace."
+        "No. Dizzy is intended as a standalone editor. Figma is an optional editable interchange target, not a required workspace."
       ],
       [
         "Can I use Dizzy today?",
-        "Dizzy is in development. You can explore the planned workflow and join the free waitlist; full public access has not been announced."
+        "Dizzy is in development. The free waitlist is open; general editor availability has not been announced."
       ],
       [
-        "Can I edit an existing UI with AI without regenerating the whole screen?",
-        "That is Dizzy’s intended workflow: ask for a specific edit by voice or text, review the proposal against the original layout, and accept only the changes you want. The standalone editor is in development."
+        "Can I change one element without regenerating the whole design?",
+        "That is the central editing goal: state the target and change, review the proposal, and preserve the parts outside its scope. Native identity and preservation are still under qualification."
       ],
       [
-        "How will Dizzy help prevent AI edits from breaking my layout?",
-        "Dizzy aims to protect existing typography, spacing, components and brand rules while proposing a targeted revision. A before-and-after review is part of the planned workflow; the homepage illustration is not proof of a live editor."
+        "How does Dizzy compare with Google Stitch?",
+        "Both address AI-assisted UI design from idea through iteration. Dizzy's intended scope also includes graphic, presentation and brand design, with element-level generation and reviewable editing across formats. No head-to-head benchmark establishes superiority."
       ],
       [
-        "How does Dizzy compare with Figma for iterative AI UI editing?",
-        "Dizzy is being developed as a standalone design editor focused on targeted, reviewable AI-assisted edits. Figma remains an optional editable interchange goal, which still needs independent validation."
-      ],
-      [
-        "How is Dizzy different from Google Stitch?",
-        "Stitch is an AI-native canvas for exploring, creating and refining designs and moving them toward handoff. Dizzy starts with targeted revisions to approved dashboards, where editable output, protected context and explicit review are the success criteria. Both can use natural language; Dizzy is pre-launch and no head-to-head benchmark establishes superiority."
+        "How does Dizzy compare with Figma, Canva and Gamma?",
+        "Dizzy intends to compete in professional canvas design, visual creation and presentations respectively. Evaluate actual design quality, element editability, brand consistency and export fidelity rather than assuming any tool lacks AI editing."
       ],
       [
         "Does joining the waitlist require a design file or microphone?",
-        "No. The waitlist collects an email and optional use-case details; it does not require a design file or voice recording."
+        "No. The free waitlist collects an email and optional use-case details, not a design file or recording."
       ]
     ]
   }

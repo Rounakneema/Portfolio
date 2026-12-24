@@ -19,7 +19,7 @@ test('creator profiles, collaborator credit, and listings describe the right ent
   assert.ok(person.sameAs.every(url => !url.includes('/software/')));
   assert.deepEqual(projectEntity('dizzy').sameAs, ['https://devpost.com/software/dizzy-sgq386']);
   assert.deepEqual(projectEntity('dizzy').creator, { '@id': personId });
-  assert.match(projectEntity('dizzy').description, /standalone AI design editor in development/i);
+  assert.match(projectEntity('dizzy').description, /standalone AI design editor in development.*UI\/UX.*graphics.*presentations.*brands.*element-level/i);
   assert.deepEqual(projectEntity('metromind').contributor, { '@id': personId });
   assert.equal(projectEntity('metromind').creator, undefined);
   assert.equal(projectEntity('osa').sameAs, undefined);

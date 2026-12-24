@@ -40,8 +40,8 @@ const navigation: Record<string, ProjectNavigation> = {
         sections: [{ label: 'Features', href: '#features' }, { label: 'How it works', href: '#how-it-works' }, { label: 'Screenshots', href: '#companion' }, { label: 'Project status', href: '#project-status' }],
     },
     dizzy: {
-        name: 'Dizzy', mark: 'DZ', service: 'ai-development', pages: documentation,
-        sections: [{ label: 'Features', href: '#features' }, { label: 'Workflow', href: '#workflow' }, { label: 'Use cases', href: '#built-for' }, { label: 'Early access', href: '#waitlist' }],
+        name: 'Dizzy', mark: 'DZ', service: 'ai-development', pages: [...documentation, { label: 'Compare design tools', href: '/compare' }, { label: 'Design use cases', href: '/use-cases' }],
+        sections: [{ label: 'Design types', href: '#design-types' }, { label: 'Features', href: '#features' }, { label: 'Workflow', href: '#workflow' }, { label: 'Use cases', href: '#built-for' }, { label: 'Early access', href: '#waitlist' }],
     },
 };
 

@@ -1,8 +1,8 @@
 ---
-title: "Dizzy vs. Figma Make, Google Stitch, and v0: What should a UI prompt leave behind?"
+title: "Dizzy vs. Figma Make, Google Stitch, and v0: From AI design to editable output"
 date: "2026-12-12"
 tags: ["Figma", "AI", "Design Tools", "Dizzy"]
-excerpt: "Compare four workflows for the same dashboard revision, from an editable Figma design to a prototype or working code."
+excerpt: "Compare AI design workflows from initial UI creation to editable refinement, prototyping and code handoff."
 ---
 
 “Move billing into Settings. Keep our current buttons. Don’t touch the sidebar.”
@@ -14,7 +14,7 @@ That’s a small request when you’re sitting next to the designer. Give it to 
 - **Figma Make:** For a working prototype. If the handoff is a Figma Design file, check how the copied layers fit the existing file.
 - **Google Stitch:** For exploring and refining designs, connected prototypes, design-system context and handoff. Check whether the chosen direction preserves the structure you need.
 - **v0:** For a working web app and its code. Test the flow and review what changed.
-- **Dizzy (pre-launch):** For testing spoken revisions on existing dashboards. The test is whether the result stays editable and the parts you asked to keep stay intact.
+- **Dizzy (pre-launch):** Dizzy is being built as an all-in-one AI design workspace for UI/UX, graphics, presentations and brand assets. Start with a brief or an existing canvas, generate editable design elements, refine individual objects with voice, text or direct edits, review changes and prepare the final design for delivery. Element-level generation and precision editing are the central product goals; the editor is pre-launch.
 
 ## Figma Make: when I need to see how something behaves
 
@@ -28,9 +28,9 @@ Does someone find Billing inside Settings, open an invoice, and get back to thei
 
 If the designer and engineer have agreed on the change, [v0](https://vercel.com/academy/vercel-foundations/v0-way) is the comparison I’d reach for to work on a web app in code. You can check the navigation in a running interface and review the changes in context. That’s useful when the deliverable is a functioning app. It’s a different starting point if the next person on the team needs a design file with editable elements.
 
-## The narrower job I want to test with Dizzy
+## One test of a much broader design vision
 
-I’m starting with small changes on existing SaaS dashboards. For the first test, I’d build a sample Figma file with a sidebar, a shared button component, and a Settings screen. Each tool would get the same brief and the same starting assets where its workflow allows. The requested change and the constraints would be scored separately:
+Dizzy’s vision is an all-in-one AI designer, spanning UI/UX, posters, presentations and brand assets. A dashboard revision is one useful controlled experiment, not the product boundary. For the first test, I’d build a sample Figma file with a sidebar, a shared button component, and a Settings screen. Each tool would get the same brief and the same starting assets where its workflow allows. The requested change and the constraints would be scored separately:
 
 1. Did Billing move to the requested place?
 2. Did the sidebar remain unchanged?
@@ -39,6 +39,6 @@ I’m starting with small changes on existing SaaS dashboards. For the first tes
 
 I’d publish the input, the outputs, and any differences in how the tools accepted them. I wouldn’t score a code-first tool poorly for delivering code; I’d note that it answers a different question. And I wouldn’t claim any time savings until I’d watched people use the workflow on real revisions.
 
-If you design dashboards in Figma, which small change are you tired of explaining? Tell me the request and what needed to stay put. A made-up example is fine; no client file needed.
+Whether you design interfaces, posters, slides or branding, which individual change are you tired of explaining? Tell me the request and what needed to stay put. A made-up example is fine; no client file needed.
 
 The [Dizzy early-access waitlist](https://dizzy.rounakneema.in/#waitlist) is free and open to everyone.
