@@ -52,6 +52,7 @@ export function createHubPage(section: HubSection) {
         <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">{page.title}</h1>
         <p className="mt-5 text-lg leading-relaxed text-neutral-700">{page.description}</p>
         <div className="mt-6 rounded-xl border border-[#ead2dd] bg-[#fff2f5] p-4 text-sm text-neutral-800">Dizzy is a standalone AI design editor in development. Its homepage shows the intended workflow, not a released editor or independently verified comparison benchmark.</div>
+        {page.slug === 'google-stitch-vs-dizzy' && <figure className="mt-8"><img src="/images/dizzy-targeted-edit.svg" width={1200} height={630} alt="Two dashboard designs with identical navigation and layout; only the chart fill changes from pink to slate." className="h-auto w-full rounded-xl border border-[#ead2dd]" /><figcaption className="mt-2 text-sm text-neutral-600">Illustrative design fixture, not a screenshot or measured competitor result.</figcaption></figure>}
         {page.comparison && <section className="mt-10">
           <h2 className="text-2xl font-semibold">Workflow comparison</h2>
           <p className="mt-2 text-sm text-neutral-700">Compare documented {page.comparison.name} capabilities with Dizzy’s intended workflow.</p>
