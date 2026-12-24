@@ -563,7 +563,7 @@ export const productCopy: Record<ProductSlug, ProductCopy> = {
   "dizzy": {
     "name": "Dizzy",
     "title": "Dizzy | AI Design Editor for Targeted Dashboard Revisions",
-    "desc": "Dizzy is a standalone AI design editor in development, starting with targeted revisions to existing dashboards by voice or text. The goal is to preserve approved design context, review the change and keep the result editable.",
+    "desc": "Dizzy is a standalone AI design editor in development for targeted dashboard revisions by voice or text, with editable output and design preservation.",
     "headline": "Change one thing. Keep the rest.",
     "intro": "Dizzy is built around the revision stage of the UI prompt workflow: after a dashboard direction is approved, specify the change and what must stay, review the proposed edit, then continue with an editable design. This is the initial use case for a broader standalone professional editor.",
     "status": "Pre-launch product in active development. The interface illustrates the intended experience; full editor capability and editable Figma interoperability are not yet independently qualified.",
