@@ -10,7 +10,7 @@ export const dizzyHub: HubPage[] = [
     "slug": "voice-ui-editing",
     "title": "Voice and text UI editing",
     "seo": "Voice & Text UI Editing | Dizzy",
-    "description": "Describe an edit, keep the selected UI context, and review the proposed result. Dizzy is developing a standalone conversational design canvas.",
+    "description": "Describe a targeted change to an existing dashboard by voice or text. Dizzy’s planned standalone workflow reviews the edit against the approved design.",
     "sections": [
       [
         "Select the exact design target",
@@ -115,7 +115,7 @@ export const dizzyHub: HubPage[] = [
         [
           "Primary workflow",
           "Interactive apps and functional prototypes",
-          "Standalone design revisions (planned)"
+          "Targeted dashboard revisions in a standalone editor (planned)"
         ],
         [
           "Voice input",
@@ -140,15 +140,15 @@ export const dizzyHub: HubPage[] = [
     "slug": "google-stitch-vs-dizzy",
     "title": "Google Stitch vs Dizzy for targeted UI editing",
     "seo": "Google Stitch vs Dizzy: AI UI Design & Editing Compared",
-    "description": "Compare Google Stitch and Dizzy for AI UI design, targeted edits, design-system preservation, voice editing and revision-first workflows.",
+    "description": "Google Stitch supports design exploration and handoff; Dizzy is developing targeted voice and text revisions to existing dashboards with editable output and preservation as goals.",
     "sections": [
       [
-        "Where Stitch fits",
-        "Google describes Stitch as a natural-language canvas for creating and iterating on high-fidelity software interfaces. It can be useful when a product team needs to explore design directions."
+        "Google Stitch: explore, create, iterate and hand off",
+        "Google describes Stitch as an AI design canvas that accepts text, voice, images and code, supports connected screens and prototypes, and carries design rules through DESIGN.md. Google has documented Figma and HTML/CSS export, MCP tools, AI Studio sharing and Antigravity integration. Use it to explore ideas, refine designs and prepare the next handoff."
       ],
       [
         "Dizzy’s revision-first design approach",
-        "Dizzy focuses on the approved-screen revision: identify a target, define the permitted change, inspect the proposal and accept or reject it. The editor is in development; this describes its intended workflow."
+        "Dizzy is built around the revision stage of the UI prompt workflow: after a dashboard direction is approved, specify the change and what must stay, review the proposed edit, then continue with an editable design. This is the initial use case for a broader standalone professional editor. Unlike a generation-first brief, the initial evaluation checks both the requested delta and the properties you asked to keep."
       ],
       [
         "A practical side-by-side test",
@@ -156,7 +156,7 @@ export const dizzyHub: HubPage[] = [
       ],
       ["A reproducible editing benchmark", "Start with two dashboard frames sharing a navigation component. Request a chart fill change on the first frame only. Record changed and unchanged layer properties, component bindings, token references, undo behavior, native reopen behavior and time spent correcting the output. No head-to-head results have been published here."],
       ["Developer handoff and Figma interoperability", "Check whether the output retains editable text, layout constraints, reusable components and design tokens. Verify the actual export and import workflow in the destination tool. Dizzy’s optional editable Figma interchange remains unqualified."],
-      ["Availability and pricing", "Consult Google’s official Stitch reference for current access and terms. Dizzy offers a free early-access waitlist; editor pricing and release availability are not announced."]
+      ["Availability and pricing", "Evaluate usability and flow, not just visually polished screens. Google has described Stitch as experimental; check current access limits and terms rather than assuming permanent free pricing. Dizzy has a free waitlist; editor pricing and availability are not announced."]
     ],
     "links": [
       "/features/voice-ui-editing",
@@ -171,12 +171,12 @@ export const dizzyHub: HubPage[] = [
       "rows": [
         [
           "Primary workflow",
-          "AI-native design canvas for high-fidelity UI",
-          "Standalone revision-first design canvas (planned)"
+          "AI design canvas for exploration, refinement, prototyping and handoff",
+          "Targeted dashboard revisions in a standalone editor (planned)"
         ],
         [
           "Natural language",
-          "Documented natural-language interface",
+          "Text and voice; images and code as design context",
           "Voice and text (planned)"
         ],
         [
@@ -186,12 +186,12 @@ export const dizzyHub: HubPage[] = [
         ],
         [
           "Design system",
-          "Validate preservation on your fixture",
+          "Design-system tooling including DESIGN.md; verify retention in your fixture",
           "Protected layout and token context (goal)"
         ],
         ["Existing design edits", "Test the same approved design fixture", "Bounded changes to selected layers"],
         ["Multi-screen consistency", "Measure shared navigation and component changes", "Explicit scope and protected context"],
-        ["Developer handoff", "Verify current export options", "Editable design output; interoperability pending"],
+        ["Developer handoff", "Documented Figma, HTML/CSS, MCP, AI Studio and Antigravity paths; verify current availability", "Editable design output; interoperability pending"],
         ["Availability", "See official Stitch access terms", "Free early-access waitlist"]
       ]
     }
