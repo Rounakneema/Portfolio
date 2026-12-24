@@ -268,8 +268,8 @@ export const projects: Project[] = [
     },
     {
         slug: 'dizzy',
-        title: 'Dizzy | AI Design Editor for Targeted UI Edits',
-        subtitle: 'Standalone AI UI design editor in development. Change one thing. Keep the rest.',
+        title: 'Dizzy | AI Design Editor for Targeted Dashboard Revisions',
+        subtitle: 'Standalone AI design editor in development, starting with targeted dashboard revisions. Change one thing. Keep the rest.',
         status: 'wip',
         category: 'Design Engineering',
         subdomain: 'dizzy.rounakneema.in',
@@ -281,7 +281,7 @@ export const projects: Project[] = [
         tech: ['TypeScript', 'Native design document', 'Voice and text intent', 'Semantic diff'],
         challenge: 'Small AI-generated revisions can introduce unrelated layout, typography and component changes.',
         solution: 'An in-development standalone editable design canvas for targeted voice or text revisions, with a review step before acceptance.',
-        fullDescription: 'Dizzy is a standalone AI design editor in development for targeted, reviewable edits by voice or text. Its planned workflow protects approved design context; Figma is an optional editable interchange goal rather than the required workspace.',
+        fullDescription: 'Dizzy is a standalone AI design editor in development, starting with targeted revisions to existing dashboards by voice or text. The goal is to preserve approved design context, review the change and keep the result editable. Figma is an optional interchange goal, not a required workspace.',
         bullets: [
             { label: 'Native canvas', text: 'Intended standalone editable document and conventional design controls.' },
             { label: 'Revision review', text: 'Compare candidate edits with the approved baseline before acceptance.' },
