@@ -24,7 +24,7 @@ export const guideCopy = {
       ],
       [
         "Where Dizzy is headed",
-        "Dizzy is being built as a standalone design editor that accepts voice and text. The goal is to show the requested change and protect the parts of the design you named. Editable Figma interchange is a goal, not a confirmed release feature. This example is an acceptance test, not a benchmark or a live demo."
+        "Dizzy is being built as a standalone design editor starting with targeted revisions to existing dashboards by voice or text. The goal is to show the requested change and protect the parts of the design you named. Editable Figma interchange is a goal, not a confirmed release feature. This example is an acceptance test, not a benchmark or a live demo."
       ]
     ],
     "sources": [
@@ -56,7 +56,7 @@ export const guideCopy = {
       ],
       [
         "Where Dizzy fits",
-        "Dizzy is a standalone AI UI design editor in development for revisions by voice or text. Its planned workflow centers on a reviewable proposed edit and protected design context. Join the free waitlist if this workflow matters to you; do not treat the concept as an available free UI generator, a fastest-tool benchmark, or verified code/Figma export."
+        "Dizzy is a standalone AI design editor in development, starting with targeted revisions to existing dashboards by voice or text. The goal is to preserve approved design context, review the change and keep the result editable. Its planned workflow centers on a reviewable proposed edit and protected design context. Join the free waitlist if this workflow matters to you; do not treat the concept as an available free UI generator, a fastest-tool benchmark, or verified code/Figma export."
       ]
     ],
     "sources": [],
@@ -83,7 +83,7 @@ export const guideCopy = {
       ],
       [
         "Dizzy’s planned conversational workflow",
-        "Dizzy is in development as a standalone editable canvas that accepts both voice and text. It aims to make specific changes rather than turn spoken commands into an unreviewed redesign. The public site shows a concept and invites early-access interest; an operational hands-free editor has not been released."
+        "Dizzy is in development as a standalone editable canvas, starting with spoken or typed revisions to existing dashboards. It aims to make specific changes rather than turn spoken commands into an unreviewed redesign. The public site shows a concept and invites early-access interest; an operational hands-free editor has not been released."
       ]
     ],
     "sources": [],
@@ -94,7 +94,7 @@ export const guideCopy = {
     "sections": [
       [
         "Figma Make vs Google Stitch vs Dizzy",
-        "Figma Make is documented as a prompt-driven way to turn ideas and existing designs into interactive apps, including direct preview and code edits. Google Stitch is described as an AI-native canvas for creating and iterating on high-fidelity interfaces. Dizzy's intended focus is a standalone canvas with bounded revisions and explicit review before acceptance. Dizzy remains pre-launch; this comparison is about documented workflows, not measured superiority."
+        "Figma Make is documented as a prompt-driven way to turn ideas and existing designs into interactive apps, including direct preview and code edits. Google Stitch supports exploration, multi-screen prototyping, voice interaction, design-system context and handoff. Dizzy starts with targeted dashboard revisions by voice or text inside an intended standalone editor; the evaluation is editable output, preservation and explicit review. Dizzy remains pre-launch; this comparison is about documented workflows, not measured superiority."
       ],
       [
         "Flowstep, UXMagic, Uizard and UX Pilot",
@@ -178,7 +178,7 @@ export const guideCopy = {
       ],
       [
         "Where Dizzy is headed",
-        "Dizzy is in development as an editable AI canvas for this revision-first workflow across voice and text requests. Its free waitlist is for early-access updates, not immediate access to a collaborative production editor. Try the before-and-after illustration on the homepage to understand the planned interaction."
+        "Dizzy is in development as an editable AI canvas starting with dashboard revisions by voice or text. Its free waitlist is for early-access updates, not immediate access to a collaborative production editor. Try the before-and-after illustration on the homepage to understand the planned interaction."
       ]
     ],
     "sources": [],
@@ -205,7 +205,7 @@ export const guideCopy = {
       ],
       [
         "Dizzy's design system direction",
-        "Dizzy aims to preserve layout, brand styles, components and design context while proposing localized edits. It is still in development; the full professional editor, native identity preservation, and editable Figma interoperability have not yet been independently qualified. This is a candidate validation checklist, not a feature guarantee."
+        "Starting with existing dashboards, Dizzy aims to preserve layout, brand styles, components and design context while proposing localized edits. It is still in development; the full professional editor, native identity preservation, and editable Figma interoperability have not yet been independently qualified. This is a candidate validation checklist, not a feature guarantee."
       ]
     ],
     "sources": [],
