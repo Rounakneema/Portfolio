@@ -139,23 +139,28 @@ export const dizzyHub: HubPage[] = [
     "section": "compare",
     "slug": "google-stitch-vs-dizzy",
     "title": "Google Stitch vs Dizzy for targeted UI editing",
-    "seo": "Google Stitch vs Dizzy | Targeted UI Edits",
-    "description": "Compare Google Stitch’s AI-native design canvas with Dizzy’s planned revision-first design workflow and evaluate both with the same UI change.",
+    "seo": "Google Stitch vs Dizzy: AI UI Design & Editing Compared",
+    "description": "Compare Google Stitch and Dizzy for AI UI design, targeted edits, design-system preservation, voice editing and revision-first workflows.",
     "sections": [
       [
         "Where Stitch fits",
         "Google describes Stitch as a natural-language canvas for creating and iterating on high-fidelity software interfaces. It can be useful when a product team needs to explore design directions."
       ],
       [
-        "What Dizzy is trying to solve",
-        "Dizzy is pre-launch and being designed around the approved-screen revision. The goal is to change only what the user names and make an explicit comparison before accepting it."
+        "Dizzy’s revision-first design approach",
+        "Dizzy focuses on the approved-screen revision: identify a target, define the permitted change, inspect the proposal and accept or reject it. The editor is in development; this describes its intended workflow."
       ],
       [
         "A practical side-by-side test",
         "Use a multi-screen fixture with shared navigation. Ask to revise one chart color, inspect the protected layers on each screen, and record the handoff format and corrections. Do not assume that either tool always regenerates or always preserves every object."
-      ]
+      ],
+      ["A reproducible editing benchmark", "Start with two dashboard frames sharing a navigation component. Request a chart fill change on the first frame only. Record changed and unchanged layer properties, component bindings, token references, undo behavior, native reopen behavior and time spent correcting the output. No head-to-head results have been published here."],
+      ["Developer handoff and Figma interoperability", "Check whether the output retains editable text, layout constraints, reusable components and design tokens. Verify the actual export and import workflow in the destination tool. Dizzy’s optional editable Figma interchange remains unqualified."],
+      ["Availability and pricing", "Consult Google’s official Stitch reference for current access and terms. Dizzy offers a free early-access waitlist; editor pricing and release availability are not announced."]
     ],
     "links": [
+      "/features/voice-ui-editing",
+      "/features/design-system-memory",
       "/features/diff-review",
       "/blog/ai-ui-design-tools-comparison",
       "/use-cases/product-teams"
@@ -183,7 +188,11 @@ export const dizzyHub: HubPage[] = [
           "Design system",
           "Validate preservation on your fixture",
           "Protected layout and token context (goal)"
-        ]
+        ],
+        ["Existing design edits", "Test the same approved design fixture", "Bounded changes to selected layers"],
+        ["Multi-screen consistency", "Measure shared navigation and component changes", "Explicit scope and protected context"],
+        ["Developer handoff", "Verify current export options", "Editable design output; interoperability pending"],
+        ["Availability", "See official Stitch access terms", "Free early-access waitlist"]
       ]
     }
   },
